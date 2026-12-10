@@ -73,12 +73,12 @@ def is_channel_block(block, channel_id):
 
 
 def make_block(label, url, referer):
-    return [
-        f"#EXTINF:-1,{label}",
-        "#EXTVLCOPT:http-referrer=" + referer,
-        "#EXTVLCOPT:http-user-agent=" + UA,
-        url,
-    ]
+    lines = [f"#EXTINF:-1,{label}"]
+    if referer:
+        lines.append("#EXTVLCOPT:http-referrer=" + referer)
+    lines.append("#EXTVLCOPT:http-user-agent=" + UA)
+    lines.append(url)
+    return lines
 
 
 def main():
@@ -107,7 +107,7 @@ def main():
                     break
             if not selected:
                 raise RuntimeError("No resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
-            replacements[channel_id] = make_block(label, selected, selected_referrer or referer)
+            replacements[channel_id] = make_block(label, selected, selected_referrer)
             report.append(
                 f"PASS {label}: fresh public resolver URL validated with its HLS manifest and first media segment. "
                 f"Header requirement: {'page Referer' if selected_referrer else 'none'}."
