@@ -1,2 +1,3 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 https://daddylivetv.top/embed/stream-91.php
+# Refresh both channel entries after enabling safe rebase on publish
