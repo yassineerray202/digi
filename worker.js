@@ -328,7 +328,7 @@ export default {
         pageExtractionConfigured: Boolean(env.PAGE_ALLOWED_HOSTS),
         allowedStreamHostsConfigured: Boolean(env.ALLOWED_HOSTS || env.UPSTREAM_URL),
         channelName: env.CHANNEL_NAME || "My Channel",
-        note: env.REFRESH_URL ? "Official refresh API configured" : "Static source configured; no automatic token renewal",
+        note: env.REFRESH_URL ? "Official refresh API configured" : env.UPSTREAM_URL ? "Fixed upstream source configured; no automatic token renewal" : "No fixed source configured; use a source parameter or configure the official refresh API",
       }, { headers: headers({ "Cache-Control": "no-store" }) });
     }
 
