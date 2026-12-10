@@ -61,12 +61,12 @@ def get_current_blocks(path):
         with open(path, "r", encoding="utf-8") as stream:
             text = stream.read()
     except FileNotFoundError:
-        text = "#EXTM3U\\n"
+        text = "#EXTM3U\n"
     return extract_hls.parse_m3u_blocks(text)
 
 
 def is_channel_block(block, channel_id):
-    text = "\\n".join(block).lower()
+    text = "\n".join(block).lower()
     label = {
         "91": "bn sports 1 live",
         "92": "bn sports 2 live",
@@ -143,9 +143,9 @@ def main():
             output.append(replacements[channel_id])
 
     count = extract_hls.save_playlist_blocks(output)
-    with open("resolve-report.txt", "w", encoding="utf-8", newline="\\n") as stream:
-        stream.write("\\n".join(report) + f"\\n\\nPlaylist entries after resolver: {count}\\n")
-    print("\\n".join(report))
+    with open("resolve-report.txt", "w", encoding="utf-8", newline="\n") as stream:
+        stream.write("\n".join(report) + f"\n\nPlaylist entries after resolver: {count}\n")
+    print("\n".join(report))
     print(f"Playlist entries after resolver: {count}")
 
 
