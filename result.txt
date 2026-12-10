@@ -1,7 +1,7 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s) using page HTML/iframe scan.
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=UFnu7teB7C0iY1EbesAgEw&expires=1796951447
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=NWdYwL8trrrmASnI8L145Q&expires=1796951695
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://daddylivetv.top/embed/stream-91.php
