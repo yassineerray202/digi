@@ -52,9 +52,10 @@ document.getElementById("startBtn").addEventListener("click",async()=>{
  const value=input.value.trim();let parsed;
  try{parsed=new URL(value)}catch{status.textContent="Enter a complete URL beginning with http:// or https://.";return}
  if(!["http:","https:"].includes(parsed.protocol)){status.textContent="Only public HTTP/HTTPS URLs are supported.";return}
+ const opened=window.open(ACTION_URL,"_blank","noopener");
  try{await navigator.clipboard.writeText(value);status.textContent="URL copied. Paste it into GitHub's page_url workflow input, then run the workflow."}
- catch{status.textContent="Clipboard blocked. Copy the URL from the input box, then continue to GitHub."}
- window.open(ACTION_URL,"_blank","noopener");
+ catch{status.textContent="Clipboard blocked. Copy the URL from the input box, then paste it into GitHub's workflow input."}
+ if(!opened)status.textContent+=" Pop-up blocked: use the Open GitHub Actions button.";
 });
 document.getElementById("openActionBtn").addEventListener("click",()=>window.open(ACTION_URL,"_blank","noopener"));
 document.getElementById("copyVlcBtn").addEventListener("click",async()=>{
