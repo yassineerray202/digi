@@ -1,0 +1,27 @@
+name: Validate Digi JavaScript
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Worker JavaScript syntax
+        run: node --input-type=module --check < worker.js
+      - name: Extract browser script
+        run: node -e "const fs=require('fs'); const m=fs.readFileSync('index.html','utf8').match(/<script>([\\s\\S]*?)<\\/script>/i); if(!m) throw new Error('Inline browser script not found'); fs.writeFileSync('/tmp/digi-inline.js',m[1]);"
+      - name: Check browser JavaScript syntax
+        run: node --check /tmp/digi-inline.js
