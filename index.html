@@ -305,7 +305,8 @@
         $("extractBtn").disabled = false;
       }
     }
-\n    async function checkBackend() {
+
+    async function checkBackend() {
       const base = normalizedBase($("backendUrl").value);
       if (!base) { $("backendStatus").textContent = "Enter a Worker URL first."; return; }
       $("backendStatus").textContent = "Checking…";
