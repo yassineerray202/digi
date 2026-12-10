@@ -37,6 +37,53 @@ def main():
     text = "\n\n".join(dumped)
     with open("tvnow-player-source.txt", "w", encoding="utf-8") as stream:
         stream.write(text + "\n")
+
+    # Test the exact public resolver contract called by the player bundle.
+    api_lines = []
+    player_referrers = {
+        "91": "https://tvnow247.top/embed/bein-sports-1-arabic",
+        "92": "https://tvnow247.top/embed/bein-sports-2-arabic",
+    }
+    for channel_id, referer in player_referrers.items():
+        for source_mode in ("cast", "r2", None):
+            suffix = f"?src={source_mode}" if source_mode else ""
+            api_url = f"https://chat.cfbu247.sbs/api/resolve-dlstream/{channel_id}{suffix}"
+            try:
+                req = Request(api_url, headers={
+                    "User-Agent": UA,
+                    "Accept": "application/json, text/plain, */*",
+                    "Referer": referer,
+                    "Origin": "https://tvnow247.top",
+                })
+                opener = build_opener(extract_hls.Redirects())
+                with opener.open(req, timeout=18) as response:
+                    payload = response.read(1024 * 1024).decode("utf-8", errors="replace")
+                    status = response.status
+                import json
+                data = json.loads(payload)
+                api_lines.append(
+                    f"API channel={channel_id} src={source_mode or 'default'} HTTP={status} keys={','.join(sorted(data.keys()))}"
+                )
+                candidate = data.get("proxyPlaylistUrl") or data.get("m3u8")
+                if candidate:
+                    ok, reason = extract_hls.validate_hls_candidate(candidate, referer)
+                    from urllib.parse import urlsplit
+                    parsed = urlsplit(candidate)
+                    api_lines.append(
+                        f"  CANDIDATE {parsed.hostname}{parsed.path} => {'PASS' if ok else 'FAIL'}: {reason}"
+                    )
+                    if ok:
+                        api_lines.append("  VALIDATED_URL=" + candidate)
+                else:
+                    api_lines.append("  No proxyPlaylistUrl or m3u8 field returned.")
+            except Exception as exc:
+                api_lines.append(
+                    f"API channel={channel_id} src={source_mode or 'default'} ERROR {type(exc).__name__}: {str(exc)[:200]}"
+                )
+    api_report = "\n".join(api_lines) + "\n"
+    with open("tvnow-resolver-test.txt", "w", encoding="utf-8") as stream:
+        stream.write(api_report)
+    print(api_report)
     print(text[:18000])
 
 if __name__ == "__main__":
