@@ -2,28 +2,28 @@
 #EXTINF:-1,live.alfajertv.com — Stream 1
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=kYpeqYUXeZFuk37SSx9DQQ&expires=1796933817
-#EXTINF:-1,edge2.candyshop.st — Stream 2
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=T0ock7ua3AegvnTPc_sXcg&expires=1796933881
+#EXTINF:-1,candyshop.st — Stream 2
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=gZ1bLayNuquvcgXqLWNspg&e=1796933822
-#EXTINF:-1,edge3.candyshop.st — Stream 3
+https://candyshop.st/live3/DADY91/index.m3u8?st=PQZcg1L49v5VWyZihnoppQ&e=1796933914
+#EXTINF:-1,edge2.candyshop.st — Stream 3
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=gZ1bLayNuquvcgXqLWNspg&e=1796933822
-#EXTINF:-1,candyshop.st — Stream 4
+https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=PQZcg1L49v5VWyZihnoppQ&e=1796933914
+#EXTINF:-1,edge.candyshop.st — Stream 4
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://candyshop.st/live3/DADY91/index.m3u8?st=gZ1bLayNuquvcgXqLWNspg&e=1796933822
-#EXTINF:-1,edge.candyshop.st — Stream 5
+https://edge.candyshop.st/live3/DADY91/index.m3u8?st=PQZcg1L49v5VWyZihnoppQ&e=1796933914
+#EXTINF:-1,edge3.candyshop.st — Stream 5
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://edge.candyshop.st/live3/DADY91/index.m3u8?st=gZ1bLayNuquvcgXqLWNspg&e=1796933822
+https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=PQZcg1L49v5VWyZihnoppQ&e=1796933914
 #EXTINF:-1,edge1.candyshop.st — Stream 6
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=gZ1bLayNuquvcgXqLWNspg&e=1796933822
+https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=PQZcg1L49v5VWyZihnoppQ&e=1796933914
 #EXTINF:-1,ALWAN LIVE
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://edge.candyshop.st/live3/DADY92/index.m3u8?st=JOpXldNF3M8RHpNbU8J3RQ&e=1796933828
+https://candyshop.st/live3/DADY92/index.m3u8?st=UnD8JRN2-Z2oYKKzkXUAtA&e=1796933921
