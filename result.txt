@@ -4,7 +4,10 @@ Found 1 HLS candidate(s).
 https://daddylivetv.top/embed/stream-91.php
 Found 5 HLS candidate(s).
 
+https://alwanlive.stream/?live=1&server=1
+Found 1 HLS candidate(s).
+
 https://daddylivetv.top/embed/stream-92.php
 Found 5 HLS candidate(s).
 
-Checked 3 page(s). Found 11 unique HLS candidate(s).
+Checked 4 page(s). Found 12 unique HLS candidate(s).
