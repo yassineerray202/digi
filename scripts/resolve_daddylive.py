@@ -14,16 +14,14 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 
 # (channel id, playlist label, Player 1 page/referrer, resolver source)
-# Channels 92 and 93 are explicitly set to Player 1 (r1), never Player 2 (r2).
+# Channel 92 is explicitly set to Player 1 (r1), never Player 2 (r2).
 CHANNELS = [
     ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
     ("92", "Bn sports 2 live", "https://tvnow247.top/embed/bein-sports-2-arabic", "r1"),
-    ("93", "Bn sports 3 live", "https://dlhd.space/albaplayer/stream-93/", "r1"),
 ]
 
 PLAYER1_PAGE_FALLBACKS = {
     "92": "https://tvnow247.top/embed/bein-sports-2-arabic",
-    "93": "https://dlhd.space/albaplayer/stream-93/",
 }
 
 
@@ -130,6 +128,9 @@ def main():
     output = []
     found = set()
     for block in blocks:
+        block_text = "\n".join(block).lower()
+        if "bn sports 3 live" in block_text or "stream-93" in block_text:
+            continue
         matched = next((channel_id for channel_id, *_ in CHANNELS if is_channel_block(block, channel_id)), None)
         if matched and matched in replacements:
             if matched not in found:
