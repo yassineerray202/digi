@@ -239,7 +239,7 @@ def validate_hls_candidate(url, referer):
             return False, f"Playlist request failed: {type(exc).__name__}: {detail[:300]}"
         if status != 200:
             return False, f"Playlist returned HTTP {status}."
-        text_body = body.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n")
+        text_body = body.lstrip(b"\xef\xbb\xbf \t\r\n")
         if not text_body.startswith(b"#EXTM3U"):
             return False, "Candidate did not return an HLS #EXTM3U manifest."
         if content_type.startswith("text/html"):
@@ -304,7 +304,7 @@ def previous_blocks_for_source(source, blocks):
         return []
     return [
         index for index, block in enumerate(blocks)
-        if marker in "\\n".join(block).lower()
+        if marker in "\n".join(block).lower()
     ]
 
 
@@ -327,8 +327,8 @@ def save_playlist_blocks(blocks):
         seen_urls.add(url)
         output.extend(block)
     if seen_urls:
-        with open("result.m3u", "w", encoding="utf-8", newline="\\n") as stream:
-            stream.write("\\n".join(output) + "\\n")
+        with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
+            stream.write("\n".join(output) + "\n")
     return len(seen_urls)
 
 def main():
