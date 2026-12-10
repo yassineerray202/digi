@@ -1,18 +1,18 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const input = process.argv[2] || 'extraction-request.txt';
-const sources = fs.readFileSync(input, 'utf8').split(/\\r?\\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
-const targets = sources.filter(x => /eishha\\.com\\/2026\\/04\\/mbc-3\\.html/i.test(x));
+const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
+const targets = sources.filter(x => /eishha\.com\/2026\/04\/mbc-3\.html/i.test(x));
 (async () => {
   const found = [];
-  if (!targets.length) { fs.writeFileSync('browser-hls.json', '[]\\n'); return; }
+  if (!targets.length) { fs.writeFileSync('browser-hls.json', '[]\n'); return; }
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
     const page = await context.newPage();
     for (const source of targets) {
       const seen = new Set();
-      const record = (url, referer) => { if (/^https?:\\/\\//i.test(url) && /\\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) { seen.add(url); found.push({ source, url, referer: referer || source }); } };
+      const record = (url, referer) => { if (/^https?:\/\//i.test(url) && /\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) { seen.add(url); found.push({ source, url, referer: referer || source }); } };
       page.on('request', req => { try { record(req.url(), req.headers()['referer'] || source); } catch (_) {} });
       page.on('response', res => { try { record(res.url(), res.request().headers()['referer'] || source); } catch (_) {} });
       await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -23,7 +23,7 @@ const targets = sources.filter(x => /eishha\\.com\\/2026\\/04\\/mbc-3\\.html/i.t
       }
       await page.waitForTimeout(12000);
     }
-    fs.writeFileSync('browser-hls.json', JSON.stringify(found, null, 2) + '\\n');
+    fs.writeFileSync('browser-hls.json', JSON.stringify(found, null, 2) + '\n');
     console.log('Captured ' + found.length + ' HLS request(s).');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exit(1); });
