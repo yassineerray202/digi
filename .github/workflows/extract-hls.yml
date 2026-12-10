@@ -9,7 +9,7 @@ on:
       - scripts/check_playlist.py
       - scripts/resolve_daddylive.py
   schedule:
-    - cron: "17 */2 * * *" # Every 2 hours (UTC)
+    - cron: "17 * * * *" # Check every hour (UTC)
   workflow_dispatch:
     inputs:
       page_url:
@@ -25,16 +25,30 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check all currently published channels first
+        id: precheck
+        run: |
+          python scripts/check_playlist.py
+          if grep -qE '^(FAIL|PAGE ONLY)' health.txt; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+            echo "At least one channel failed validation; refreshing sources."
+          else
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
+            echo "All published direct HLS channels passed; keeping current links."
+          fi
+
       - name: Capture browser HLS requests for JavaScript players
-        if: github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com')
+        if: steps.precheck.outputs.refresh == 'true' && (github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com'))
         run: |
           if grep -q "eishha.com/2026/04/mbc-3.html" extraction-request.txt || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             npm install --no-save playwright
@@ -43,7 +57,9 @@ jobs:
           else
             echo "[]" > browser-hls.json
           fi
-      - name: Scan public page HTML
+
+      - name: Scan configured public source pages
+        if: steps.precheck.outputs.refresh == 'true'
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
         run: |
@@ -52,19 +68,28 @@ jobs:
           else
             python scripts/extract_hls.py --file extraction-request.txt
           fi
-      - name: Refresh DaddyLive channels through public player resolver
+
+      - name: Refresh DaddyLive channels using configured player sources
+        if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/resolve_daddylive.py
-      - name: Check current playlist entries
+
+      - name: Check refreshed playlist
+        if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/check_playlist.py
-      - name: Save GitHub VLC playlist
+
+      - name: Keep health report when no refresh was needed
+        if: steps.precheck.outputs.refresh != 'true'
+        run: echo "No refresh needed. Existing playlist passed the hourly check." >> health.txt
+
+      - name: Save GitHub playlists and health report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add result.m3u smarters.m3u result.txt health.txt resolve-report.txt
           if git diff --cached --quiet; then
-            echo "The generated playlist has not changed."
+            echo "No playlist or report changes to save."
           else
-            git commit -m "Update extracted VLC playlist"
+            git commit -m "Hourly channel health check and refresh"
             git pull --rebase origin main
             git push
           fi
