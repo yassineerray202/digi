@@ -33,11 +33,10 @@ jobs:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            PAGE_URL="$PAGE_URL_INPUT"
+            python scripts/extract_hls.py "$PAGE_URL_INPUT"
           else
-            PAGE_URL="$(cat extraction-request.txt)"
+            python scripts/extract_hls.py --file extraction-request.txt
           fi
-          python scripts/extract_hls.py "$PAGE_URL"
       - name: Save GitHub VLC playlist
         run: |
           git config user.name "github-actions[bot]"
