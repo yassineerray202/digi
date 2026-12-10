@@ -5,5 +5,6 @@ compatibility_date = "2026-12-10"
 [vars]
 CHANNEL_NAME = "My Channel"
 ALLOWED_HOSTS = ""
+PAGE_ALLOWED_HOSTS = ""
 # Add the stream provider's exact CDN hostnames to ALLOWED_HOSTS when needed.
 # Store UPSTREAM_URL, REFRESH_URL, REFRESH_HEADERS_JSON and REFRESH_BODY_JSON as Worker secrets.
