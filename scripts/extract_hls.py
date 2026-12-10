@@ -143,11 +143,15 @@ def extract_source(source):
 def write(entries,message,default_referrer=None):
     lines=["#EXTM3U"]
     for n,item in enumerate(entries,1):
+        label=None
         if isinstance(item,tuple):
-            url,referrer=item
+            if len(item)==3:
+                url,referrer,label=item
+            else:
+                url,referrer=item
         else:
             url,referrer=item,default_referrer
-        lines.append(f"#EXTINF:-1,{urlsplit(url).hostname} — Stream {n}")
+        lines.append(f"#EXTINF:-1,{label or (urlsplit(url).hostname + ' — Stream ' + str(n))}")
         if referrer:
             lines.append("#EXTVLCOPT:http-referrer="+referrer)
         lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -177,6 +181,10 @@ def main():
     reports=[]
     for source in sources:
         entries,message=extract_source(source)
+        # Publish stream-92 as one separate entry with the requested channel name.
+        if "stream-92.php" in source.lower() and entries:
+            first=entries[0]
+            entries=[(first[0],first[1],"ALWAN LIVE")]
         reports.append(f"{source}\n{message}")
         for item in entries:
             if not any(existing[0]==item[0] for existing in all_entries):
