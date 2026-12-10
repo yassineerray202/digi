@@ -71,9 +71,9 @@
 
       <aside class="card">
         <h2>Backend connection</h2>
-        <p class="hint">Enter the deployed Worker base URL. Do not include a path such as /stream.m3u8.</p>
-        <label for="backendUrl">Worker URL</label>
-        <div class="row"><input id="backendUrl" type="url" placeholder="https://digi-stream-manager.example.workers.dev"><button class="btn secondary" id="saveBackendBtn">Save</button></div>
+        <p class="hint">Enter your deployed Cloudflare Worker base URL here — NOT the TV/channel webpage. Example: https://digi-stream-manager.YOUR-SUBDOMAIN.workers.dev</p>
+        <label for="backendUrl">Cloudflare Worker base URL</label>
+        <div class="row"><input id="backendUrl" type="url" placeholder="https://digi-stream-manager.your-subdomain.workers.dev"><button class="btn secondary" id="saveBackendBtn">Save</button></div>
         <div class="actions"><button class="btn ghost" id="checkBtn">Check backend</button></div>
         <div class="status" id="backendStatus" aria-live="polite">Backend URL not configured.</div>
 
@@ -116,16 +116,38 @@
     $("backendUrl").value = backend;
 
     function normalizedBase(value) {
-      return value.trim().replace(/\/+$/, "");
+      return value.trim().replace(/\\/+$/, "");
+    }
+    function validateBackendUrl(value) {
+      const raw = normalizedBase(value);
+      if (!raw) return { ok:false, error:"Enter your Cloudflare Worker URL first." };
+      let u;
+      try { u = new URL(raw); } catch {
+        return { ok:false, error:"Invalid Worker URL. Example: https://digi-stream-manager.your-subdomain.workers.dev" };
+      }
+      if (u.protocol !== "https:") return { ok:false, error:"The Worker URL must use HTTPS." };
+      if (u.pathname !== "/" || u.search || u.hash) {
+        return { ok:false, error:"This is a channel webpage URL, not a Worker URL. Put it in Webpage HLS extractor above. The Worker URL must be only the root address, such as https://digi-stream-manager.your-subdomain.workers.dev" };
+      }
+      return { ok:true, base:u.origin };
     }
     function stableUrl(path) {
-      const base = normalizedBase($("backendUrl").value);
-      return base ? base + path : "";
+      const checked = validateBackendUrl($("backendUrl").value);
+      return checked.ok ? checked.base + path : "";
     }
-    function refreshLinks() {
-      $("stableStream").textContent = stableUrl("/stream.m3u8") || "Set your Worker URL first.";
-      $("stablePlaylist").textContent = stableUrl("/playlist.m3u") || "Set your Worker URL first.";
+    if (backend) {
+      const saved = validateBackendUrl(backend);
+      if (!saved.ok) {
+        localStorage.removeItem("digi_backend_url");
+        backend = "";
+        $("backendUrl").value = "";
+        $("backendStatus").textContent = saved.error;
+      } else {
+        backend = saved.base;
+        $("backendUrl").value = backend;
+      }
     }
+
     function maskedUrl(raw) {
       try {
         const u = new URL(raw);
@@ -274,11 +296,14 @@
     }
 
     async function extractPage() {
-      const base = normalizedBase($("backendUrl").value);
+      const checked = validateBackendUrl($("backendUrl").value);
+      const base = checked.ok ? checked.base : "";
       const page = $("pageUrl").value.trim();
-      if (!base) {
-        $("extractStatus").textContent = "Deploy the Worker and enter its base URL in Backend connection first.";
+      if (!checked.ok) {
+        $("extractStatus").textContent = checked.error + " Deploy the Worker first, then paste its workers.dev address into Backend connection.";
         $("extractStatus").className = "status bad";
+        $("backendStatus").textContent = checked.error;
+        $("backendStatus").className = "status bad";
         return;
       }
       try { new URL(page); } catch {
@@ -307,8 +332,15 @@
     }
 
     async function checkBackend() {
-      const base = normalizedBase($("backendUrl").value);
-      if (!base) { $("backendStatus").textContent = "Enter a Worker URL first."; return; }
+      const checked = validateBackendUrl($("backendUrl").value);
+      if (!checked.ok) {
+        $("backendStatus").textContent = checked.error;
+        $("backendStatus").className = "status bad";
+        $("backendPill").innerHTML = '<span class="dot" style="background:var(--bad)"></span>Worker URL needed';
+        refreshLinks();
+        return false;
+      }
+      const base = checked.base;
       $("backendStatus").textContent = "Checking…";
       try {
         const response = await fetch(base + "/api/status", { cache:"no-store" });
@@ -332,7 +364,25 @@
       }
     }
     $("saveBackendBtn").addEventListener("click", () => {
-      backend = normalizedBase($("backendUrl").value);
+      const raw = normalizedBase($("backendUrl").value);
+      if (!raw) {
+        backend = "";
+        $("backendUrl").value = "";
+        localStorage.removeItem("digi_backend_url");
+        $("backendStatus").textContent = "Worker URL cleared.";
+        $("backendStatus").className = "status";
+        $("backendPill").innerHTML = '<span class="dot"></span>Backend not configured';
+        refreshLinks();
+        return;
+      }
+      const checked = validateBackendUrl(raw);
+      if (!checked.ok) {
+        $("backendStatus").textContent = checked.error;
+        $("backendStatus").className = "status bad";
+        refreshLinks();
+        return;
+      }
+      backend = checked.base;
       $("backendUrl").value = backend;
       localStorage.setItem("digi_backend_url", backend);
       refreshLinks();
