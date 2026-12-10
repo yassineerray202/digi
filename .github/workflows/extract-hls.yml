@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - .github/workflows/extract-hls.yml
       - extraction-request.txt
       - scripts/extract_hls.py
       - scripts/check_playlist.py
