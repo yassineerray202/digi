@@ -38,7 +38,7 @@ jobs:
         run: |
           if grep -q "eishha.com/2026/04/mbc-3.html" extraction-request.txt || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             npm install --no-save playwright
-            npx playwright install --with-deps chromium
+            npx playwright install chromium
             node scripts/capture_hls.js extraction-request.txt
           else
             echo "[]" > browser-hls.json
