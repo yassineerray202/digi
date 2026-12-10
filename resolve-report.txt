@@ -1,4 +1,5 @@
-PASS Bn sports 1 live: fresh public resolver URL validated with its HLS manifest and first media segment. Header requirement: none.
-KEEP Bn sports 2 live: actual DaddyLive Player 2 is browser-ticketed; the separate TVNow r2 endpoint is not used as a substitute.
+PASS Bn sports 1 live: Player configured direct HLS candidate validated with its manifest and first media segment.
+PASS Bn sports 2 live: Player 1 direct HLS candidate validated with its manifest and first media segment.
+PAGE ONLY Bn sports 3 live: Player 1 webpage route selected; no direct HLS URL was validated. RemoteDisconnected: Remote end closed connection without response
 
 Playlist entries after resolver: 4

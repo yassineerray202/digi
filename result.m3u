@@ -2,14 +2,14 @@
 #EXTINF:-1,live.alfajertv.com — Stream 1
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=ASzk-nRICpJ8uud1R9G97A&expires=1796948361
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=noFQGqLki3Mctx1xf0k0wA&expires=1796948427
 #EXTINF:-1,Bn sports 1 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797023964&k=d6c45c0a70450cf8f668ebd3919f1c2e&src=r2
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797024029&k=29b71f04880adeb0bc1f250d55e796df&src=r2
 #EXTINF:-1,Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjIxN18xODFfNjRfNjFfMTMzOSIsInRzIjoxNzk2OTMzNTA1ODQwfQ
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzBfMjA4XzEzMzkiLCJ0cyI6MTc5NjkzNzYzMTExOX0
 #EXTINF:-1,Bn sports 3 live
-#EXTVLCOPT:http-referrer=https://daddylivetv.top/watch.php?id=93
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36
-https://dlhd.space/albaplayer/stream-93/?serv=2
+#EXTVLCOPT:http-referrer=https://dlhd.space/albaplayer/stream-93/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://dlhd.space/albaplayer/stream-93/
