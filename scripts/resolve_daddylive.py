@@ -1,33 +1,41 @@
 #!/usr/bin/env python3
-"""Resolve DaddyLive 91/92 through the public resolver used by their embedded player."""
+"""Refresh selected DaddyLive channels using their explicitly chosen public player source."""
 from __future__ import annotations
 
 import json
 import sys
 from urllib.parse import urlsplit
-from urllib.request import Request, build_opener
+from urllib.request import Request
 
 sys.path.insert(0, "scripts")
 import extract_hls
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
-# Only channel 91 is refreshed through this TVNow resolver.
-# Channel 92's actual DaddyLive Player 2 is served by a browser-ticketed embed,
-# so do not substitute the separate TVNow "r2" resolver output for it.
+
+# (channel id, playlist label, Player 1 page/referrer, resolver source)
+# Channels 92 and 93 are explicitly set to Player 1 (r1), never Player 2 (r2).
 CHANNELS = [
-    ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic"),
+    ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
+    ("92", "Bn sports 2 live", "https://tvnow247.top/embed/bein-sports-2-arabic", "r1"),
+    ("93", "Bn sports 3 live", "https://dlhd.space/albaplayer/stream-93/", "r1"),
 ]
 
+PLAYER1_PAGE_FALLBACKS = {
+    "92": "https://tvnow247.top/embed/bein-sports-2-arabic",
+    "93": "https://dlhd.space/albaplayer/stream-93/",
+}
 
-def request_json(channel_id, referer):
-    url = API + channel_id + "?src=r2"
+
+def request_json(channel_id, referer, source):
+    url = API + channel_id + "?src=" + source
+    page = urlsplit(referer)
     headers = {
         "User-Agent": UA,
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "en-US,en;q=0.9",
         "Referer": referer,
-        "Origin": "https://tvnow247.top",
+        "Origin": f"{page.scheme}://{page.netloc}",
     }
     request = Request(url, headers=headers)
     opener = extract_hls.build_opener(extract_hls.Redirects())
@@ -53,36 +61,23 @@ def get_current_blocks(path):
         with open(path, "r", encoding="utf-8") as stream:
             text = stream.read()
     except FileNotFoundError:
-        text = "#EXTM3U\n"
+        text = "#EXTM3U\\n"
     return extract_hls.parse_m3u_blocks(text)
 
 
-def block_url(block):
-    return next(
-        (line.strip() for line in reversed(block)
-         if line.strip().startswith(("https://", "http://"))),
-        None,
-    )
-
-
 def is_channel_block(block, channel_id):
-    text = "\n".join(block).lower()
-    if channel_id == "91" and (
-        "bn sports 1 live" in text or "daddylive 91" in text
-    ):
+    text = "\\n".join(block).lower()
+    label = {
+        "91": "bn sports 1 live",
+        "92": "bn sports 2 live",
+        "93": "bn sports 3 live",
+    }[channel_id]
+    if label in text:
         return True
-    if channel_id == "92" and (
-        "bn sports 2 live" in text or "alwan live" in text
-    ):
-        return True
-    return (
-        f"dady{channel_id}" in text
-        or f"stream={channel_id}" in text
-        or f"/{channel_id}/index.m3u8" in text
-    )
+    return f"dady{channel_id}" in text or f"stream={channel_id}" in text or f"/{channel_id}/index.m3u8" in text
 
 
-def make_block(label, url, referer):
+def make_block(label, url, referer=None):
     lines = [f"#EXTINF:-1,{label}"]
     if referer:
         lines.append("#EXTVLCOPT:http-referrer=" + referer)
@@ -96,9 +91,9 @@ def main():
     report = []
     replacements = {}
 
-    for channel_id, label, referer in CHANNELS:
+    for channel_id, label, referer, source in CHANNELS:
         try:
-            candidates = request_json(channel_id, referer)
+            candidates = request_json(channel_id, referer, source)
             checked = []
             selected = None
             selected_referrer = None
@@ -107,32 +102,35 @@ def main():
                 checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: no-referrer {reason}")
                 if ok:
                     selected = candidate
-                    selected_referrer = None
                     break
                 ok, reason = extract_hls.validate_hls_candidate(candidate, referer)
-                checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: page-referrer {reason}")
+                checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: Player 1 page-referrer {reason}")
                 if ok:
                     selected = candidate
                     selected_referrer = referer
                     break
             if not selected:
-                raise RuntimeError("No resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
+                raise RuntimeError("No Player 1 resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
             replacements[channel_id] = make_block(label, selected, selected_referrer)
             report.append(
-                f"PASS {label}: fresh public resolver URL validated with its HLS manifest and first media segment. "
-                f"Header requirement: {'page Referer' if selected_referrer else 'none'}."
+                f"PASS {label}: Player {1 if channel_id in ('92', '93') else 'configured'} direct HLS candidate "
+                "validated with its manifest and first media segment."
             )
         except Exception as exc:
-            report.append(f"KEEP {label}: refresh failed; previous playlist entry is retained. {type(exc).__name__}: {str(exc)[:350]}")
+            if channel_id in PLAYER1_PAGE_FALLBACKS:
+                # Do not retain an old Player 2 URL when Player 1 cannot be resolved.
+                replacements[channel_id] = make_block(label, PLAYER1_PAGE_FALLBACKS[channel_id], referer)
+                report.append(
+                    f"PAGE ONLY {label}: Player 1 webpage route selected; no direct HLS URL was validated. "
+                    f"{type(exc).__name__}: {str(exc)[:300]}"
+                )
+            else:
+                report.append(f"KEEP {label}: refresh failed; previous entry retained. {type(exc).__name__}: {str(exc)[:300]}")
 
     output = []
     found = set()
     for block in blocks:
-        matched = None
-        for channel_id, label, _ in CHANNELS:
-            if is_channel_block(block, channel_id):
-                matched = channel_id
-                break
+        matched = next((channel_id for channel_id, *_ in CHANNELS if is_channel_block(block, channel_id)), None)
         if matched and matched in replacements:
             if matched not in found:
                 output.append(replacements[matched])
@@ -140,18 +138,14 @@ def main():
         else:
             output.append(block)
 
-    # If a configured channel did not already exist, append the newly validated entry.
-    for channel_id, _, _ in CHANNELS:
+    for channel_id, _, _, _ in CHANNELS:
         if channel_id in replacements and channel_id not in found:
             output.append(replacements[channel_id])
 
-    # Keep channel 92's existing entry unchanged until a provider-authorized
-    # direct M3U source for the website's Player 2 is available.
-    report.append("KEEP Bn sports 2 live: actual DaddyLive Player 2 is browser-ticketed; the separate TVNow r2 endpoint is not used as a substitute.")
     count = extract_hls.save_playlist_blocks(output)
-    with open("resolve-report.txt", "w", encoding="utf-8", newline="\n") as stream:
-        stream.write("\n".join(report) + f"\n\nPlaylist entries after resolver: {count}\n")
-    print("\n".join(report))
+    with open("resolve-report.txt", "w", encoding="utf-8", newline="\\n") as stream:
+        stream.write("\\n".join(report) + f"\\n\\nPlaylist entries after resolver: {count}\\n")
+    print("\\n".join(report))
     print(f"Playlist entries after resolver: {count}")
 
 
