@@ -86,85 +86,106 @@ def scan(text,base):
         if p.scheme in ("http","https") and p.hostname and u not in frames: frames.append(u)
     return found,frames
 
-def write(urls,msg,referrer=None):
-    lines=["#EXTM3U"]
-    for n,u in enumerate(urls,1):
-        lines.append(f"#EXTINF:-1,{urlsplit(u).hostname} — Stream {n}")
-        if referrer:
-            lines.append("#EXTVLCOPT:http-referrer="+referrer)
-        lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-        lines.append(u)
-    if not urls:
-        lines.append("# "+msg.replace("\n"," "))
-    with open("result.m3u","w",encoding="utf-8",newline="\n") as f:
-        f.write("\n".join(lines)+"\n")
-    with open("result.txt","w",encoding="utf-8",newline="\n") as f:
-        f.write(msg+"\n")
 
-def main():
-    source=sys.argv[1].strip() if len(sys.argv)>1 else ""
+def extract_source(source):
+    source=source.strip()
     if not source:
-        print("Missing URL.")
-        sys.exit(2)
+        return [], "Empty input."
     try:
         public_url(source)
     except ValueError as exc:
-        write([], "Input rejected: " + str(exc))
-        return
+        return [], "Input rejected: " + str(exc)
 
     path=urlsplit(source).path.lower()
     if path.endswith(".m3u8") or path.endswith(".m3"):
-        found=[source]
-        errors=[]
-    else:
-        queue=deque([source])
-        seen=set()
-        found=[]
-        errors=[]
-        opener=build_opener(Redirects())
-        while queue and len(seen)<MAX_PAGES and len(found)<20:
-            current=queue.popleft()
-            if current in seen:
-                continue
-            seen.add(current)
-            try:
-                page,base=fetch(current,opener)
-                urls,frames=scan(page,base)
-                for url in urls:
-                    if url not in found:
-                        found.append(url)
-                for frame in frames:
-                    if frame not in seen and len(seen)+len(queue)<MAX_PAGES:
-                        queue.append(frame)
-            except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
-                errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
+        return [(source, None)], "Direct HLS URL supplied."
 
-    # The repository owner explicitly approved publishing the detected URL in this public repository.
-    # Query strings are retained because the provider may require their signed token.
-    published=[]
-    for url in found:
-        parts=urlsplit(url)
-        clean=parts._replace(fragment="").geturl()
-        if clean not in published:
-            published.append(clean)
+    queue=deque([source])
+    seen=set()
+    found=[]
+    errors=[]
+    opener=build_opener(Redirects())
+    while queue and len(seen)<MAX_PAGES and len(found)<20:
+        current=queue.popleft()
+        if current in seen:
+            continue
+        seen.add(current)
+        try:
+            page,base=fetch(current,opener)
+            urls,frames=scan(page,base)
+            for url in urls:
+                if not any(existing[0]==url for existing in found):
+                    found.append((url,base))
+            for frame in frames:
+                if frame not in seen and len(seen)+len(queue)<MAX_PAGES:
+                    queue.append(frame)
+        except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
+            errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
 
-    source_parts=urlsplit(source)
-    referrer=f"{source_parts.scheme}://{source_parts.netloc}/" if source_parts.scheme in ("http","https") else None
-    if published:
-        message=(
-            f"Found and published {len(published)} HLS candidate(s) to result.m3u. "
-            "The playlist includes VLC Referer and User-Agent options. "
-            "The source URL may contain an expiring token and is visible to anyone because this repository is public."
-        )
+    if found:
+        return found, f"Found {len(found)} HLS candidate(s)."
+    message=(
+        "No direct HLS URL was exposed in the page HTML or linked iframe HTML. "
+        "The page may create its stream dynamically with JavaScript or require a provider-specific integration."
+    )
+    if errors:
+        message+=" Fetch notes: "+" | ".join(errors[:3])
+    return [],message
+
+
+def write(entries,message,default_referrer=None):
+    lines=["#EXTM3U"]
+    for n,item in enumerate(entries,1):
+        if isinstance(item,tuple):
+            url,referrer=item
+        else:
+            url,referrer=item,default_referrer
+        lines.append(f"#EXTINF:-1,{urlsplit(url).hostname} — Stream {n}")
+        if referrer:
+            lines.append("#EXTVLCOPT:http-referrer="+referrer)
+        lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        lines.append(url)
+    if not entries:
+        lines.append("# "+message.replace("\n"," "))
+    with open("result.m3u","w",encoding="utf-8",newline="\n") as stream:
+        stream.write("\n".join(lines)+"\n")
+    with open("result.txt","w",encoding="utf-8",newline="\n") as stream:
+        stream.write(message+"\n")
+
+
+def main():
+    if len(sys.argv)>2 and sys.argv[1]=="--file":
+        request_file=sys.argv[2]
+        with open(request_file,encoding="utf-8") as stream:
+            sources=[line.strip() for line in stream if line.strip() and not line.lstrip().startswith("#")]
     else:
-        message=(
-            "No direct HLS URL was exposed in the page HTML or linked iframe HTML. "
-            "The page may create its stream dynamically with JavaScript or require a provider-specific integration."
+        sources=[value.strip() for value in sys.argv[1:] if value.strip()]
+
+    if not sources:
+        write([],"No webpage URLs were provided.")
+        print("No webpage URLs were provided.")
+        return
+
+    all_entries=[]
+    reports=[]
+    for source in sources:
+        entries,message=extract_source(source)
+        reports.append(f"{source}\\n{message}")
+        for item in entries:
+            if not any(existing[0]==item[0] for existing in all_entries):
+                all_entries.append(item)
+
+    summary=f"Checked {len(sources)} page(s). Found {len(all_entries)} unique HLS candidate(s)."
+    report="\\n\\n".join(reports)+"\\n\\n"+summary
+    if all_entries:
+        summary+=(
+            " Published to result.m3u with VLC Referer and User-Agent options. "
+            "Stream URLs, including query tokens, are visible to anyone because this repository is public and may expire."
         )
-        if errors:
-            message+=" Fetch notes: "+" | ".join(errors[:3])
-    write(published,message,referrer)
-    print(message)
+    write(all_entries,summary)
+    with open("result.txt","w",encoding="utf-8",newline="\\n") as stream:
+        stream.write(report+"\\n")
+    print(summary)
 
 if __name__=="__main__":
     main()
