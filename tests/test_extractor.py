@@ -22,11 +22,22 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(urls, [])
         self.assertEqual(frames, ["https://watch.example.test/embed/player"])
 
-    def test_keeps_query_string_candidate_for_private_publish_check(self):
-        page = '<source src="https://cdn.example.test/live.m3u8?token=sample">'
-        urls, frames = extract_hls.scan(page, "https://watch.example.test/channel")
-        self.assertEqual(urls, ["https://cdn.example.test/live.m3u8?token=sample"])
-        self.assertEqual(frames, [])
+    def test_m3u_keeps_query_and_adds_vlc_headers(self):
+        import os
+        import tempfile
+        url = "https://cdn.example.test/live.m3u8?token=sample"
+        with tempfile.TemporaryDirectory() as directory:
+            previous = os.getcwd()
+            try:
+                os.chdir(directory)
+                extract_hls.write([url], "published", "https://watch.example.test/")
+                with open("result.m3u", encoding="utf-8") as stream:
+                    content = stream.read()
+                self.assertIn("#EXTVLCOPT:http-referrer=https://watch.example.test/", content)
+                self.assertIn("#EXTVLCOPT:http-user-agent=Mozilla/5.0", content)
+                self.assertIn(url, content)
+            finally:
+                os.chdir(previous)
 
 
 if __name__ == "__main__":
