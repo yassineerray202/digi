@@ -54,8 +54,10 @@ def main():
     hls.append((h.rstrip(");,"),final))
   except Exception as e:out.append(f"ERROR {kind} {urlsplit(u).netloc}{urlsplit(u).path} {type(e).__name__}: {str(e)[:180]}")
  for u,ref in dict.fromkeys(hls):
-  ok,why=extract_hls.validate_hls_candidate(u,ref)
-  p=urlsplit(u);out.append(f"HLS {p.netloc}{p.path} => {'PASS' if ok else 'FAIL'} {why}")
+  p=urlsplit(u)
+  for test_ref in (URL, REF):
+   ok,why=extract_hls.validate_hls_candidate(u,test_ref)
+   out.append(f"HLS {p.netloc}{p.path} referrer={urlsplit(test_ref).netloc} => {'PASS' if ok else 'FAIL'} {why}")
  report="\n".join(out)+"\n"
  open("player2-embed-inspection.txt","w",encoding="utf-8").write(report)
  print(report[:25000])
