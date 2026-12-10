@@ -332,6 +332,16 @@ def save_playlist_blocks(blocks):
     if seen_urls:
         with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
             stream.write("\n".join(output) + "\n")
+
+        # A second copy for players that reject VLC-specific #EXTVLCOPT directives.
+        smarters_output = ["#EXTM3U"]
+        for block in blocks:
+            channel = next((line for line in block if line.startswith("#EXTINF:")), None)
+            media_url = next((line.strip() for line in reversed(block) if line.strip().startswith(("http://", "https://"))), None)
+            if channel and media_url:
+                smarters_output.extend([channel, media_url])
+        with open("smarters.m3u", "w", encoding="utf-8", newline="\n") as stream:
+            stream.write("\n".join(smarters_output) + "\n")
     return len(seen_urls)
 
 def main():
