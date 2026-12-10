@@ -184,7 +184,10 @@ def request_hls_resource(opener, url, referer, limit, byte_range=None):
         final_url = public_url(response.geturl())
         body = response.read(limit + 1)
         if len(body) > limit:
-            raise ValueError("HLS response exceeded the allowed size.")
+            if byte_range:
+                body = body[:limit]
+            else:
+                raise ValueError("HLS response exceeded the allowed size.")
         return response.status, (response.headers.get("Content-Type") or "").lower(), final_url, body
 
 
