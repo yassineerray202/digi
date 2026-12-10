@@ -53,8 +53,8 @@ class Frames(HTMLParser):
                 if k.lower()=="src" and v: self.urls.append(v); break
 
 def decode(text):
-    text=html.unescape(text).replace(r"\/","/")
-    for a,b in [(r"\\u0026","&"),(r"\\x26","&"),(r"\\u003a",":")]:
+    text=html.unescape(text).replace(r"\\/","/")
+    for a,b in [(r"\\\\u0026","&"),(r"\\\\x26","&"),(r"\\\\u003a",":")]:
         text=re.sub(a,b,text,flags=re.I)
     return text
 
@@ -65,8 +65,7 @@ def fetch(url,opener,referer=None):
         "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
         "Accept-Language":"en-US,en;q=0.9",
     }
-    if referer:
-        headers["Referer"]=referer
+    if referer: headers["Referer"]=referer
     req=Request(url,headers=headers)
     with opener.open(req,timeout=20) as res:
         final=public_url(res.geturl())
@@ -93,350 +92,177 @@ def scan(text,base):
         if p.scheme in ("http","https") and p.hostname and u not in frames: frames.append(u)
     return found,frames
 
-
 def extract_source(source):
     source=source.strip()
-    if not source:
-        return [], "Empty input."
-    try:
-        public_url(source)
-    except ValueError as exc:
-        return [], "Input rejected: " + str(exc)
-
+    if not source: return [], "Empty input."
+    try: public_url(source)
+    except ValueError as exc: return [], "Input rejected: " + str(exc)
     path=urlsplit(source).path.lower()
-    if path.endswith(".m3u8") or path.endswith(".m3"):
-        return [(source, None)], "Direct HLS URL supplied."
-
-    queue=deque([(source,None)])
-    seen=set()
-    found=[]
-    errors=[]
+    if path.endswith(".m3u8") or path.endswith(".m3"): return [(source, None)], "Direct HLS URL supplied."
+    queue=deque([(source,None)]); seen=set(); found=[]; errors=[]
     opener=build_opener(Redirects())
     while queue and len(seen)<MAX_PAGES and len(found)<20:
         current,parent=queue.popleft()
-        if current in seen:
-            continue
+        if current in seen: continue
         seen.add(current)
         try:
             page,base=fetch(current,opener,parent)
             urls,frames=scan(page,base)
             for url in urls:
-                if not any(existing[0]==url for existing in found):
-                    found.append((url,base))
+                if not any(existing[0]==url for existing in found): found.append((url,base))
             for frame in frames:
-                if frame not in seen and len(seen)+len(queue)<MAX_PAGES:
-                    queue.append((frame,base))
+                if frame not in seen and len(seen)+len(queue)<MAX_PAGES: queue.append((frame,base))
         except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
             errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
-
-    if found:
-        return found, f"Found {len(found)} HLS candidate(s)."
-    message=(
-        "No direct HLS URL was exposed in the page HTML or linked iframe HTML. "
-        "The page may create its stream dynamically with JavaScript or require a provider-specific integration."
-    )
-    if errors:
-        message+=" Fetch notes: "+" | ".join(errors[:3])
+    if found: return found, f"Found {len(found)} HLS candidate(s)."
+    message="No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration."
+    if errors: message+=" Fetch notes: "+" | ".join(errors[:3])
     return [],message
-
 
 def write(entries,message,default_referrer=None):
     lines=["#EXTM3U"]
     for n,item in enumerate(entries,1):
         label=None
         if isinstance(item,tuple):
-            if len(item)==3:
-                url,referrer,label=item
-            else:
-                url,referrer=item
-        else:
-            url,referrer=item,default_referrer
+            if len(item)==3: url,referrer,label=item
+            else: url,referrer=item
+        else: url,referrer=item,default_referrer
         lines.append(f"#EXTINF:-1,{label or (urlsplit(url).hostname + ' — Stream ' + str(n))}")
-        if referrer:
-            lines.append("#EXTVLCOPT:http-referrer="+referrer)
+        if referrer: lines.append("#EXTVLCOPT:http-referrer="+referrer)
         lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
         lines.append(url)
-    if not entries:
-        lines.append("# "+message.replace("\n"," "))
-    with open("result.m3u","w",encoding="utf-8",newline="\n") as stream:
-        stream.write("\n".join(lines)+"\n")
-    with open("result.txt","w",encoding="utf-8",newline="\n") as stream:
-        stream.write(message+"\n")
-
-
+    if not entries: lines.append("# "+message.replace("\n"," "))
+    with open("result.m3u","w",encoding="utf-8",newline="\n") as stream: stream.write("\n".join(lines)+"\n")
+    with open("result.txt","w",encoding="utf-8",newline="\n") as stream: stream.write(message+"\n")
 
 def request_hls_resource(opener, url, referer, limit, byte_range=None):
-    """Fetch a public HLS resource with the same browser headers used by VLC."""
     public_url(url)
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/vnd.apple.mpegurl,application/x-mpegURL,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9",
-    }
+    headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"application/vnd.apple.mpegurl,application/x-mpegURL,*/*;q=0.8","Accept-Language":"en-US,en;q=0.9"}
     if referer:
-        headers["Referer"] = referer
-        p = urlsplit(referer)
-        headers["Origin"] = f"{p.scheme}://{p.netloc}"
-    if byte_range:
-        headers["Range"] = byte_range
-    request = Request(url, headers=headers)
-    with opener.open(request, timeout=15) as response:
-        final_url = public_url(response.geturl())
-        body = response.read(limit + 1)
-        if len(body) > limit:
-            if byte_range:
-                body = body[:limit]
-            else:
-                raise ValueError("HLS response exceeded the allowed size.")
-        return response.status, (response.headers.get("Content-Type") or "").lower(), final_url, body
+        headers["Referer"]=referer
+        p=urlsplit(referer); headers["Origin"]=f"{p.scheme}://{p.netloc}"
+    if byte_range: headers["Range"]=byte_range
+    request=Request(url,headers=headers)
+    with opener.open(request,timeout=15) as response:
+        final_url=public_url(response.geturl()); body=response.read(limit+1)
+        if len(body)>limit:
+            if byte_range: body=body[:limit]
+            else: raise ValueError("HLS response exceeded the allowed size.")
+        return response.status,(response.headers.get("Content-Type") or "").lower(),final_url,body
 
-
-def next_hls_media_uri(manifest_text, manifest_url):
-    """Prefer a variant playlist for master manifests, otherwise test the newest segment."""
-    variant_pending = False
-    variants = []
-    segments = []
+def next_hls_media_uri(manifest_text,manifest_url):
+    variant_pending=False; variants=[]; segments=[]
     for raw_line in manifest_text.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line.startswith("#EXT-X-STREAM-INF:"):
-            variant_pending = True
-            continue
-        if line.startswith("#"):
-            continue
-        absolute = urljoin(manifest_url, line)
-        public_url(absolute)
-        if variant_pending:
-            variants.append(absolute)
-            variant_pending = False
-        else:
-            segments.append(absolute)
-    if variants:
-        return variants[0]
-    if segments:
-        return segments[-1]
+        line=raw_line.strip()
+        if not line: continue
+        if line.startswith("#EXT-X-STREAM-INF:"): variant_pending=True; continue
+        if line.startswith("#"): continue
+        absolute=urljoin(manifest_url,line); public_url(absolute)
+        if variant_pending: variants.append(absolute); variant_pending=False
+        else: segments.append(absolute)
+    if variants: return variants[0]
+    if segments: return segments[-1]
     return None
 
-
-def validate_hls_candidate(url, referer):
-    """Return (True, message) only after an HLS manifest and a media segment respond."""
-    opener = build_opener(Redirects())
-    current = url
-    visited = set()
+def validate_hls_candidate(url,referer):
+    opener=build_opener(Redirects()); current=url; visited=set()
     for _ in range(5):
-        if current in visited:
-            return False, "Nested HLS playlists contain a loop."
+        if current in visited: return False,"Nested HLS playlists contain a loop."
         visited.add(current)
-        try:
-            status, content_type, final_url, body = request_hls_resource(
-                opener, current, referer, MAX_BYTES
-            )
-        except Exception as exc:
-            detail = str(exc)
-            if hasattr(exc, "read"):
-                try:
-                    detail += " | " + exc.read(500).decode("utf-8", errors="replace")
-                except Exception:
-                    pass
-            return False, f"Playlist request failed: {type(exc).__name__}: {detail[:300]}"
-        if status != 200:
-            return False, f"Playlist returned HTTP {status}."
-        text_body = body.lstrip(b"\xef\xbb\xbf \t\r\n")
-        if not text_body.startswith(b"#EXTM3U"):
-            return False, "Candidate did not return an HLS #EXTM3U manifest."
-        if content_type.startswith("text/html"):
-            return False, "Candidate returned HTML instead of an HLS manifest."
-        manifest_text = body.decode("utf-8", errors="replace")
-        media_uri = next_hls_media_uri(manifest_text, final_url)
-        if not media_uri:
-            return False, "HLS manifest contained no media or variant URI."
-        path = urlsplit(media_uri).path.lower()
-        if path.endswith(".m3u8") or path.endswith(".m3"):
-            current = media_uri
-            continue
-        try:
-            seg_status, seg_type, _, seg_body = request_hls_resource(
-                opener, media_uri, referer, 4096, byte_range="bytes=0-2047"
-            )
-        except Exception as exc:
-            detail = str(exc)
-            if hasattr(exc, "read"):
-                try:
-                    detail += " | " + exc.read(500).decode("utf-8", errors="replace")
-                except Exception:
-                    pass
-            return False, f"First media segment request failed: {type(exc).__name__}: {detail[:300]}"
-        if seg_status not in (200, 206):
-            return False, f"First media segment returned HTTP {seg_status}."
-        if len(seg_body) < 16:
-            return False, "First media segment response was empty or too short."
-        if seg_type.startswith(("text/html", "application/json")):
-            return False, "First media segment returned text/JSON instead of media data."
-        if seg_body.lstrip().lower().startswith((b"<!doctype html", b"<html", b"{")):
-            return False, "First media segment response was an error page, not media data."
-        return True, f"Validated HLS manifest (HTTP 200) and media segment (HTTP {seg_status})."
-    return False, "Too many nested HLS playlists."
-
+        try: status,content_type,final_url,body=request_hls_resource(opener,current,referer,MAX_BYTES)
+        except Exception as exc: return False,f"Playlist request failed: {type(exc).__name__}: {str(exc)[:300]}"
+        if status!=200: return False,f"Playlist returned HTTP {status}."
+        text_body=body.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n")
+        if not text_body.startswith(b"#EXTM3U"): return False,"Candidate did not return an HLS #EXTM3U manifest."
+        if content_type.startswith("text/html"): return False,"Candidate returned HTML instead of an HLS manifest."
+        media_uri=next_hls_media_uri(body.decode("utf-8",errors="replace"),final_url)
+        if not media_uri: return False,"HLS manifest contained no media or variant URI."
+        path=urlsplit(media_uri).path.lower()
+        if path.endswith(".m3u8") or path.endswith(".m3"): current=media_uri; continue
+        try: seg_status,seg_type,_,seg_body=request_hls_resource(opener,media_uri,referer,4096,byte_range="bytes=0-2047")
+        except Exception as exc: return False,f"First media segment request failed: {type(exc).__name__}: {str(exc)[:300]}"
+        if seg_status not in (200,206): return False,f"First media segment returned HTTP {seg_status}."
+        if len(seg_body)<16: return False,"First media segment response was empty or too short."
+        if seg_type.startswith(("text/html","application/json")) or seg_body.lstrip().lower().startswith((b"<!doctype html",b"<html",b"{")): return False,"First media segment returned text/JSON instead of media data."
+        return True,f"Validated HLS manifest (HTTP 200) and media segment (HTTP {seg_status})."
+    return False,"Too many nested HLS playlists."
 
 def parse_m3u_blocks(content):
-    blocks = []
-    current = None
+    blocks=[]; current=None
     for line in content.splitlines():
         if line.startswith("#EXTINF:"):
-            if current:
-                blocks.append(current)
-            current = [line]
-        elif current is not None:
-            current.append(line)
-    if current:
-        blocks.append(current)
+            if current: blocks.append(current)
+            current=[line]
+        elif current is not None: current.append(line)
+    if current: blocks.append(current)
     return blocks
 
+def previous_blocks_for_source(source,blocks):
+    lower=source.lower()
+    if "stream-91.php" in lower: marker="stream=dady91"
+    elif "stream-92.php" in lower: marker="stream=dady92"
+    elif "alfajertv.com" in lower: marker="tv.alfajertv.com"
+    elif "eishha.com/2026/04/mbc-3.html" in lower: marker="test"
+    else: return []
+    return [index for index,block in enumerate(blocks) if marker in "\n".join(block).lower()]
 
-def previous_blocks_for_source(source, blocks):
-    """Find the last known playlist items belonging to a source page."""
-    lower = source.lower()
-    if "stream-91.php" in lower:
-        marker = "stream=dady91"
-    elif "stream-92.php" in lower:
-        marker = "stream=dady92"
-    elif "alfajertv.com" in lower:
-        marker = "tv.alfajertv.com"
-    else:
-        return []
-    return [
-        index for index, block in enumerate(blocks)
-        if marker in "\n".join(block).lower()
-    ]
-
-
-def playlist_block(url, referer, label):
-    lines = [f"#EXTINF:-1,{label}"]
-    if referer:
-        lines.append("#EXTVLCOPT:http-referrer=" + referer)
+def playlist_block(url,referer,label):
+    lines=[f"#EXTINF:-1,{label}"]
+    if referer: lines.append("#EXTVLCOPT:http-referrer="+referer)
     lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-    lines.append(url)
-    return lines
-
+    lines.append(url); return lines
 
 def save_playlist_blocks(blocks):
-    output = ["#EXTM3U"]
-    seen_urls = set()
+    output=["#EXTM3U"]; seen_urls=set()
     for block in blocks:
-        url = next((line.strip() for line in reversed(block) if line.strip().startswith(("http://", "https://"))), None)
-        if not url or url in seen_urls:
-            continue
-        seen_urls.add(url)
-        output.extend(block)
+        url=next((line.strip() for line in reversed(block) if line.strip().startswith(("http://","https://"))),None)
+        if not url or url in seen_urls: continue
+        seen_urls.add(url); output.extend(block)
     if seen_urls:
-        with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
-            stream.write("\n".join(output) + "\n")
-
-        # A second copy for players that reject VLC-specific #EXTVLCOPT directives.
-        smarters_output = ["#EXTM3U"]
+        with open("result.m3u","w",encoding="utf-8",newline="\n") as stream: stream.write("\n".join(output)+"\n")
+        smarters_output=["#EXTM3U"]
         for block in blocks:
-            channel = next((line for line in block if line.startswith("#EXTINF:")), None)
-            media_url = next((line.strip() for line in reversed(block) if line.strip().startswith(("http://", "https://"))), None)
-            if channel and media_url:
-                smarters_output.extend([channel, media_url])
-        with open("smarters.m3u", "w", encoding="utf-8", newline="\n") as stream:
-            stream.write("\n".join(smarters_output) + "\n")
+            channel=next((line for line in block if line.startswith("#EXTINF:")),None)
+            media_url=next((line.strip() for line in reversed(block) if line.strip().startswith(("http://","https://"))),None)
+            if channel and media_url: smarters_output.extend([channel,media_url])
+        with open("smarters.m3u","w",encoding="utf-8",newline="\n") as stream: stream.write("\n".join(smarters_output)+"\n")
     return len(seen_urls)
 
 def main():
-    if len(sys.argv) > 2 and sys.argv[1] == "--file":
-        request_file = sys.argv[2]
-        with open(request_file, encoding="utf-8") as stream:
-            sources = [line.strip() for line in stream if line.strip() and not line.lstrip().startswith("#")]
-    else:
-        sources = [value.strip() for value in sys.argv[1:] if value.strip()]
-
-    if not sources:
-        print("No webpage URLs were provided; existing playlist was left unchanged.")
-        return
-
+    if len(sys.argv)>2 and sys.argv[1]=="--file":
+        with open(sys.argv[2],encoding="utf-8") as stream: sources=[line.strip() for line in stream if line.strip() and not line.lstrip().startswith("#")]
+    else: sources=[value.strip() for value in sys.argv[1:] if value.strip()]
+    if not sources: print("No webpage URLs were provided; existing playlist was left unchanged."); return
     try:
-        with open("result.m3u", encoding="utf-8") as stream:
-            previous_text = stream.read()
-    except FileNotFoundError:
-        previous_text = "#EXTM3U\n"
-    previous_blocks = parse_m3u_blocks(previous_text)
-    used_previous = set()
-    output_blocks = []
-    reports = []
-    validated_count = 0
-    preserved_count = 0
-
+        with open("result.m3u",encoding="utf-8") as stream: previous_text=stream.read()
+    except FileNotFoundError: previous_text="#EXTM3U\n"
+    previous_blocks=parse_m3u_blocks(previous_text); used_previous=set(); output_blocks=[]; reports=[]; validated_count=0; preserved_count=0
     for source in sources:
-        candidates, extraction_message = extract_source(source)
-        valid = []
-        candidate_notes = []
-        for url, page_referrer in candidates:
-            referer = page_referrer or None
-            ok, reason = validate_hls_candidate(url, referer)
-            candidate_notes.append(f"{url}\n  {reason}")
-            if ok:
-                valid.append((url, referer))
-
-        matched_indices = previous_blocks_for_source(source, previous_blocks)
-        used_previous.update(matched_indices)
-
+        candidates,extraction_message=extract_source(source); valid=[]; candidate_notes=[]
+        for url,page_referrer in candidates:
+            referer=page_referrer or None; ok,reason=validate_hls_candidate(url,referer); candidate_notes.append(f"{url}\n  {reason}")
+            if ok: valid.append((url,referer))
+        matched_indices=previous_blocks_for_source(source,previous_blocks); used_previous.update(matched_indices)
         if valid:
-            is_alwan_live = "stream-92.php" in source.lower()
-            for index, (url, referer) in enumerate(valid, 1):
-                if is_alwan_live:
-                    label = "ALWAN LIVE" if index == 1 else f"ALWAN LIVE — Backup {index}"
-                else:
-                    label = f"{urlsplit(url).hostname or 'HLS'} — Stream {index}"
-                output_blocks.append(playlist_block(url, referer, label))
-            validated_count += len(valid)
-            reports.append(
-                f"{source}\n{extraction_message}\n"
-                f"Published {len(valid)} validated link(s).\n" + "\n".join(candidate_notes)
-            )
+            for index,(url,referer) in enumerate(valid,1):
+                if "eishha.com/2026/04/mbc-3.html" in source.lower(): label="test" if index==1 else f"test — Backup {index}"
+                elif "stream-92.php" in source.lower(): label="ALWAN LIVE" if index==1 else f"ALWAN LIVE — Backup {index}"
+                else: label=f"{urlsplit(url).hostname or 'HLS'} — Stream {index}"
+                output_blocks.append(playlist_block(url,referer,label))
+            validated_count+=len(valid)
+            reports.append(f"{source}\n{extraction_message}\nPublished {len(valid)} validated link(s).\n"+"\n".join(candidate_notes))
         else:
             if matched_indices:
-                for index in matched_indices:
-                    block = previous_blocks[index]
-                    if "stream-92.php" in source.lower():
-                        block = [
-                            "#EXTINF:-1,ALWAN LIVE" if line.startswith("#EXTINF:") else line
-                            for line in block
-                        ]
-                    output_blocks.append(block)
-                preserved_count += len(matched_indices)
-                reports.append(
-                    f"{source}\nNo new working candidate was found. "
-                    f"Kept {len(matched_indices)} previous playlist entr(y/ies).\n"
-                    + (extraction_message + "\n" if extraction_message else "")
-                    + "\n".join(candidate_notes)
-                )
+                for index in matched_indices: output_blocks.append(previous_blocks[index])
+                preserved_count+=len(matched_indices)
+                reports.append(f"{source}\nNo new working candidate was found. Kept {len(matched_indices)} previous playlist entr(y/ies).\n{extraction_message}\n"+"\n".join(candidate_notes))
             else:
-                reports.append(
-                    f"{source}\nNo valid candidate found and no previous entry was available. "
-                    f"Existing unrelated entries were retained.\n{extraction_message}\n"
-                    + "\n".join(candidate_notes)
-                )
-
-    # Keep any entries that do not belong to the configured source pages.
-    for index, block in enumerate(previous_blocks):
-        if index not in used_previous:
-            output_blocks.append(block)
-
-    # If the whole refresh fails, never replace the public playlist with an empty file.
-    final_count = save_playlist_blocks(output_blocks)
-    summary = (
-        f"Checked {len(sources)} source page(s); validated {validated_count} new link(s); "
-        f"kept {preserved_count} previous link(s); playlist now has {final_count} entr(y/ies)."
-    )
-    report = "\n\n".join(reports) + "\n\n" + summary
-    with open("result.txt", "w", encoding="utf-8", newline="\n") as stream:
-        stream.write(report + "\n")
+                reports.append(f"{source}\nNo valid candidate found and no previous entry was available. Existing unrelated entries were retained.\n{extraction_message}\n"+"\n".join(candidate_notes))
+    for index,block in enumerate(previous_blocks):
+        if index not in used_previous: output_blocks.append(block)
+    total=save_playlist_blocks(output_blocks)
+    summary=f"Checked {len(sources)} source page(s); validated {validated_count} new link(s); kept {preserved_count} previous link(s); playlist now has {total} entr(y/ies)."
+    with open("result.txt","w",encoding="utf-8") as stream: stream.write("\n\n".join(reports)+"\n\n"+summary+"\n")
     print(summary)
-    for item in reports:
-        print(item)
 
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__": main()
