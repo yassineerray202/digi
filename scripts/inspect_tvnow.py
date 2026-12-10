@@ -10,6 +10,8 @@ URLS = [
     "https://tvnow247.top/embed/bein-sports-1-arabic",
     "https://tvnow247.top/assets/embed-DG1awi66-mx3zze6r.js",
     "https://tvnow247.top/assets/embed-legacy-DJAd3F0H-mx3zze6r.js",
+    "https://tvnow247.top/assets/streamService-lPwQul3E-mx3zze6r.js",
+    "https://tvnow247.top/assets/channels-BO0sdlCB-mx3zze6r.js",
 ]
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
