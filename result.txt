@@ -2,6 +2,6 @@ https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s).
 
 https://daddylivetv.top/embed/stream-91.php
-No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration. Fetch notes: dlhd.space: HTTP Error 403: Forbidden
+Found 5 HLS candidate(s).
 
-Checked 2 page(s). Found 1 unique HLS candidate(s).
+Checked 2 page(s). Found 6 unique HLS candidate(s).
