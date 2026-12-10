@@ -68,7 +68,6 @@ def is_channel_block(block, channel_id):
     label = {
         "91": "bn sports 1 live",
         "92": "bn sports 2 live",
-        "93": "bn sports 3 live",
     }[channel_id]
     if label in text:
         return True
@@ -111,7 +110,7 @@ def main():
                 raise RuntimeError("No Player 1 resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
             replacements[channel_id] = make_block(label, selected, selected_referrer)
             report.append(
-                f"PASS {label}: Player {1 if channel_id in ('92', '93') else 'configured'} direct HLS candidate "
+                f"PASS {label}: Player {'1' if channel_id == '92' else 'configured'} direct HLS candidate "
                 "validated with its manifest and first media segment."
             )
         except Exception as exc:
