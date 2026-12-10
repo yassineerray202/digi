@@ -40,7 +40,7 @@ def parse_playlist(path):
 def main():
     entries = parse_playlist("result.m3u")
     if not entries:
-        report = "No playlist entries found; nothing was tested.\\n"
+        report = "No playlist entries found; nothing was tested.\n"
         Path("health.txt").write_text(report, encoding="utf-8")
         print(report)
         return
@@ -63,9 +63,9 @@ def main():
 
     report = (
         f"Live playlist check: {good} direct HLS passed; {bad} direct HLS failed; "
-        f"{page_only} Player 1 webpage-only; {len(entries)} total.\\n"
-        + "\\n".join(rows)
-        + "\\n"
+        f"{page_only} Player 1 webpage-only; {len(entries)} total.\n"
+        + "\n".join(rows)
+        + "\n"
     )
     Path("health.txt").write_text(report, encoding="utf-8")
     print(f"SUMMARY: {good} direct HLS passed; {bad} failed; {page_only} page-only.")
