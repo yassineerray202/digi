@@ -9,7 +9,6 @@ import extract_hls
 
 PLAYER1_PAGE_URLS = {
     "bn sports 2 live": "https://tvnow247.top/embed/bein-sports-2-arabic",
-    "bn sports 3 live": "https://dlhd.space/albaplayer/stream-93/",
 }
 
 
