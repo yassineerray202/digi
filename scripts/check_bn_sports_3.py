@@ -8,13 +8,13 @@ import sys
 sys.path.insert(0,"scripts")
 import extract_hls
 
-START="https://daddylivetv.top/watch.php?id=93"
+STARTS=["https://daddylivetv.top/watch.php?id=93","https://daddylivetv.top/embed/stream-93.php"]
 UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 MAX_PAGES=18
 
 class Parser(HTMLParser):
  def __init__(self):
-  super().__init__(); self.frames=[]; self.scripts=[]; self.anchors=[]; self.a=None
+  super().__init__(); self.frames=[]; self.scripts=[]; self.anchors=[]; self.buttons=[]; self.a=None; self.button=None
  def handle_starttag(self,tag,attrs):
   d=dict(attrs)
   if tag=="a": self.a={"href":d.get("href",""),"text":"","class":d.get("class","")}
@@ -22,14 +22,16 @@ class Parser(HTMLParser):
   if tag=="script" and d.get("src"): self.scripts.append(d["src"])
  def handle_data(self,data):
   if self.a is not None: self.a["text"]+=data
+  if self.button is not None: self.button["text"]+=data
  def handle_endtag(self,tag):
   if tag=="a" and self.a is not None: self.anchors.append(self.a); self.a=None
+  if tag=="button" and self.button is not None: self.buttons.append(self.button); self.button=None
 
 def safe(u):
  p=urlsplit(u); return p.netloc+p.path+(" [query present]" if p.query else "")
 
 def main():
- q=[(START,None,"start")]; seen=set(); out=[]; candidates=[]
+ q=[(u,None,"start") for u in STARTS]; seen=set(); out=[]; candidates=[]
  op=build_opener(extract_hls.Redirects())
  while q and len(seen)<MAX_PAGES:
   url,ref,kind=q.pop(0)
@@ -65,6 +67,14 @@ def main():
      snippet=" ".join(text[match.start():min(len(text),match.start()+2600)].split())
      out.append(f"PLAYER BUTTON LOGIC: {snippet[:2600]}")
    parser=Parser(); parser.feed(text)
+   for b in parser.buttons:
+    label=" ".join(b["text"].split())
+    out.append(f"BUTTON {label[:40]} ATTRS={b['attrs']}")
+    if "player 2" in label.lower():
+     src=b["attrs"].get("data-src") or b["attrs"].get("data-url")
+     if src:
+      target=urljoin(final,src)
+      q.insert(0,(target,final,"player2"))
    for a in parser.anchors:
     label=" ".join(a["text"].split())
     href=urljoin(final,a["href"])
