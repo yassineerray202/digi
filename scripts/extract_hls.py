@@ -170,21 +170,21 @@ def main():
     reports=[]
     for source in sources:
         entries,message=extract_source(source)
-        reports.append(f"{source}\\n{message}")
+        reports.append(f"{source}\n{message}")
         for item in entries:
             if not any(existing[0]==item[0] for existing in all_entries):
                 all_entries.append(item)
 
     summary=f"Checked {len(sources)} page(s). Found {len(all_entries)} unique HLS candidate(s)."
-    report="\\n\\n".join(reports)+"\\n\\n"+summary
+    report="\n\n".join(reports)+"\n\n"+summary
     if all_entries:
         summary+=(
             " Published to result.m3u with VLC Referer and User-Agent options. "
             "Stream URLs, including query tokens, are visible to anyone because this repository is public and may expire."
         )
     write(all_entries,summary)
-    with open("result.txt","w",encoding="utf-8",newline="\\n") as stream:
-        stream.write(report+"\\n")
+    with open("result.txt","w",encoding="utf-8",newline="\n") as stream:
+        stream.write(report+"\n")
     print(summary)
 
 if __name__=="__main__":
