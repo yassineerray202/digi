@@ -7,6 +7,7 @@ on:
       - extraction-request.txt
       - scripts/extract_hls.py
       - scripts/check_playlist.py
+      - scripts/resolve_daddylive.py
   schedule:
     - cron: "17 */2 * * *" # Every 2 hours (UTC)
   workflow_dispatch:
@@ -41,13 +42,15 @@ jobs:
           else
             python scripts/extract_hls.py --file extraction-request.txt
           fi
+      - name: Refresh DaddyLive channels through public player resolver
+        run: python scripts/resolve_daddylive.py
       - name: Check current playlist entries
         run: python scripts/check_playlist.py
       - name: Save GitHub VLC playlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add result.m3u smarters.m3u result.txt health.txt
+          git add result.m3u smarters.m3u result.txt health.txt resolve-report.txt
           if git diff --cached --quiet; then
             echo "The generated playlist has not changed."
           else
