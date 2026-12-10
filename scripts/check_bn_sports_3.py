@@ -55,6 +55,15 @@ def main():
       if tp.scheme in ("http","https") and tp.hostname and target not in seen and len(seen)+len(q)<MAX_PAGES:
        out.append(f"JS ROUTE => {safe(target)}")
        q.append((target,final,"js-route"))
+   if kind=="start":
+    for term in ("player-btn","player 1","player 2","data-src","data-player","watch__playerFrame"):
+     for match in list(re.finditer(re.escape(term),text,re.I))[:8]:
+      snippet=" ".join(text[max(0,match.start()-320):min(len(text),match.start()+1000)].split())
+      out.append(f"HTML {term}: {snippet[:1250]}")
+   if kind=="script":
+    for match in list(re.finditer(r"Watch page: Player 1",text,re.I))[:2]:
+     snippet=" ".join(text[match.start():min(len(text),match.start()+2600)].split())
+     out.append(f"PLAYER BUTTON LOGIC: {snippet[:2600]}")
    parser=Parser(); parser.feed(text)
    for a in parser.anchors:
     label=" ".join(a["text"].split())
