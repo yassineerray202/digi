@@ -1,1 +1,5 @@
-#EXTM3U\n#EXTINF:-1,live.alfajertv.com — Stream 1\n#EXTVLCOPT:http-referrer=https://tv.alfajertv.com/\n#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\nhttps://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=nn5oAY1yDWFTt7HPO7JKkA&expires=1796931322\n
+#EXTM3U
+#EXTINF:-1,live.alfajertv.com — Stream 1
+#EXTVLCOPT:http-referrer=https://tv.alfajertv.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=V_136Uh2r0m3EC3ubm8exQ&expires=1796931458

@@ -1,1 +1,1 @@
-Found and published 1 HLS candidate(s) to result.m3u. The playlist includes VLC Referer and User-Agent options. The source URL may contain an expiring token and is visible to anyone because this repository is public.\n
+Found and published 1 HLS candidate(s) to result.m3u. The playlist includes VLC Referer and User-Agent options. The source URL may contain an expiring token and is visible to anyone because this repository is public.
