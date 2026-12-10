@@ -95,11 +95,11 @@ def write(urls,msg,referrer=None):
         lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
         lines.append(u)
     if not urls:
-        lines.append("# "+msg.replace("\\n"," "))
-    with open("result.m3u","w",encoding="utf-8") as f:
-        f.write("\\n".join(lines)+"\\n")
-    with open("result.txt","w",encoding="utf-8") as f:
-        f.write(msg+"\\n")
+        lines.append("# "+msg.replace("\n"," "))
+    with open("result.m3u","w",encoding="utf-8",newline="\n") as f:
+        f.write("\n".join(lines)+"\n")
+    with open("result.txt","w",encoding="utf-8",newline="\n") as f:
+        f.write(msg+"\n")
 
 def main():
     source=sys.argv[1].strip() if len(sys.argv)>1 else ""
