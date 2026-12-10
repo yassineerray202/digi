@@ -1,0 +1,3 @@
+No Alwan stream was changed because none of the extracted candidates passed the HLS playlist and segment check.
+https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+Playlist request failed: HTTPError: HTTP Error 530: <none>
