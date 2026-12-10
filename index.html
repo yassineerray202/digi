@@ -28,7 +28,7 @@ button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8p
 </section>
 <section class="card">
 <h2>2. Your VLC entry URL</h2>
-<p class="muted">After the GitHub extraction workflow finishes, this same URL contains your latest generated playlist.</p>
+<p class="muted">After the GitHub extraction workflow finishes, this same URL contains the detected HLS stream, including VLC Referer/User-Agent options.</p>
 <div class="url">https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u</div>
 <div class="row" style="margin-top:11px"><button id="copyVlcBtn">Copy GitHub VLC URL</button><a class="btn secondary" href="https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u" target="_blank" rel="noopener">View playlist</a><a class="btn secondary" href="https://github.com/yassineerray202/digi/blob/main/result.txt" target="_blank" rel="noopener">View extraction result</a></div>
 </section>
@@ -39,7 +39,7 @@ button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8p
 <div class="step"><span class="number">2</span><div>On GitHub, click <b>Run workflow</b>, paste your URL into <b>page_url</b>, then click <b>Run workflow</b> again.</div></div>
 <div class="step"><span class="number">3</span><div>When the run finishes, open VLC and use the GitHub VLC URL above.</div></div>
 </div>
-<div class="warning">This version scans publicly returned HTML and linked iframe HTML. It does not run a third-party player's JavaScript, inspect private player traffic, or bypass login, subscriptions, DRM, or access controls. If no direct HLS URL is exposed, extraction reports that it could not find one. Expiring stream URLs can still expire.</div>
+<div class="warning">This version scans publicly returned HTML and linked iframe HTML. It does not run a third-party player's JavaScript, inspect private player traffic, or bypass login, subscriptions, DRM, or access controls. As you approved, the detected stream URL including its query token is published in this public repository. Anyone can use it, and it may expire.</div>
 </section>
 <footer>Digi · Hosted on GitHub Pages · Playlist file stored in this public repository</footer>
 </main>
