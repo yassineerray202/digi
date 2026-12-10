@@ -1,5 +1,4 @@
 PASS Bn sports 1 live: Player configured direct HLS candidate validated with its manifest and first media segment.
 PASS Bn sports 2 live: Player 1 direct HLS candidate validated with its manifest and first media segment.
-PAGE ONLY Bn sports 3 live: Player 1 webpage route selected; no direct HLS URL was validated. RemoteDisconnected: Remote end closed connection without response
 
-Playlist entries after resolver: 4
+Playlist entries after resolver: 3
