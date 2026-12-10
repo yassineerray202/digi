@@ -45,12 +45,12 @@ def request_json(channel_id, referer, source):
         raise ValueError("Resolver response is too large.")
     data = json.loads(payload.decode("utf-8", errors="replace"))
     candidates = []
-    for key in ("proxyPlaylistUrl", "m3u8"):
+    for key in ("m3u8",):
         candidate = data.get(key)
         if isinstance(candidate, str) and candidate.startswith(("https://", "http://")) and candidate not in candidates:
             candidates.append(candidate)
     if not candidates:
-        raise ValueError("Resolver returned no proxyPlaylistUrl or m3u8.")
+        raise ValueError("Resolver returned no direct m3u8 URL. Proxy-only playlist URLs are not published because OTT-player compatibility is not confirmed.")
     return candidates
 
 
