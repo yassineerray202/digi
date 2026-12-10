@@ -75,7 +75,7 @@ def main():
             absolute=urljoin(final,hit.rstrip("),;"))
             if absolute not in [x[0] for x in candidates]:
                 candidates.append((absolute, final))
-        if kind=="page":
+        if "html" in ctype.lower() or kind in ("page","iframe"):
             parser=Tags()
             try:
                 parser.feed(text)
@@ -83,15 +83,17 @@ def main():
                 pass
             for tag,key,value in parser.links:
                 link=urljoin(final,value.strip())
-                if urlsplit(link).scheme in ("http","https") and link not in seen and len(seen)+len(queue)<MAX_PAGES:
+                parsed=urlsplit(link)
+                display=safe_path(link)
+                if tag in ("iframe","script","source","video","embed"):
+                    reports.append(f"TAG {kind} {tag}.{key} => {display}")
+                if parsed.scheme in ("http","https") and link not in seen and len(seen)+len(queue)<MAX_PAGES:
                     if tag=="iframe":
                         queue.append((link,final,"iframe"))
                     elif tag=="script":
                         queue.append((link,final,"script"))
-                    elif tag in ("source","video","embed"):
-                        # Treat media sources as candidate clues but don't fetch arbitrary media.
-                        if link.lower().endswith((".m3u8",".m3")):
-                            candidates.append((link,final))
+                    elif tag in ("source","video","embed") and parsed.path.lower().endswith((".m3u8",".m3")):
+                        candidates.append((link,final))
 
     reports.append(f"Found {len(candidates)} direct HLS URL candidate(s) in page/iframe/script text.")
     for i,(url,ref) in enumerate(candidates,1):
