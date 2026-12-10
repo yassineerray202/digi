@@ -16,11 +16,13 @@ REPORT_PATH = "alwan-result.txt"
 
 def request_bytes(opener, url, referer, accept, limit=1024*1024, byte_range=None):
     extract_hls.public_url(url)
+    ref_parts = urlsplit(referer)
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": accept,
         "Accept-Language": "en-US,en;q=0.9",
         "Referer": referer,
+        "Origin": f"{ref_parts.scheme}://{ref_parts.netloc}",
     }
     if byte_range:
         headers["Range"] = byte_range
@@ -47,7 +49,16 @@ def probe_hls(url, referer):
                 "application/vnd.apple.mpegurl,application/x-mpegURL,*/*;q=0.8"
             )
         except Exception as exc:
-            return False, f"Playlist request failed: {type(exc).__name__}: {str(exc)[:220]}"
+            detail = str(exc)
+            if hasattr(exc, "read"):
+                try:
+                    body = exc.read(1200).decode("utf-8", errors="replace")
+                    body = re.sub(r"\\s+", " ", body).strip()
+                    if body:
+                        detail += " | response: " + body[:500]
+                except Exception:
+                    pass
+            return False, f"Playlist request failed: {type(exc).__name__}: {detail[:850]}"
         if status != 200:
             return False, f"Playlist returned HTTP {status}."
         stripped = body.lstrip(b"\xef\xbb\xbf \t\r\n")
@@ -74,7 +85,16 @@ def probe_hls(url, referer):
                 opener, media_uri, referer, "*/*", limit=4096, byte_range="bytes=0-1023"
             )
         except Exception as exc:
-            return False, f"Playlist is valid, but the first media segment request failed: {type(exc).__name__}: {str(exc)[:220]}"
+            detail = str(exc)
+            if hasattr(exc, "read"):
+                try:
+                    body = exc.read(1200).decode("utf-8", errors="replace")
+                    body = re.sub(r"\\s+", " ", body).strip()
+                    if body:
+                        detail += " | response: " + body[:500]
+                except Exception:
+                    pass
+            return False, f"Playlist is valid, but the first media segment request failed: {type(exc).__name__}: {detail[:850]}"
         if seg_status not in (200, 206):
             return False, f"Playlist is valid, but the first media segment returned HTTP {seg_status}."
         if (seg_type or "").lower().startswith("text/html") or seg_body.lstrip().lower().startswith((b"<!doctype html", b"<html")):
