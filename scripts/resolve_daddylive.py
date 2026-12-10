@@ -13,13 +13,13 @@ import extract_hls
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 CHANNELS = [
-    ("91", "DaddyLive 91", "https://tvnow247.top/embed/bein-sports-1-arabic"),
-    ("92", "ALWAN LIVE", "https://tvnow247.top/embed/bein-sports-2-arabic"),
+    ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic"),
+    ("92", "Bn sports 2 live", "https://tvnow247.top/embed/bein-sports-2-arabic"),
 ]
 
 
 def request_json(channel_id, referer):
-    url = API + channel_id + "?src=cast"
+    url = API + channel_id + "?src=r2"
     headers = {
         "User-Agent": UA,
         "Accept": "application/json, text/plain, */*",
@@ -65,6 +65,14 @@ def block_url(block):
 
 def is_channel_block(block, channel_id):
     text = "\n".join(block).lower()
+    if channel_id == "91" and (
+        "bn sports 1 live" in text or "daddylive 91" in text
+    ):
+        return True
+    if channel_id == "92" and (
+        "bn sports 2 live" in text or "alwan live" in text
+    ):
+        return True
     return (
         f"dady{channel_id}" in text
         or f"stream={channel_id}" in text
