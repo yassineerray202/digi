@@ -2,12 +2,12 @@
 #EXTINF:-1,live.alfajertv.com — Stream 1
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=ia2u-zugoYCkfCNGC2-IpA&expires=1796950931
-#EXTINF:-1,Bn sports 1 live
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797026534&k=6138fe4da7682a7589329aff01d28ec1&src=r2
-#EXTINF:-1,Bn sports 2 live
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV83MF8xMTdfMTMzOSIsInRzIjoxNzk2OTQwMTM1NzM1fQ
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=L9SEd9G8N3iubP0OuABcmA&expires=1796951285
 #EXTINF:-1 tvg-name="test",test
 https://www.eishha.com/2026/04/mbc-3.html
+#EXTINF:-1,Bn sports 1 live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797026888&k=01b792394772370c717422fdf3b91685&src=r2
+#EXTINF:-1,Bn sports 2 live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV83MV82MV8xMzM5IiwidHMiOjE3OTY5NDA0OTA2NTV9
