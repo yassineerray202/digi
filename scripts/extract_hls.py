@@ -17,7 +17,6 @@ MAX_REDIRECTS=4
 ABS=re.compile(r"""https?://[^\s"'<>\\]+?\.(?:m3u8|m3)(?:\?[^\s"'<>\\]*)?""",re.I)
 QUOTED=re.compile(r"""["']([^"'<> \t\r\n]{1,8192}?\.(?:m3u8|m3)(?:\?[^"'<> \t\r\n]*)?)["']""",re.I)
 IFRAME=re.compile(r"""<iframe\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1""",re.I|re.S)
-SUSPICIOUS=re.compile(r"/(?:token|auth|signature|jwt|session|ticket)/|/[A-Za-z0-9_-]{80,}(?:/|$)",re.I)
 
 def public_url(url):
     p=urlsplit(url)
@@ -87,13 +86,20 @@ def scan(text,base):
         if p.scheme in ("http","https") and p.hostname and u not in frames: frames.append(u)
     return found,frames
 
-def write(urls,msg):
+def write(urls,msg,referrer=None):
     lines=["#EXTM3U"]
     for n,u in enumerate(urls,1):
-        lines += [f"#EXTINF:-1,{urlsplit(u).hostname} — Stream {n}",u]
-    if not urls: lines.append("# "+msg.replace("\n"," "))
-    open("result.m3u","w",encoding="utf-8").write("\n".join(lines)+"\n")
-    open("result.txt","w",encoding="utf-8").write(msg+"\n")
+        lines.append(f"#EXTINF:-1,{urlsplit(u).hostname} — Stream {n}")
+        if referrer:
+            lines.append("#EXTVLCOPT:http-referrer="+referrer)
+        lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        lines.append(u)
+    if not urls:
+        lines.append("# "+msg.replace("\\n"," "))
+    with open("result.m3u","w",encoding="utf-8") as f:
+        f.write("\\n".join(lines)+"\\n")
+    with open("result.txt","w",encoding="utf-8") as f:
+        f.write(msg+"\\n")
 
 def main():
     source=sys.argv[1].strip() if len(sys.argv)>1 else ""
@@ -133,22 +139,22 @@ def main():
             except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
                 errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
 
-    # Never publish query-bearing or token-like URLs to this public repository.
-    safe=[
-        url for url in found
-        if not urlsplit(url).query
-        and not urlsplit(url).fragment
-        and not SUSPICIOUS.search(urlsplit(url).path)
-    ]
-    withheld=len(found)-len(safe)
-    if safe:
-        message=f"Found {len(found)} candidate(s); published {len(safe)} URL(s) without query strings."
-        if withheld:
-            message+=f" Withheld {withheld} URL(s) that may contain tokens."
-    elif found:
+    # The repository owner explicitly approved publishing the detected URL in this public repository.
+    # Query strings are retained because the provider may require their signed token.
+    published=[]
+    for url in found:
+        parts=urlsplit(url)
+        clean=parts._replace(fragment="").geturl()
+        if clean not in published:
+            published.append(clean)
+
+    source_parts=urlsplit(source)
+    referrer=f"{source_parts.scheme}://{source_parts.netloc}/" if source_parts.scheme in ("http","https") else None
+    if published:
         message=(
-            f"Found {len(found)} HLS candidate(s), but withheld all of them because they contain "
-            "query strings, fragments, or token-like paths. This repository is public."
+            f"Found and published {len(published)} HLS candidate(s) to result.m3u. "
+            "The playlist includes VLC Referer and User-Agent options. "
+            "The source URL may contain an expiring token and is visible to anyone because this repository is public."
         )
     else:
         message=(
@@ -157,7 +163,7 @@ def main():
         )
         if errors:
             message+=" Fetch notes: "+" | ".join(errors[:3])
-    write(safe,message)
+    write(published,message,referrer)
     print(message)
 
 if __name__=="__main__":
