@@ -7,6 +7,12 @@ sys.path.insert(0, "scripts")
 import extract_hls
 
 
+PLAYER1_PAGE_URLS = {
+    "bn sports 2 live": "https://tvnow247.top/embed/bein-sports-2-arabic",
+    "bn sports 3 live": "https://dlhd.space/albaplayer/stream-93/",
+}
+
+
 def parse_playlist(path):
     blocks = []
     current = None
@@ -34,22 +40,18 @@ def parse_playlist(path):
 def main():
     entries = parse_playlist("result.m3u")
     if not entries:
-        report = "No playlist entries found; nothing was tested.\n"
+        report = "No playlist entries found; nothing was tested.\\n"
         Path("health.txt").write_text(report, encoding="utf-8")
         print(report)
         return
 
     rows = []
-    good = 0
-    bad = 0
-    page_only = 0
+    good = bad = page_only = 0
     for label, url, referer in entries:
-        if (
-            label.lower() == "bn sports 3 live"
-            and url == "https://dlhd.space/albaplayer/stream-93/?serv=2"
-        ):
+        expected_page = PLAYER1_PAGE_URLS.get(label.lower())
+        if expected_page and url == expected_page:
             status = "PAGE ONLY"
-            reason = "DaddyLive Player 2 webpage entry; requires a browser-capable player and is not a direct HLS URL."
+            reason = "Player 1 webpage route; not a direct HLS URL, so standard IPTV-player playback is not confirmed."
             page_only += 1
         else:
             ok, reason = extract_hls.validate_hls_candidate(url, referer)
@@ -61,12 +63,12 @@ def main():
 
     report = (
         f"Live playlist check: {good} direct HLS passed; {bad} direct HLS failed; "
-        f"{page_only} browser-page-only; {len(entries)} total.\n"
-        + "\n".join(rows)
-        + "\n"
+        f"{page_only} Player 1 webpage-only; {len(entries)} total.\\n"
+        + "\\n".join(rows)
+        + "\\n"
     )
     Path("health.txt").write_text(report, encoding="utf-8")
-    print(f"SUMMARY: {good}/{len(entries)} passed; {bad}/{len(entries)} failed.")
+    print(f"SUMMARY: {good} direct HLS passed; {bad} failed; {page_only} page-only.")
 
 
 if __name__ == "__main__":
