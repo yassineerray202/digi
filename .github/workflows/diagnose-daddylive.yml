@@ -1,0 +1,38 @@
+name: Diagnose DaddyLive sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/diagnose_daddylive.py"
+      - ".github/workflows/diagnose-daddylive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect public DaddyLive embeds and linked assets
+        run: python scripts/diagnose_daddylive.py
+      - name: Save diagnostic report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daddylive-diagnostic.txt
+          if git diff --cached --quiet; then
+            echo "Diagnostic report unchanged."
+          else
+            git commit -m "Save DaddyLive source diagnostic"
+            git pull --rebase origin main
+            git push
+          fi
