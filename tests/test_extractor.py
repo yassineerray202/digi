@@ -23,8 +23,8 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(frames, ["https://watch.example.test/embed/player"])
 
     def test_extract_source_accepts_multiple_candidates(self):
-        self.assertEqual(extract_hls.extract_source("https://cdn.example.test/channel.m3u8")[0],
-                         [("https://cdn.example.test/channel.m3u8", None)])
+        self.assertEqual(extract_hls.extract_source("https://1.1.1.1/channel.m3u8")[0],
+                         [("https://1.1.1.1/channel.m3u8", None)])
 
     def test_m3u_keeps_query_and_adds_vlc_headers(self):
         import os
