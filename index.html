@@ -316,6 +316,10 @@
         $("backendPill").innerHTML = '<span class="dot" style="background:var(--good)"></span>Backend online';
         $("backendStatus").textContent = "Connected · " + (data.channelName || "Channel");
         $("statusInfo").textContent = JSON.stringify(data, null, 2);
+        if (!data.pageExtractionConfigured) {
+          $("extractStatus").textContent = "Backend online. Add the webpage hostname to PAGE_ALLOWED_HOSTS in your Worker settings to enable extraction.";
+          $("extractStatus").className = "status";
+        }
         $("refreshStatus").textContent = data.refreshConfigured
           ? "Official provider refresh API is configured."
           : "No refresh API detected. The stable URL will not renew an expired upstream token automatically.";
