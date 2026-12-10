@@ -36,7 +36,7 @@
   <main class="wrap">
     <header class="top">
       <div class="brand"><div class="logo">D</div><div><h1>Digi Stream Manager</h1><div class="sub">HLS player · M3U8 detector · stable playlist manager</div></div></div>
-      <div class="pill" id="backendPill"><span class="dot"></span>Backend not checked</div>
+      <div class="pill" id="backendPill"><span class="dot"></span>Worker URL required</div>
     </header>
 
     <div class="grid">
@@ -71,20 +71,21 @@
 
       <aside class="card">
         <h2>Backend connection</h2>
-        <p class="hint">Enter your deployed Cloudflare Worker base URL here — NOT the TV/channel webpage. Example: https://digi-stream-manager.YOUR-SUBDOMAIN.workers.dev</p>
+        <p class="hint">Deploy worker.js first, then paste its Cloudflare URL here. This is not the TV/channel webpage. Example: https://digi-stream-manager.YOUR-SUBDOMAIN.workers.dev</p>
         <label for="backendUrl">Cloudflare Worker base URL</label>
         <div class="row"><input id="backendUrl" type="url" placeholder="https://digi-stream-manager.your-subdomain.workers.dev"><button class="btn secondary" id="saveBackendBtn">Save</button></div>
         <div class="actions"><button class="btn ghost" id="checkBtn">Check backend</button></div>
-        <div class="status" id="backendStatus" aria-live="polite">Backend URL not configured.</div>
+        <div class="status" id="backendStatus" aria-live="polite">Deploy worker.js to Cloudflare and paste its workers.dev URL here.</div>
 
         <div class="linkrow">
-          <div class="linkhead"><b>Stable HLS stream</b><button class="btn ghost" data-copy="stream">Copy</button></div>
+          <div class="linkhead"><b>VLC relay stream link</b><button class="btn ghost" data-copy="stream">Copy</button></div>
           <div class="linkbox" id="stableStream">Set your Worker URL first.</div>
         </div>
         <div class="linkrow">
-          <div class="linkhead"><b>Stable M3U playlist</b><button class="btn ghost" data-copy="playlist">Copy</button></div>
+          <div class="linkhead"><b>M3U relay playlist</b><button class="btn ghost" data-copy="playlist">Copy</button></div>
           <div class="linkbox" id="stablePlaylist">Set your Worker URL first.</div>
         </div>
+        <p class="hint" style="margin-top:10px">The relay URL remains the same, but an expiring source may still stop working unless its provider offers an authorized refresh API.</p>
         <div class="linkrow">
           <div class="linkhead"><b>Backend status</b></div>
           <div class="linkbox" id="statusInfo">Not checked.</div>
@@ -142,6 +143,7 @@
         backend = "";
         $("backendUrl").value = "";
         $("backendStatus").textContent = saved.error;
+        $("backendPill").innerHTML = '<span class="dot" style="background:var(--bad)"></span>Worker URL required';
       } else {
         backend = saved.base;
         $("backendUrl").value = backend;
@@ -359,7 +361,7 @@
         $("refreshStatus").className = "status " + (data.refreshConfigured ? "good" : "");
       } catch (error) {
         $("backendPill").innerHTML = '<span class="dot" style="background:var(--bad)"></span>Backend unavailable';
-        $("backendStatus").textContent = "Could not connect: " + error.message;
+        $("backendStatus").textContent = "Could not connect: " + error.message + ". Confirm this Worker is deployed and the URL is its root address."
         $("statusInfo").textContent = "Not available.";
       }
     }
