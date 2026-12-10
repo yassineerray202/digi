@@ -1,4 +1,7 @@
 PASS Bn sports 1 live: Player configured direct HLS candidate validated with its manifest and first media segment.
-PASS Bn sports 2 live: Player 1 direct HLS candidate validated with its manifest and first media segment.
+PAGE ONLY Bn sports 2 live: Player 1 webpage route selected; no direct HLS URL was validated. RuntimeError: No Player 1 resolver candidate passed HLS manifest and segment validation. chunk.tvnow247.today/api/proxy/playlist: no-referrer First media segment request failed: HTTPError: HTTP Error 404: Not Found | <html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center
 
 Playlist entries after resolver: 4

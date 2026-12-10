@@ -1,7 +1,7 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s) using page HTML/iframe scan.
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=L9SEd9G8N3iubP0OuABcmA&expires=1796951285
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=zMG3J0g6VmkrrGVQllCSiQ&expires=1796951374
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://daddylivetv.top/embed/stream-91.php
@@ -11,7 +11,7 @@ No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page m
 
 https://www.eishha.com/2026/04/mbc-3.html
 No new working candidate was found. Kept 1 previous playlist entr(y/ies).
-No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration.
+No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration. Fetch notes: www.eishha.com: HTTP Error 429: Too Many Requests
 
 
 Checked 3 source page(s); validated 1 new link(s); kept 1 previous link(s); playlist now has 4 entr(y/ies).
