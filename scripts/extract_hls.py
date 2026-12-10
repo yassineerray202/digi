@@ -321,6 +321,8 @@ def previous_blocks_for_source(source, blocks):
         marker = "stream=dady92"
     elif "alfajertv.com" in lower:
         marker = "tv.alfajertv.com"
+    elif "eishha.com/2026/04/mbc-3.html" in lower:
+        marker = "test"
     else:
         return []
     return [
@@ -416,7 +418,7 @@ def main():
                 f"Published {len(valid)} validated link(s).\n" + "\n".join(candidate_notes)
             )
         else:
-            if matched_indices:
+            if matched_indices and "eishha.com/2026/04/mbc-3.html" not in source.lower():
                 for index in matched_indices:
                     block = previous_blocks[index]
                     if "stream-92.php" in source.lower():
@@ -431,6 +433,11 @@ def main():
                     f"Kept {len(matched_indices)} previous playlist entr(y/ies).\n"
                     + (extraction_message + "\n" if extraction_message else "")
                     + "\n".join(candidate_notes)
+                )
+            elif matched_indices:
+                reports.append(
+                    f"{source}\nNo validated HLS URL was captured; removed the webpage-only placeholder.\n"
+                    + extraction_message + "\n" + "\n".join(candidate_notes)
                 )
             else:
                 reports.append(
