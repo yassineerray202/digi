@@ -100,9 +100,26 @@ def main():
     if not source: print("Missing URL."); sys.exit(2)
     try: public_url(source)
     except ValueError as e: write([],"Input rejected: "+str(e)); return
-    q=deque([source]); seen=set(); found=[]; errors=[]; opener=build_opener(Redirects())
-    while q and len(seen)<MAX_PAGES and len(found)<20:
-        current=q.popleft()
+    source_path=urlsplit(source).path.lower()
+    if source_path.endswith(".m3u8") or source_path.endswith(".m3"):
+        found=[source]
+        errors=[]
+    else:
+        q=deque([source]); seen=set(); found=[]; errors=[]; opener=build_opener(Redirects())
+        while q and len(seen)<MAX_PAGES and len(found)<20:
+            current=q.popleft()
+            if current in seen: continue
+            seen.add(current)
+            try:
+                text,base=fetch(current,opener)
+                urls,frames=scan(text,base)
+                for u in urls:
+                    if u not in found: found.append(u)
+                for frame in frames:
+                    if frame not in seen and len(seen)+len(q)<MAX_PAGES: q.append(frame)
+            except (HTTPError,URLError,TimeoutError,ValueError,OSError) as e:
+                errors.append(f"{urlsplit(current).hostname}: {str(e)[:140]}")
+            current=q.popleft()
         if current in seen: continue
         seen.add(current)
         try:
