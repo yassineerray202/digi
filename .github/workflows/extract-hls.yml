@@ -1,0 +1,39 @@
+name: Extract public HLS link
+on:
+  workflow_dispatch:
+    inputs:
+      page_url:
+        description: "Public webpage/player URL or direct .m3u8 URL"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: update-vlc-playlist
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan public page HTML
+        env:
+          PAGE_URL: ${{ inputs.page_url }}
+        run: python scripts/extract_hls.py "$PAGE_URL"
+      - name: Save GitHub VLC playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add result.m3u result.txt
+          if git diff --cached --quiet; then
+            echo "The generated playlist has not changed."
+          else
+            git commit -m "Update extracted VLC playlist"
+            git push
+          fi
