@@ -135,7 +135,7 @@ function findPageMedia(html, baseUrl, env, origin) {
   let match;
   while ((match = absolute.exec(html))) addCandidate(match[0]);
 
-  const quoted = /["']([^"'<>\\r\\n]{1,8192}?\.m3u8?(?:\?[^"'<>\\r\\n]*)?)["']/gi;
+  const quoted = /["']([^"'<>]{1,8192}?\.m3u8?(?:\?[^"'<>]*)?)["']/gi;
   while ((match = quoted.exec(html))) addCandidate(match[1]);
 
   const iframeSources = [];
