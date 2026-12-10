@@ -1,7 +1,7 @@
 #EXTM3U
 #EXTINF:-1,live.alfajertv.com — Stream 1
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=zMG3J0g6VmkrrGVQllCSiQ&expires=1796951374
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=UFnu7teB7C0iY1EbesAgEw&expires=1796951447
 #EXTINF:-1,Bn sports 1 live
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797026978&k=f22deb34252f81d3fa089fd08d9fa91b&src=r2
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797027091&k=ec5ee3bd63faab0d6e02736faf9ba647&src=r2
 #EXTINF:-1,Bn sports 2 live
-https://tvnow247.top/embed/bein-sports-2-arabic
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV83Ml8xMzNfMTMzOSIsInRzIjoxNzk2OTQwNjkzMTkzfQ
