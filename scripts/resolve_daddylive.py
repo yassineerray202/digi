@@ -12,9 +12,11 @@ import extract_hls
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
+# Only channel 91 is refreshed through this TVNow resolver.
+# Channel 92's actual DaddyLive Player 2 is served by a browser-ticketed embed,
+# so do not substitute the separate TVNow "r2" resolver output for it.
 CHANNELS = [
     ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic"),
-    ("92", "Bn sports 2 live", "https://tvnow247.top/embed/bein-sports-2-arabic"),
 ]
 
 
@@ -143,6 +145,9 @@ def main():
         if channel_id in replacements and channel_id not in found:
             output.append(replacements[channel_id])
 
+    # Keep channel 92's existing entry unchanged until a provider-authorized
+    # direct M3U source for the website's Player 2 is available.
+    report.append("KEEP Bn sports 2 live: actual DaddyLive Player 2 is browser-ticketed; the separate TVNow r2 endpoint is not used as a substitute.")
     count = extract_hls.save_playlist_blocks(output)
     with open("resolve-report.txt", "w", encoding="utf-8", newline="\n") as stream:
         stream.write("\n".join(report) + f"\n\nPlaylist entries after resolver: {count}\n")
