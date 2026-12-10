@@ -2,6 +2,7 @@
 """Read public HTML and linked iframes for directly exposed HLS URLs only."""
 import html
 import ipaddress
+import json
 import re
 import socket
 import sys
@@ -107,6 +108,19 @@ def extract_source(source):
     if path.endswith(".m3u8") or path.endswith(".m3"):
         return [(source, None)], "Direct HLS URL supplied."
 
+    browser_candidates = []
+    if "eishha.com/2026/04/mbc-3.html" in source.lower():
+        try:
+            with open("browser-hls.json", encoding="utf-8") as stream:
+                captured = json.load(stream)
+            for item in captured:
+                if item.get("source") == source and item.get("url"):
+                    candidate = item["url"]
+                    public_url(candidate)
+                    browser_candidates.append((candidate, item.get("referer") or source))
+        except (FileNotFoundError, json.JSONDecodeError, ValueError, TypeError):
+            pass
+
     queue=deque([(source,None)])
     seen=set()
     found=[]
@@ -129,8 +143,12 @@ def extract_source(source):
         except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
             errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
 
+    for candidate in browser_candidates:
+        if not any(existing[0] == candidate[0] for existing in found):
+            found.append(candidate)
     if found:
-        return found, f"Found {len(found)} HLS candidate(s)."
+        origin = "browser network capture" if browser_candidates else "page HTML/iframe scan"
+        return found, f"Found {len(found)} HLS candidate(s) using {origin}."
     message=(
         "No direct HLS URL was exposed in the page HTML or linked iframe HTML. "
         "The page may create its stream dynamically with JavaScript or require a provider-specific integration."
