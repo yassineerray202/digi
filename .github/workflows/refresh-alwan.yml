@@ -1,0 +1,39 @@
+name: Check and refresh Alwan only
+on:
+  push:
+    branches: [main]
+    paths:
+      - alwan-request.txt
+      - scripts/refresh_alwan.py
+      - scripts/extract_hls.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-alwan-only
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test Alwan HLS candidate
+        run: python scripts/refresh_alwan.py "$(cat alwan-request.txt)"
+      - name: Save only Alwan result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add result.m3u alwan-result.txt
+          if git diff --cached --quiet; then
+            echo "Alwan playlist entry was unchanged."
+          else
+            git commit -m "Refresh Alwan Live playlist entry"
+            git pull --rebase origin main
+            git push
+          fi
