@@ -1,0 +1,8 @@
+FETCH page daddylivetv.top/embed/stream-91.php HTTP 200 content-type=text/html; charset=UTF-8 bytes=1562
+FETCH page daddylivetv.top/embed/stream-92.php HTTP 200 content-type=text/html; charset=UTF-8 bytes=1562
+FETCH iframe daddylivetv.top/embed/relay.php [query redacted] HTTP 200 content-type=text/html; charset=UTF-8 bytes=696
+ERROR script capitalhospitals.org/1/b732b87da96fab9c8b8300feb524d995 HTTPError: HTTP Error 403: Forbidden
+FETCH script static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 HTTP 200 content-type=text/javascript;charset=UTF-8 bytes=31853
+FETCH iframe daddylivetv.top/embed/relay.php [query redacted] HTTP 200 content-type=text/html; charset=UTF-8 bytes=696
+Found 0 direct HLS URL candidate(s) in page/iframe/script text.
+No direct HLS URL is visible in public HTML/iframe/script text. A browser-generated player session or provider-side endpoint may be required.
