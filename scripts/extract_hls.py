@@ -321,8 +321,6 @@ def previous_blocks_for_source(source, blocks):
         marker = "stream=dady92"
     elif "alfajertv.com" in lower:
         marker = "tv.alfajertv.com"
-    elif "eishha.com/2026/04/mbc-3.html" in lower:
-        marker = "test"
     else:
         return []
     return [
