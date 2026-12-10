@@ -1,0 +1,4 @@
+PASS DaddyLive 91: fresh public resolver URL validated with its HLS manifest and first media segment. Header requirement: none.
+PASS ALWAN LIVE: fresh public resolver URL validated with its HLS manifest and first media segment. Header requirement: none.
+
+Playlist entries after resolver: 3
