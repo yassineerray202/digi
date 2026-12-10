@@ -1,1 +1,7 @@
-Found and published 1 HLS candidate(s) to result.m3u. The playlist includes VLC Referer and User-Agent options. The source URL may contain an expiring token and is visible to anyone because this repository is public.
+https://tv.alfajertv.com/webos/?channel=fajer1-hd2
+Found 1 HLS candidate(s).
+
+https://daddylivetv.top/embed/stream-91.php
+No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration. Fetch notes: dlhd.space: HTTP Error 403: Forbidden
+
+Checked 2 page(s). Found 1 unique HLS candidate(s).
