@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - extraction-request.txt
+      - scripts/extract_hls.py
   workflow_dispatch:
     inputs:
       page_url:
