@@ -36,6 +36,137 @@ function getPath(obj, path) {
   return String(path || "url").split(".").reduce((v, key) => v == null ? undefined : v[key], obj);
 }
 
+
+function parseHostList(value) {
+  return new Set(String(value || "").split(",").map(x => x.trim().toLowerCase()).filter(Boolean));
+}
+
+function isPrivateAddress(host) {
+  const h = host.toLowerCase();
+  if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".internal")) return true;
+  if (h.includes(":") || h.startsWith("[")) return true;
+  const parts = h.split(".");
+  if (parts.length === 4 && parts.every(part => /^\d+$/.test(part))) {
+    const p = parts.map(Number);
+    if (p.some(n => n > 255)) return true;
+    return p[0] === 0 || p[0] === 10 || p[0] === 127 ||
+      (p[0] === 169 && p[1] === 254) ||
+      (p[0] === 172 && p[1] >= 16 && p[1] <= 31) ||
+      (p[0] === 192 && p[1] === 168) ||
+      (p[0] === 100 && p[1] >= 64 && p[1] <= 127) || p[0] >= 224;
+  }
+  return false;
+}
+
+function checkedPageUrl(value, env) {
+  let u;
+  try { u = new URL(value); } catch { throw new Error("Enter a valid webpage URL."); }
+  if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error("Only HTTP and HTTPS webpages are supported.");
+  if (u.username || u.password) throw new Error("Webpage URLs must not contain embedded credentials.");
+  if (isPrivateAddress(u.hostname)) throw new Error("Local and private network addresses cannot be inspected.");
+  const allowed = parseHostList(env.PAGE_ALLOWED_HOSTS);
+  if (!allowed.has(u.hostname.toLowerCase())) {
+    throw new Error("Page host is not allow-listed. Add " + u.hostname.toLowerCase() + " to the Worker variable PAGE_ALLOWED_HOSTS.");
+  }
+  return u;
+}
+
+function decodePageText(value) {
+  return value
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\x26/gi, "&")
+    .replace(/\\\//g, "/")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#0*38;/gi, "&")
+    .replace(/&#x0*26;/gi, "&");
+}
+
+async function fetchPageHtml(startUrl, env) {
+  let target = checkedPageUrl(startUrl.href, env);
+  for (let count = 0; count <= 4; count++) {
+    const res = await fetch(target.href, {
+      method: "GET",
+      headers: { "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
+      redirect: "manual",
+    });
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+      const location = res.headers.get("Location");
+      if (!location || count === 4) throw new Error("The webpage redirected too many times.");
+      target = checkedPageUrl(new URL(location, target).href, env);
+      continue;
+    }
+    if (!res.ok) throw new Error("The webpage returned HTTP " + res.status + ".");
+    const type = (res.headers.get("Content-Type") || "").toLowerCase();
+    if (type && !type.includes("text/html") && !type.includes("application/xhtml+xml") && !type.includes("text/plain")) {
+      throw new Error("The URL did not return an HTML webpage.");
+    }
+    const html = await res.text();
+    if (html.length > 2_000_000) throw new Error("The webpage is too large to scan (limit: 2 MB).");
+    return { html: decodePageText(html), finalUrl: target };
+  }
+  throw new Error("Could not retrieve the webpage.");
+}
+
+function findPageMedia(html, baseUrl, env, origin) {
+  const found = new Map();
+  const addCandidate = value => {
+    const raw = String(value || "").trim().replace(/[),;]+$/, "");
+    if (!raw || raw.length > 8192) return;
+    try {
+      const u = new URL(raw, baseUrl);
+      const path = u.pathname.toLowerCase();
+      if (!["http:", "https:"].includes(u.protocol) || u.username || u.password ||
+          !(path.endsWith(".m3u8") || path.endsWith(".m3u"))) return;
+      if (!found.has(u.href) && found.size < 20) {
+        const allowed = hostSet(env).has(u.hostname.toLowerCase());
+        const source = u.href;
+        found.set(source, {
+          url: source,
+          hostname: u.hostname.toLowerCase(),
+          allowed,
+          vlcUrl: origin + "/stream.m3u8?source=" + encodeURIComponent(source),
+          playlistUrl: origin + "/playlist.m3u?source=" + encodeURIComponent(source),
+        });
+      }
+    } catch {}
+  };
+
+  const absolute = /https?:[/][/][^\s"'<>\\]+?\.m3u8?(?:\?[^\s"'<>\\]*)?/gi;
+  let match;
+  while ((match = absolute.exec(html))) addCandidate(match[0]);
+
+  const quoted = /["']([^"'<>\\r\\n]{1,8192}?\.m3u8?(?:\?[^"'<>\\r\\n]*)?)["']/gi;
+  while ((match = quoted.exec(html))) addCandidate(match[1]);
+
+  const iframeSources = [];
+  const iframePattern = /<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']/gi;
+  while ((match = iframePattern.exec(html)) && iframeSources.length < 10) {
+    try {
+      const u = new URL(match[1], baseUrl);
+      if (u.protocol === "https:" || u.protocol === "http:") iframeSources.push({ url: u.href, hostname: u.hostname });
+    } catch {}
+  }
+
+  return { candidates: [...found.values()], iframeSources };
+}
+
+async function extractPage(requestUrl, env) {
+  const pageValue = requestUrl.searchParams.get("url");
+  if (!pageValue) throw new Error("Missing webpage URL. Add ?url=https://example.com/page");
+  const pageUrl = checkedPageUrl(pageValue, env);
+  const { html, finalUrl } = await fetchPageHtml(pageUrl, env);
+  const result = findPageMedia(html, finalUrl, env, requestUrl.origin);
+  return {
+    ok: true,
+    pageUrl: finalUrl.href,
+    candidates: result.candidates,
+    iframeSources: result.iframeSources,
+    message: result.candidates.length
+      ? "Found HLS URL references in the page HTML. Playback still depends on provider access and browser/player compatibility."
+      : "No direct .m3u8 URL was exposed in the page HTML. This page may create its stream with JavaScript, use an iframe, or require a provider-specific integration.",
+  };
+}
+
 async function resolveSource(env) {
   if (env.REFRESH_URL) {
     const refreshUrl = new URL(env.REFRESH_URL);
@@ -180,11 +311,22 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: headers({ Allow: "GET, HEAD, OPTIONS" }) });
     }
 
+    if (url.pathname === "/api/extract") {
+      try {
+        return Response.json(await extractPage(url, env), { headers: headers({ "Cache-Control": "no-store" }) });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Page extraction failed.";
+        return Response.json({ ok: false, error: message }, { status: 400, headers: headers({ "Cache-Control": "no-store" }) });
+      }
+    }
+
     if (url.pathname === "/api/status") {
       return Response.json({
         ok: true,
         sourceConfigured: Boolean(env.UPSTREAM_URL || env.REFRESH_URL),
         refreshConfigured: Boolean(env.REFRESH_URL),
+        pageExtractionConfigured: Boolean(env.PAGE_ALLOWED_HOSTS),
+        allowedStreamHostsConfigured: Boolean(env.ALLOWED_HOSTS || env.UPSTREAM_URL),
         channelName: env.CHANNEL_NAME || "My Channel",
         note: env.REFRESH_URL ? "Official refresh API configured" : "Static source configured; no automatic token renewal",
       }, { headers: headers({ "Cache-Control": "no-store" }) });
@@ -192,7 +334,9 @@ export default {
 
     if (url.pathname === "/playlist.m3u") {
       const name = (env.CHANNEL_NAME || "My Channel").replace(/[\r\n]/g, " ").trim();
-      const body = "#EXTM3U\n#EXTINF:-1," + name + "\n" + url.origin + "/stream.m3u8\n";
+      const source = url.searchParams.get("source");
+      const streamUrl = url.origin + "/stream.m3u8" + (source ? "?source=" + encodeURIComponent(source) : "");
+      const body = "#EXTM3U\n#EXTINF:-1," + name + "\n" + streamUrl + "\n";
       return new Response(request.method === "HEAD" ? null : body, {
         status: 200,
         headers: headers({ "Content-Type": "application/vnd.apple.mpegurl; charset=utf-8", "Cache-Control": "no-store" }),
@@ -201,7 +345,10 @@ export default {
 
     try {
       if (url.pathname === "/stream.m3u8") {
-        const source = await resolveSource(env);
+        const rawSource = url.searchParams.get("source");
+        const source = rawSource
+          ? checkedUrl(rawSource, env)
+          : await resolveSource(env);
         return await relay(request, source, env, url.origin);
       }
       if (url.pathname === "/proxy") {
