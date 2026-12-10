@@ -33,6 +33,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Capture browser HLS requests for JavaScript players
+        if: github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com')
+        run: |
+          if grep -q "eishha.com/2026/04/mbc-3.html" extraction-request.txt || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            npm install --no-save playwright
+            npx playwright install --with-deps chromium
+            node scripts/capture_hls.js extraction-request.txt
+          else
+            echo "[]" > browser-hls.json
+          fi
       - name: Scan public page HTML
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
