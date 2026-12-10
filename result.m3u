@@ -2,7 +2,7 @@
 #EXTINF:-1,live.alfajertv.com — Stream 1
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=6Jljm3caIWPGPn9Qnn-d7w&expires=1796936162
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=mGGGANnyZit99HLoSXXr5w&expires=1796942296
 #EXTINF:-1,edge3.candyshop.st — Stream 1
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
@@ -27,19 +27,19 @@ https://edge.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=17
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://edge3.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
-#EXTINF:-1,ALWAN LIVE — Backup 2
+#EXTINF:-1,ALWAN LIVE
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://edge1.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
-#EXTINF:-1,ALWAN LIVE — Backup 3
+#EXTINF:-1,ALWAN LIVE
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://edge.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
-#EXTINF:-1,ALWAN LIVE — Backup 4
+#EXTINF:-1,ALWAN LIVE
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
-#EXTINF:-1,ALWAN LIVE — Backup 5
+#EXTINF:-1,ALWAN LIVE
 #EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://edge2.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
