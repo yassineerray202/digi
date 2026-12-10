@@ -2,5 +2,25 @@
 FETCH start daddylivetv.top/watch.php [query present] HTTP OK content-type=text/html; charset=UTF-8 bytes=27047
 
 FETCH script daddylivetv.top/assets/js/main.js [query present] HTTP OK content-type=text/javascript bytes=7952
+JS player: lmBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Error — try again'; }; xhr.send(); }); } /* Lazy player (click-to-play) — big speed win on watch pages */ var poster = document.getElementById('lazyPoster'); var playerFrame = null; function loadPlayer(src) { var frame = document.querySelector('.watch__playerFrame'); if (!frame) return; var
+JS player: }); } /* Lazy player (click-to-play) — big speed win on watch pages */ var poster = document.getElementById('lazyPoster'); var playerFrame = null; function loadPlayer(src) { var frame = document.querySelector('.watch__playerFrame'); if (!frame) return; var old = frame.querySelector('iframe'); if (old) old.remove(); var p = frame.querySelector('.poster'); if (
+JS player: k-to-play) — big speed win on watch pages */ var poster = document.getElementById('lazyPoster'); var playerFrame = null; function loadPlayer(src) { var frame = document.querySelector('.watch__playerFrame'); if (!frame) return; var old = frame.querySelector('iframe'); if (old) old.remove(); var p = frame.querySelector('.poster'); if (p) p.remove(); var ifr = docume
+JS player: cument.getElementById('lazyPoster'); var playerFrame = null; function loadPlayer(src) { var frame = document.querySelector('.watch__playerFrame'); if (!frame) return; var old = frame.querySelector('iframe'); if (old) old.remove(); var p = frame.querySelector('.poster'); if (p) p.remove(); var ifr = document.createElement('iframe'); ifr.setAttribute('src', src);
+JS player: olling', 'no'); ifr.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); frame.appendChild(ifr); playerFrame = ifr; } if (poster) { var load = function () { loadPlayer(poster.getAttribute('data-src')); }; poster.addEventListener('click', load); poster.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') loa
+JS player: ; fullscreen; picture-in-picture'); frame.appendChild(ifr); playerFrame = ifr; } if (poster) { var load = function () { loadPlayer(poster.getAttribute('data-src')); }; poster.addEventListener('click', load); poster.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') load(); }); } /* Watch page: Player 1 / Player 2 / Reload buttons */
+JS player: , load); poster.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') load(); }); } /* Watch page: Player 1 / Player 2 / Reload buttons */ var pbtns = document.querySelectorAll('.player-btn'); pbtns.forEach(function (b) { b.addEventListener('click', function () { pbtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+JS player: poster.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') load(); }); } /* Watch page: Player 1 / Player 2 / Reload buttons */ var pbtns = document.querySelectorAll('.player-btn'); pbtns.forEach(function (b) { b.addEventListener('click', function () { pbtns.forEach(function (x) { x.classList.toggle('is-active', x === b); }); loadPlayer(
+JS iframe: loadPlayer(src) { var frame = document.querySelector('.watch__playerFrame'); if (!frame) return; var old = frame.querySelector('iframe'); if (old) old.remove(); var p = frame.querySelector('.poster'); if (p) p.remove(); var ifr = document.createElement('iframe'); ifr.setAttribute('src', src); ifr.setAttribute('allowfullscreen', 'true'); ifr.setAttribute('fra
+JS iframe: rame'); if (old) old.remove(); var p = frame.querySelector('.poster'); if (p) p.remove(); var ifr = document.createElement('iframe'); ifr.setAttribute('src', src); ifr.setAttribute('allowfullscreen', 'true'); ifr.setAttribute('frameborder', '0'); ifr.setAttribute('scrolling', 'no'); ifr.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-pic
+JS source: h.setAttribute('aria-expanded', ex === 'true' ? 'false' : 'true'); }); }); /* Category filter chips (dynamic daily categories from source) */ var filterBar = document.getElementById('categoryFilterBar'); var catChips = document.querySelectorAll('.filterBar .chip[data-cat-filter]'); if (catChips.length && (!filterBar || filterBar.getAttribute('data-bound') !== '1')) { if (filterB
+JS ROUTE => daddylivetv.top/assets/js/.watch__playerFrame
+JS ROUTE => daddylivetv.top/assets/js/iframe
+JS ROUTE => daddylivetv.top/assets/js/iframe
+JS ROUTE => daddylivetv.top/assets/js/.player-btn
+JS ROUTE => daddylivetv.top/assets/js/reloadPlayer
+ERROR js-route daddylivetv.top/assets/js/.watch__playerFrame HTTPError: HTTP Error 404: Not Found
+ERROR js-route daddylivetv.top/assets/js/iframe HTTPError: HTTP Error 404: Not Found
+ERROR js-route daddylivetv.top/assets/js/.player-btn HTTPError: HTTP Error 404: Not Found
+ERROR js-route daddylivetv.top/assets/js/reloadPlayer HTTPError: HTTP Error 404: Not Found
 
-Visited 2 pages; found 0 static HLS candidate(s).
+Visited 6 pages; found 0 static HLS candidate(s).
