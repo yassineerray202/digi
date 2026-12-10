@@ -1,23 +1,23 @@
 #EXTM3U
 #EXTINF:-1,live.alfajertv.com — Stream 1
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=yM7mfOQHCBw8TPTigIsZ2w&expires=1796934810
-#EXTINF:-1,edge.candyshop.st — Stream 1
-https://edge.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
-#EXTINF:-1,edge3.candyshop.st — Stream 2
-https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
-#EXTINF:-1,edge2.candyshop.st — Stream 3
-https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=6Jljm3caIWPGPn9Qnn-d7w&expires=1796936162
+#EXTINF:-1,edge3.candyshop.st — Stream 1
+https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
+#EXTINF:-1,edge2.candyshop.st — Stream 2
+https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
+#EXTINF:-1,edge1.candyshop.st — Stream 3
+https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
 #EXTINF:-1,candyshop.st — Stream 4
-https://candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
-#EXTINF:-1,edge1.candyshop.st — Stream 5
-https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
+#EXTINF:-1,edge.candyshop.st — Stream 5
+https://edge.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
 #EXTINF:-1,ALWAN LIVE
-https://edge1.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge3.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
 #EXTINF:-1,ALWAN LIVE — Backup 2
-https://candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge1.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
 #EXTINF:-1,ALWAN LIVE — Backup 3
-https://edge.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
 #EXTINF:-1,ALWAN LIVE — Backup 4
-https://edge2.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
 #EXTINF:-1,ALWAN LIVE — Backup 5
-https://edge3.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge2.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183

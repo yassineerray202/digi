@@ -1,35 +1,35 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s).
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=yM7mfOQHCBw8TPTigIsZ2w&expires=1796934810
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=6Jljm3caIWPGPn9Qnn-d7w&expires=1796936162
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://daddylivetv.top/embed/stream-91.php
 Found 5 HLS candidate(s).
 Published 5 validated link(s).
-https://edge.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge3.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge2.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge1.candyshop.st/live3/DADY91/index.m3u8?st=Lx1FqTG9_oUtrLRxVRAbzw&e=1796934868
+https://edge.candyshop.st/live3/DADY91/index.m3u8?st=Wk48B_GUY5WFnoR0tL_spQ&e=1796936167
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://daddylivetv.top/embed/stream-92.php
 Found 5 HLS candidate(s).
 Published 5 validated link(s).
-https://edge1.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge3.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge1.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge2.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://edge3.candyshop.st/live3/DADY92/index.m3u8?st=i6-1zLfQ8ke_wtix2JX3yw&e=1796934883
+https://edge2.candyshop.st/live3/DADY92/index.m3u8?st=YQYLXhNWud_Lbo8xc57Lwg&e=1796936183
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 Checked 3 source page(s); validated 11 new link(s); kept 0 previous link(s); playlist now has 11 entr(y/ies).
