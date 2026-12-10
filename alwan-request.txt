@@ -1,1 +1,2 @@
 https://alwanlive.stream/?live=1&server=1
+# Retry Alwan check with source Origin header
