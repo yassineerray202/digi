@@ -9,3 +9,7 @@ https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797022191&k=96fae16dd6c560
 #EXTINF:-1,Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjIxN18xODFfNjRfNjFfMTMzOSIsInRzIjoxNzk2OTMzNTA1ODQwfQ
+#EXTINF:-1,Bn sports 3 live
+#EXTVLCOPT:http-referrer=https://daddylivetv.top/watch.php?id=93
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36
+https://dlhd.space/albaplayer/stream-93/?serv=2
