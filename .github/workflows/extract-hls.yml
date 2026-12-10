@@ -5,6 +5,8 @@ on:
     paths:
       - extraction-request.txt
       - scripts/extract_hls.py
+  schedule:
+    - cron: "17 */2 * * *" # Every 2 hours (UTC)
   workflow_dispatch:
     inputs:
       page_url:
