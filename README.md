@@ -1,56 +1,48 @@
 # Digi Stream Manager
 
-Digi is a lightweight website for playing an authorized HLS stream, detecting the HLS requests made by its integrated player, and managing a stable M3U playlist endpoint.
+Digi is a web player and helper for HLS sources you own or are authorized to access.
 
-## Publish the website
+## Webpage extraction
 
-The frontend is a static page in `index.html`. Publish it directly from the repository branch:
+The **Webpage HLS extractor** accepts a webpage/player URL and scans the HTML returned by that page for direct `.m3u8` or `.m3u` references. It can recognize absolute and relative playlist URLs, including common escaped slash and ampersand forms. If it finds a candidate, it can create a relay URL for VLC and a matching M3U playlist.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, select **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**.
-4. Click **Save**.
-5. When GitHub Pages reports the site is published, open `https://yassineerray202.github.io/digi/`.
+This is HTML inspection, not a universal player sniffer. It does not execute the webpage's JavaScript, inspect private traffic inside unrelated cross-origin iframes, or bypass logins, subscriptions, DRM, or access controls. A page that creates the source dynamically needs a site-specific adapter or the provider's official API.
 
-The repository includes `.nojekyll` to publish the static site without Jekyll processing. An optional GitHub Actions workflow is also included at `.github/workflows/pages.yml`.
+## Configure the Worker
 
-## What the site does
+The static website is published from GitHub Pages. The Worker must be deployed separately to Cloudflare Workers or another compatible server.
 
-- Plays a direct HLS URL that you are authorized to use.
-- Detects manifest, variant playlist, and segment URLs requested by the integrated player.
-- Shows stable backend URLs for `/stream.m3u8` and `/playlist.m3u`.
-- Reports whether the backend has an official provider refresh API configured.
+Configure these Worker variables:
 
-## Backend required for stable playlist and playback
-
-GitHub Pages serves the website files only. It does not run the HLS proxy. Deploy `worker.js` to Cloudflare Workers or another server that can relay streaming responses. Configure that backend, then enter its base URL in the website.
-
-The backend supports:
-- HLS nested-playlist and segment URL rewriting.
-- Byte-range requests and validated redirects.
-- Optional provider-approved User-Agent, Referer, and Origin headers.
-- A generic adapter for the stream provider's official HTTPS refresh API.
-
-### Backend configuration
-
-- `UPSTREAM_URL` — authorized static HLS source if no refresh endpoint is available.
-- `REFRESH_URL` — provider's official HTTPS refresh endpoint.
+- `PAGE_ALLOWED_HOSTS` — comma-separated exact hostnames of webpage domains the extractor may fetch, for example `video.example.com,embed.example.com`.
+- `ALLOWED_HOSTS` — comma-separated exact hostnames of HLS/CDN hosts that the relay may fetch, for example `cdn.example.com,media.example.net`.
+- `CHANNEL_NAME` — display name for the generated M3U playlist.
+- `UPSTREAM_URL` — optional authorized fixed HLS source.
+- `REFRESH_URL` — optional provider's official HTTPS refresh endpoint.
 - `REFRESH_METHOD` — `GET` or `POST`.
-- `REFRESH_HEADERS_JSON` — JSON object of provider-authorized refresh request headers.
+- `REFRESH_HEADERS_JSON` — provider-authorized refresh request headers as JSON.
 - `REFRESH_BODY_JSON` — optional JSON request body.
 - `REFRESH_RESPONSE_PATH` — dot path to the fresh HLS URL in the provider's JSON response, default `url`.
-- `ALLOWED_HOSTS` — comma-separated exact CDN hostnames used by the authorized playlist.
-- `CHANNEL_NAME` — display name in the generated playlist.
 
-Store API credentials and private refresh data as Worker secrets, not in this repository or the webpage.
+Store credentials and private refresh values as Worker secrets, not in GitHub or the webpage. Set `UPSTREAM_USER_AGENT`, `UPSTREAM_REFERER`, or `UPSTREAM_ORIGIN` only when the provider authorizes those request headers.
 
-## Important limits
+## Endpoints
 
-The detector observes URLs loaded by the integrated player; it cannot inspect the private network traffic of an unrelated cross-origin player. A stable playlist address does not make an expiring token permanent: automatic renewal requires the provider's official refresh API or another authorized renewal mechanism. This project does not bypass DRM, subscriptions, logins, or access controls.
+- `/api/status` — backend configuration status.
+- `/api/extract?url=ENCODED_PAGE_URL` — inspect an allow-listed webpage's HTML and return HLS candidates.
+- `/stream.m3u8?source=ENCODED_HLS_URL` — relay an allow-listed HLS source using a reusable Worker URL.
+- `/playlist.m3u?source=ENCODED_HLS_URL` — produce an M3U entry pointing to the relay.
+- `/stream.m3u8` and `/playlist.m3u` — use the configured fixed source or official refresh adapter.
 
-## Repository files
+The relay URL is a stable address, but it does not make an upstream expiring token permanent. The stream may still stop when the source token expires. Automatic renewal requires the provider's official refresh API or another authorized renewal mechanism.
 
-- `index.html` — website, player, HLS detector, and stable-link interface.
-- `worker.js` — HLS proxy and official refresh API adapter.
+## GitHub Pages
+
+The frontend is `index.html`. Publish from **Settings → Pages → Deploy from a branch → main → /(root)**. The expected site is `https://yassineerray202.github.io/digi/`.
+
+## Files
+
+- `index.html` — webpage extractor, HLS player, detector, and link controls.
+- `worker.js` — page HTML extractor, HLS relay, playlist rewriting, and official refresh adapter.
 - `wrangler.toml` — Cloudflare Worker configuration.
-- `.nojekyll` — tells GitHub Pages not to run Jekyll.
+- `.nojekyll` — disables Jekyll processing for the static site.
