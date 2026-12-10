@@ -14,13 +14,13 @@ FETCH script static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e
 FETCH iframe daddylivetv.top/embed/relay.php [query redacted] HTTP 200 content-type=text/html; charset=UTF-8 bytes=696
 TAG iframe iframe.src => dlhd.space/albaplayer/stream-92/
 TAG iframe script.src => static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
-FETCH iframe dlhd.space/albaplayer/stream-91/ HTTP 200 content-type=text/html; charset=UTF-8 bytes=44457
+FETCH iframe dlhd.space/albaplayer/stream-91/ HTTP 200 content-type=text/html; charset=UTF-8 bytes=44459
 TAG iframe script.src => dlhd.space/wp-content/plugins/AlbaPlayer//assets/js/albaplayer.js
 TAG iframe iframe.src => tvnow247.top/embed/bein-sports-1-arabic
 TAG iframe script.src => laborer.cogwayskerb.com/rqJpsjrvSdKnc92/113434
 TAG iframe script.src => jnbhi.com/tag.min.js
 TAG iframe script.src => static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
-FETCH iframe dlhd.space/albaplayer/stream-92/ HTTP 200 content-type=text/html; charset=UTF-8 bytes=44457
+FETCH iframe dlhd.space/albaplayer/stream-92/ HTTP 200 content-type=text/html; charset=UTF-8 bytes=44459
 TAG iframe script.src => dlhd.space/wp-content/plugins/AlbaPlayer//assets/js/albaplayer.js
 TAG iframe iframe.src => tvnow247.top/embed/bein-sports-2-arabic
 TAG iframe script.src => laborer.cogwayskerb.com/rqJpsjrvSdKnc92/113434
