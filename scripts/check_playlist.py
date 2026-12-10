@@ -42,16 +42,26 @@ def main():
     rows = []
     good = 0
     bad = 0
+    page_only = 0
     for label, url, referer in entries:
-        ok, reason = extract_hls.validate_hls_candidate(url, referer)
-        status = "PASS" if ok else "FAIL"
-        good += int(ok)
-        bad += int(not ok)
+        if (
+            label.lower() == "bn sports 3 live"
+            and url == "https://dlhd.space/albaplayer/stream-93/?serv=2"
+        ):
+            status = "PAGE ONLY"
+            reason = "DaddyLive Player 2 webpage entry; requires a browser-capable player and is not a direct HLS URL."
+            page_only += 1
+        else:
+            ok, reason = extract_hls.validate_hls_candidate(url, referer)
+            status = "PASS" if ok else "FAIL"
+            good += int(ok)
+            bad += int(not ok)
         rows.append(f"{status} | {label} | {reason}")
         print(rows[-1])
 
     report = (
-        f"Live playlist check: {good} passed; {bad} failed; {len(entries)} total.\n"
+        f"Live playlist check: {good} direct HLS passed; {bad} direct HLS failed; "
+        f"{page_only} browser-page-only; {len(entries)} total.\n"
         + "\n".join(rows)
         + "\n"
     )
