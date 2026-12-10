@@ -36,8 +36,8 @@ class ExtractorTests(unittest.TestCase):
                 self.assertIn("#EXTVLCOPT:http-referrer=https://watch.example.test/", content)
                 self.assertIn("#EXTVLCOPT:http-user-agent=Mozilla/5.0", content)
                 self.assertIn(url, content)
-                self.assertTrue(content.startswith("#EXTM3U\\n"))
-                self.assertFalse(content.startswith("#EXTM3U\\\\n"))
+                self.assertTrue(content.startswith("#EXTM3U\n"))
+                self.assertNotIn("\\n", content)
                 self.assertEqual(content.splitlines()[0], "#EXTM3U")
                 self.assertIn(url, content.splitlines())
             finally:
