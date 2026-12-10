@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/inspect_daddylive_player2.py"
       - "scripts/inspect_player2_inner.py"
+      - "scripts/inspect_dembed_player2.py"
       - ".github/workflows/inspect-daddylive-player2.yml"
 permissions:
   contents: write
@@ -19,11 +20,12 @@ jobs:
           python-version: "3.12"
       - run: python scripts/inspect_daddylive_player2.py
       - run: python scripts/inspect_player2_inner.py
+      - run: python scripts/inspect_dembed_player2.py
       - name: Save report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daddylive-player2-map.txt daddylive-player2-inner.txt
+          git add daddylive-player2-map.txt daddylive-player2-inner.txt player2-embed-inspection.txt
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Save DaddyLive Player 2 source map"
           git pull --rebase origin main
