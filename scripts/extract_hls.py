@@ -58,9 +58,16 @@ def decode(text):
         text=re.sub(a,b,text,flags=re.I)
     return text
 
-def fetch(url,opener):
+def fetch(url,opener,referer=None):
     public_url(url)
-    req=Request(url,headers={"User-Agent":"Digi-GitHub-Extractor/1.0","Accept":"text/html,application/xhtml+xml,text/plain;q=0.8,*/*;q=0.5"})
+    headers={
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language":"en-US,en;q=0.9",
+    }
+    if referer:
+        headers["Referer"]=referer
+    req=Request(url,headers=headers)
     with opener.open(req,timeout=20) as res:
         final=public_url(res.geturl())
         ctype=(res.headers.get("Content-Type") or "").lower()
@@ -100,25 +107,25 @@ def extract_source(source):
     if path.endswith(".m3u8") or path.endswith(".m3"):
         return [(source, None)], "Direct HLS URL supplied."
 
-    queue=deque([source])
+    queue=deque([(source,None)])
     seen=set()
     found=[]
     errors=[]
     opener=build_opener(Redirects())
     while queue and len(seen)<MAX_PAGES and len(found)<20:
-        current=queue.popleft()
+        current,parent=queue.popleft()
         if current in seen:
             continue
         seen.add(current)
         try:
-            page,base=fetch(current,opener)
+            page,base=fetch(current,opener,parent)
             urls,frames=scan(page,base)
             for url in urls:
                 if not any(existing[0]==url for existing in found):
                     found.append((url,base))
             for frame in frames:
                 if frame not in seen and len(seen)+len(queue)<MAX_PAGES:
-                    queue.append(frame)
+                    queue.append((frame,base))
         except (HTTPError,URLError,TimeoutError,ValueError,OSError) as exc:
             errors.append(f"{urlsplit(current).hostname}: {str(exc)[:140]}")
 
