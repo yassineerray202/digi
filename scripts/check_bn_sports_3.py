@@ -42,6 +42,19 @@ def main():
     body=r.read(2*1024*1024+1)[:2*1024*1024]; final=r.geturl(); ct=r.headers.get("Content-Type","")
    text=body.decode("utf-8",errors="replace"); p=urlsplit(final)
    out.append(f"\nFETCH {kind} {safe(final)} HTTP OK content-type={ct} bytes={len(body)}")
+   if kind=="script":
+    for term in ("player","serv","iframe","m3u8","stream","embed","source"):
+     for match in list(re.finditer(re.escape(term),text,re.I))[:8]:
+      snippet=" ".join(text[max(0,match.start()-140):min(len(text),match.start()+260)].split())
+      snippet=re.sub(r"""([?&](?:token|key|auth|sig|expires|st|md5)=)[^&"' ]+""",r"\1[redacted]",snippet,flags=re.I)
+      out.append(f"JS {term}: {snippet[:450]}")
+    for raw in re.findall(r"""["']([^"' ]{2,400})["']""",text):
+     if any(term in raw.lower() for term in ("player","stream","embed","serv=","iframe","m3u8")):
+      target=urljoin(final,raw)
+      tp=urlsplit(target)
+      if tp.scheme in ("http","https") and tp.hostname and target not in seen and len(seen)+len(q)<MAX_PAGES:
+       out.append(f"JS ROUTE => {safe(target)}")
+       q.append((target,final,"js-route"))
    parser=Parser(); parser.feed(text)
    for a in parser.anchors:
     label=" ".join(a["text"].split())
