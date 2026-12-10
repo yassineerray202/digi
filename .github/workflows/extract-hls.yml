@@ -1,10 +1,15 @@
 name: Extract public HLS link
 on:
+  push:
+    branches: [main]
+    paths:
+      - extraction-request.txt
   workflow_dispatch:
     inputs:
       page_url:
         description: "Public webpage/player URL or direct .m3u8 URL"
         required: true
+        default: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2"
         type: string
 permissions:
   contents: write
@@ -24,8 +29,14 @@ jobs:
           python-version: "3.12"
       - name: Scan public page HTML
         env:
-          PAGE_URL: ${{ inputs.page_url }}
-        run: python scripts/extract_hls.py "$PAGE_URL"
+          PAGE_URL_INPUT: ${{ inputs.page_url }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            PAGE_URL="$PAGE_URL_INPUT"
+          else
+            PAGE_URL="$(cat extraction-request.txt)"
+          fi
+          python scripts/extract_hls.py "$PAGE_URL"
       - name: Save GitHub VLC playlist
         run: |
           git config user.name "github-actions[bot]"
