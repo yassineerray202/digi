@@ -48,5 +48,53 @@ class ExtractorTests(unittest.TestCase):
                 os.chdir(previous)
 
 
+
+    def test_manifest_selects_newest_media_segment(self):
+        manifest = """#EXTM3U
+#EXT-X-TARGETDURATION:6
+#EXTINF:6,
+seg-old.ts
+#EXTINF:6,
+seg-new.ts
+"""
+        selected = extract_hls.next_hls_media_uri(
+            manifest, "https://1.1.1.1/live/index.m3u8"
+        )
+        self.assertEqual(selected, "https://1.1.1.1/live/seg-new.ts")
+
+    def test_master_manifest_selects_variant_playlist(self):
+        manifest = """#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=800000
+low/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1800000
+high/index.m3u8
+"""
+        selected = extract_hls.next_hls_media_uri(
+            manifest, "https://1.1.1.1/live/master.m3u8"
+        )
+        self.assertEqual(selected, "https://1.1.1.1/live/low/index.m3u8")
+
+    def test_previous_entries_are_matched_to_their_own_source(self):
+        blocks = extract_hls.parse_m3u_blocks("""#EXTM3U
+#EXTINF:-1,Daddy 91
+#EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY91
+https://cdn.example/live91.m3u8
+#EXTINF:-1,ALWAN LIVE
+#EXTVLCOPT:http-referrer=https://xstream.st/dady.php?stream=DADY92
+https://cdn.example/live92.m3u8
+""")
+        self.assertEqual(
+            extract_hls.previous_blocks_for_source(
+                "https://daddylivetv.top/embed/stream-91.php", blocks
+            ),
+            [0],
+        )
+        self.assertEqual(
+            extract_hls.previous_blocks_for_source(
+                "https://daddylivetv.top/embed/stream-92.php", blocks
+            ),
+            [1],
+        )
+
 if __name__ == "__main__":
     unittest.main()
