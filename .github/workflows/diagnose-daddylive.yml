@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/diagnose_daddylive.py"
+      - "scripts/inspect_tvnow.py"
       - ".github/workflows/diagnose-daddylive.yml"
   workflow_dispatch:
 
@@ -24,11 +25,13 @@ jobs:
           python-version: "3.12"
       - name: Inspect public DaddyLive embeds and linked assets
         run: python scripts/diagnose_daddylive.py
+      - name: Inspect public embedded player bundle
+        run: python scripts/inspect_tvnow.py
       - name: Save diagnostic report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daddylive-diagnostic.txt
+          git add daddylive-diagnostic.txt tvnow-player-inspection.txt
           if git diff --cached --quiet; then
             echo "Diagnostic report unchanged."
           else
