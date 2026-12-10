@@ -1,0 +1,6 @@
+
+FETCH start daddylivetv.top/watch.php [query present] HTTP OK content-type=text/html; charset=UTF-8 bytes=27047
+
+FETCH script daddylivetv.top/assets/js/main.js [query present] HTTP OK content-type=text/javascript bytes=7952
+
+Visited 2 pages; found 0 static HLS candidate(s).
