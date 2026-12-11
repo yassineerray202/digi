@@ -1,2 +1,1 @@
-https://tv.alfajertv.com/webos/?channel=fajer1-hd2
-# Only the explicitly selected Al Fajr 1 HD² source is scanned here.
+# Alfajer removed by request. Only beIN Sports 1 and 2 are maintained by resolve_daddylive.py.
