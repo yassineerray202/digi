@@ -6,10 +6,11 @@ on:
       - .github/workflows/extract-hls.yml
       - extraction-request.txt
       - scripts/extract_hls.py
+      - scripts/capture_hls.js
       - scripts/check_playlist.py
       - scripts/resolve_daddylive.py
   schedule:
-    - cron: "17 * * * *" # Check every hour (UTC)
+    - cron: "17 */2 * * *" # Refresh every two hours (UTC)
   workflow_dispatch:
     inputs:
       page_url:
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -35,28 +36,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check all currently published channels first
+      - name: Check current links and schedule refresh
         id: precheck
         run: |
           python scripts/check_playlist.py
-          if grep -qE '^(FAIL|PAGE ONLY)' health.txt; then
-            echo "refresh=true" >> "$GITHUB_OUTPUT"
-            echo "At least one channel failed validation; refreshing sources."
-          else
-            echo "refresh=false" >> "$GITHUB_OUTPUT"
-            echo "All published direct HLS channels passed; keeping current links."
-          fi
+          echo "refresh=true" >> "$GITHUB_OUTPUT"
+          echo "Refreshing configured sources on every two-hour run so expiring stream URLs are renewed even if an old URL still responds."
 
       - name: Capture browser HLS requests for JavaScript players
-        if: steps.precheck.outputs.refresh == 'true' && (github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com'))
+        if: steps.precheck.outputs.refresh == 'true' && (github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com') || contains(inputs.page_url, 'alfajertv.com'))
         run: |
-          if grep -q "eishha.com/2026/04/mbc-3.html" extraction-request.txt || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            npm install --no-save playwright
-            npx playwright install chromium
-            node scripts/capture_hls.js extraction-request.txt
+          npm install --no-save playwright
+          npx playwright install chromium
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
+            node scripts/capture_hls.js browser-request.txt
           else
-            echo "[]" > browser-hls.json
+            node scripts/capture_hls.js extraction-request.txt
           fi
+        env:
+          PAGE_URL_INPUT: ${{ inputs.page_url }}
 
       - name: Scan configured public source pages
         if: steps.precheck.outputs.refresh == 'true'
@@ -77,10 +76,6 @@ jobs:
         if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/check_playlist.py
 
-      - name: Keep health report when no refresh was needed
-        if: steps.precheck.outputs.refresh != 'true'
-        run: echo "No refresh needed. Existing playlist passed the hourly check." >> health.txt
-
       - name: Save GitHub playlists and health report
         run: |
           git config user.name "github-actions[bot]"
@@ -89,7 +84,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No playlist or report changes to save."
           else
-            git commit -m "Hourly channel health check and refresh"
+            git commit -m "Two-hour channel refresh and health check"
             git pull --rebase origin main
             git push
           fi
