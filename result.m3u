@@ -1,11 +1,14 @@
 #EXTM3U
 #EXTINF:-1,Al Fajer TV
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=qDrJ1yv1FmIlvrCDihzuxw&expires=1796962101
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=JxTdIHMF3XuxSlIshQ6lRw&expires=1796962512
 #EXTINF:-1,Bn sports 1 live
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tvnow247.top/embed/bein-sports-1-arabic","Origin":"https://tvnow247.top"}
+#EXTVLCOPT:http-referrer=https://tvnow247.top/embed/bein-sports-1-arabic
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M18yMl8xMDlfMTMzOSIsInRzIjoxNzk2OTUxMzU3NDU2fQ
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjIxN18xODFfNjhfMTQyXzEzMzkiLCJ0cyI6MTc5Njk1MTc2NTY1OX0
 #EXTINF:-1,Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzE2XzEyM18xMzM5IiwidHMiOjE3OTY5NTEzNjAzMzZ9
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzBfMjdfMTMzOSIsInRzIjoxNzk2OTUxNzcxNjkxfQ

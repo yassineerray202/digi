@@ -1,4 +1,4 @@
-Live playlist check: 3 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 3 total.
+Live playlist check: 1 direct HLS passed; 2 direct HLS failed; 0 Player 1 webpage-only; 3 total.
 PASS | Al Fajer TV | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-PASS | Bn sports 1 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Bn sports 2 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
+FAIL | Bn sports 1 live | First media segment request failed: HTTPError: HTTP Error 503: Service Unavailable | 503
+FAIL | Bn sports 2 live | Playlist request failed: HTTPError: HTTP Error 503: Service Unavailable | 503
