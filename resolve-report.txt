@@ -1,4 +1,4 @@
 PASS Bn sports 1 live: Player configured direct HLS candidate validated with its manifest and first media segment.
 PASS Bn sports 2 live: Player 1 direct HLS candidate validated with its manifest and first media segment.
 
-Playlist entries after resolver: 3
+Playlist entries after resolver: 2
