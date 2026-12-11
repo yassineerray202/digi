@@ -340,25 +340,77 @@ def playlist_block(url, referer, label):
 
 
 def save_playlist_blocks(blocks):
+    """Write the VLC playlist and a header-aware M3U copy for compatible apps."""
+    def with_http_headers(block):
+        cleaned = [line for line in block if not line.startswith("#EXTHTTP:")]
+        referrer_line = next(
+            (line for line in cleaned if line.startswith("#EXTVLCOPT:http-referrer=")),
+            None,
+        )
+        if not referrer_line:
+            return cleaned
+
+        referer = referrer_line.split("=", 1)[1].strip()
+        user_agent_line = next(
+            (line for line in cleaned if line.startswith("#EXTVLCOPT:http-user-agent=")),
+            None,
+        )
+        user_agent = (
+            user_agent_line.split("=", 1)[1].strip()
+            if user_agent_line
+            else "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        )
+        origin_parts = urlsplit(referer)
+        headers = {
+            "User-Agent": user_agent,
+            "Referer": referer,
+        }
+        if origin_parts.scheme and origin_parts.netloc:
+            headers["Origin"] = f"{origin_parts.scheme}://{origin_parts.netloc}"
+
+        extinf_index = next(
+            (i for i, line in enumerate(cleaned) if line.startswith("#EXTINF:")),
+            -1,
+        )
+        if extinf_index >= 0:
+            cleaned.insert(
+                extinf_index + 1,
+                "#EXTHTTP:" + json.dumps(headers, separators=(",", ":")),
+            )
+        return cleaned
+
     output = ["#EXTM3U"]
+    smarters_output = ["#EXTM3U"]
     seen_urls = set()
     for block in blocks:
-        url = next((line.strip() for line in reversed(block) if line.strip().startswith(("http://", "https://"))), None)
+        url = next(
+            (line.strip() for line in reversed(block)
+             if line.strip().startswith(("http://", "https://"))),
+            None,
+        )
         if not url or url in seen_urls:
             continue
         seen_urls.add(url)
-        output.extend(block)
+        normalized = with_http_headers(block)
+        output.extend(normalized)
+
+        channel = next(
+            (line for line in normalized if line.startswith("#EXTINF:")),
+            None,
+        )
+        if channel:
+            smarters_output.append(channel)
+            ext_http = next(
+                (line for line in normalized if line.startswith("#EXTHTTP:")),
+                None,
+            )
+            if ext_http:
+                smarters_output.append(ext_http)
+            smarters_output.append(url)
+
     if seen_urls:
         with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
             stream.write("\n".join(output) + "\n")
-
-        # A second copy for players that reject VLC-specific #EXTVLCOPT directives.
-        smarters_output = ["#EXTM3U"]
-        for block in blocks:
-            channel = next((line for line in block if line.startswith("#EXTINF:")), None)
-            media_url = next((line.strip() for line in reversed(block) if line.strip().startswith(("http://", "https://"))), None)
-            if channel and media_url:
-                smarters_output.extend([channel, media_url])
         with open("smarters.m3u", "w", encoding="utf-8", newline="\n") as stream:
             stream.write("\n".join(smarters_output) + "\n")
     return len(seen_urls)
