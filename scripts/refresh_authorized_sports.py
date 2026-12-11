@@ -166,7 +166,7 @@ def main() -> int:
                         break
     from datetime import datetime, timezone
     Path("channels.json").write_text(
-        json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(), "channels": web_channels}, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(), "channels": web_channels}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     REPORT.write_text(status + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
