@@ -1,5 +1,1 @@
-# Maintain four Alwan Sports player pages. Bn Sports 2 and Alfajer removed.
-https://alwanlive.stream/?live=1&server=1
-https://alwanlive.stream/?live=2&server=1
-https://alwanlive.stream/?live=3&server=1
-https://alwanlive.stream/?live=4&server=1
+# No Alwan Sports sources configured. Keep only the remaining requested channels.
