@@ -75,7 +75,8 @@ def is_channel_block(block, channel_id):
 
 
 def make_block(label, url, referer=None):
-    lines = [f"#EXTINF:-1,{label}"]
+    channel_id = "beinsports1" if "1" in label else "beinsports2"
+    lines = [f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{label}" group-title="Sports",{label}']
     if referer:
         lines.append("#EXTVLCOPT:http-referrer=" + referer)
     lines.append("#EXTVLCOPT:http-user-agent=" + UA)
@@ -128,6 +129,9 @@ def main():
     found = set()
     for block in blocks:
         block_text = "\n".join(block).lower()
+        # User explicitly removed Alfajer; never carry old entries forward.
+        if any(marker in block_text for marker in ("alfajertv.com", "al fajr", "alfajr1hd2", "ftv1_720p")):
+            continue
         if "bn sports 3 live" in block_text or "stream-93" in block_text:
             continue
         matched = next((channel_id for channel_id, *_ in CHANNELS if is_channel_block(block, channel_id)), None)
