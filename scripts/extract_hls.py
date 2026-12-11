@@ -9,7 +9,7 @@ import sys
 from collections import deque
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_BYTES=2*1024*1024
@@ -329,6 +329,9 @@ def previous_blocks_for_source(source, blocks):
         marker = "tv.alfajertv.com"
     elif "eishha.com/2026/04/mbc-3.html" in lower:
         marker = "test"
+    elif "alwanlive.stream" in lower:
+        live_id = parse_qs(urlsplit(source).query).get("live", [""])[0]
+        marker = f"alwan sports {live_id}"
     else:
         return []
     return [
@@ -477,14 +480,14 @@ def main():
         used_previous.update(matched_indices)
 
         if valid:
-            is_alwan_live = "stream-92.php" in source.lower()
+            alwan_id = parse_qs(urlsplit(source).query).get("live", [""])[0] if "alwanlive.stream" in source.lower() else ""
             for index, (url, referer) in enumerate(valid, 1):
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
                     label = "test" if index == 1 else f"test — Backup {index}"
                 elif "alfajertv.com" in source.lower():
                     label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
-                elif is_alwan_live:
-                    label = "ALWAN LIVE" if index == 1 else f"ALWAN LIVE — Backup {index}"
+                elif alwan_id in ("1", "2", "3", "4"):
+                    label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
                 else:
                     label = f"{urlsplit(url).hostname or 'HLS'} — Stream {index}"
                 output_blocks.append(playlist_block(url, referer, label))
@@ -497,11 +500,6 @@ def main():
             if matched_indices and "eishha.com/2026/04/mbc-3.html" not in source.lower():
                 for index in matched_indices:
                     block = previous_blocks[index]
-                    if "stream-92.php" in source.lower():
-                        block = [
-                            "#EXTINF:-1,ALWAN LIVE" if line.startswith("#EXTINF:") else line
-                            for line in block
-                        ]
                     output_blocks.append(block)
                 preserved_count += len(matched_indices)
                 reports.append(
