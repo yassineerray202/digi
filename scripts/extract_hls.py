@@ -399,6 +399,15 @@ def save_playlist_blocks(blocks):
             continue
         seen_urls.add(url)
         normalized = with_http_headers(block)
+        # Give VLC a larger live network buffer to smooth short CDN/network jitter.
+        # This is a VLC-specific option; other IPTV apps must use their own buffer setting.
+        if not any(line.startswith("#EXTVLCOPT:network-caching=") for line in normalized):
+            url_index = next(
+                (i for i, line in enumerate(normalized)
+                 if line.strip().startswith(("http://", "https://"))),
+                len(normalized),
+            )
+            normalized.insert(url_index, "#EXTVLCOPT:network-caching=5000")
         output.extend(normalized)
 
         channel = next(
