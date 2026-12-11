@@ -167,6 +167,8 @@ def main():
         if any(marker in block_text for marker in ("alfajertv.com", "al fajr", "alfajr1hd2", "ftv1_720p")):
             continue
         if any(marker in block_text for marker in (
+            "alwan sports", "alwanlive.stream", "chanles1/", "chanles2/",
+            "chanles4/", "chanles5/", "koflixstreamtv.site/memfs/",
             "bn sports 2 live", "beinsports2", "stream-92", "/92/index.m3u8",
             "bn sports 3 live", "stream-93"
         )):
