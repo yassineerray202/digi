@@ -1,3 +1,1 @@
-PASS Bn sports 1 live: Player configured direct HLS candidate validated with its manifest and first media segment.
-
-Playlist entries after resolver: 10
+Alwan Sports entries are explicitly excluded from generated playlists. Remaining resolver-managed channel: Bn sports 1 live.
