@@ -17,7 +17,7 @@ API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 # (channel id, playlist label, Player 1 page/referrer, resolver source)
 # Channel 92 is explicitly set to Player 1 (r1), never Player 2 (r2).
 CHANNELS = [
-    ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
+    ("91", "beIN Sports 1", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
 ]
 
 PLAYER1_PAGE_FALLBACKS = {}
