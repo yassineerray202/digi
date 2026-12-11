@@ -8,10 +8,10 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
-    const page = await context.newPage();
     for (const source of sources) {
-      page.removeAllListeners('request');
-      page.removeAllListeners('response');
+      // Each source gets its own page so late requests from one site cannot be
+      // attributed to the next source in the configured list.
+      const page = await context.newPage();
       const seen = new Set();
       const record = (url, referer) => {
         if (/^https?:\/\//i.test(url) && /\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) {
@@ -34,8 +34,11 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
         await page.waitForTimeout(12000);
       } catch (err) {
         console.log('Could not fully load ' + source + ': ' + String(err).slice(0, 200));
+      } finally {
+        await page.close().catch(() => {});
       }
     }
+    await context.close();
     fs.writeFileSync('browser-hls.json', JSON.stringify(found, null, 2) + '\n');
     console.log('Captured ' + found.length + ' HLS request(s) across ' + sources.length + ' source page(s).');
   } finally { await browser.close(); }
