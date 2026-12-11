@@ -2,28 +2,41 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const input = process.argv[2] || 'extraction-request.txt';
 const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
-const targets = sources.filter(x => /eishha\.com\/2026\/04\/mbc-3\.html/i.test(x));
 (async () => {
   const found = [];
-  if (!targets.length) { fs.writeFileSync('browser-hls.json', '[]\n'); return; }
+  if (!sources.length) { fs.writeFileSync('browser-hls.json', '[]\n'); return; }
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
     const page = await context.newPage();
-    for (const source of targets) {
+    for (const source of sources) {
+      page.removeAllListeners('request');
+      page.removeAllListeners('response');
       const seen = new Set();
-      const record = (url, referer) => { if (/^https?:\/\//i.test(url) && /\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) { seen.add(url); found.push({ source, url, referer: referer || source }); } };
+      const record = (url, referer) => {
+        if (/^https?:\/\//i.test(url) && /\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) {
+          seen.add(url);
+          found.push({ source, url, referer: referer || source });
+        }
+      };
       page.on('request', req => { try { record(req.url(), req.headers()['referer'] || source); } catch (_) {} });
       page.on('response', res => { try { record(res.url(), res.request().headers()['referer'] || source); } catch (_) {} });
-      await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await page.waitForTimeout(8000);
-      for (const frame of page.frames()) {
-        try { await frame.locator('video').evaluateAll(videos => videos.forEach(v => { try { v.play().catch(() => {}); } catch (_) {} })); } catch (_) {}
-        try { const resources = await frame.evaluate(() => performance.getEntriesByType('resource').map(x => x.name)); for (const resource of resources) record(resource, frame.url() || source); } catch (_) {}
+      try {
+        await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.waitForTimeout(8000);
+        for (const frame of page.frames()) {
+          try { await frame.locator('video').evaluateAll(videos => videos.forEach(v => { try { v.play().catch(() => {}); } catch (_) {} })); } catch (_) {}
+          try {
+            const resources = await frame.evaluate(() => performance.getEntriesByType('resource').map(x => x.name));
+            for (const resource of resources) record(resource, frame.url() || source);
+          } catch (_) {}
+        }
+        await page.waitForTimeout(12000);
+      } catch (err) {
+        console.log('Could not fully load ' + source + ': ' + String(err).slice(0, 200));
       }
-      await page.waitForTimeout(12000);
     }
     fs.writeFileSync('browser-hls.json', JSON.stringify(found, null, 2) + '\n');
-    console.log('Captured ' + found.length + ' HLS request(s).');
+    console.log('Captured ' + found.length + ' HLS request(s) across ' + sources.length + ' source page(s).');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exit(1); });
