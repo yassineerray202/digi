@@ -65,6 +65,7 @@ def main():
         f"{page_only} Player 1 webpage-only; {len(entries)} total.\n"
         + "\n".join(rows)
         + "\n"
+        + "NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.\n"
     )
     Path("health.txt").write_text(report, encoding="utf-8")
     print(f"SUMMARY: {good} direct HLS passed; {bad} failed; {page_only} page-only.")
