@@ -1,3 +1,3 @@
-Live playlist check: 0 direct HLS passed; 1 direct HLS failed; 0 Player 1 webpage-only; 1 total.
-FAIL | Bn sports 1 live | First media segment request failed: HTTPError: HTTP Error 404: Not Found | <?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message></Error>
+Live playlist check: 1 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 1 total.
+PASS | Bn sports 1 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.

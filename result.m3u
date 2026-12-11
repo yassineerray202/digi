@@ -1,5 +1,7 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="Bn sports 1 live" group-title="Sports",Bn sports 1 live
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tvnow247.top/embed/bein-sports-1-arabic","Origin":"https://tvnow247.top"}
+#EXTVLCOPT:http-referrer=https://tvnow247.top/embed/bein-sports-1-arabic
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797054859&k=6483c5ed960163f1930503532c698f3d&src=r2
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797077333&k=f02f1823a680061514e09d7b70b817a2&src=r2
