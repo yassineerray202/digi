@@ -399,6 +399,13 @@ def save_playlist_blocks(blocks):
             continue
         seen_urls.add(url)
         normalized = with_http_headers(block)
+        # Normalize the Alfajer display name and add explicit EPG/app metadata.
+        if "live.alfajertv.com" in url.lower():
+            normalized = [
+                '#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²'
+                if line.startswith("#EXTINF:") else line
+                for line in normalized
+            ]
         # Give VLC a larger live network buffer to smooth short CDN/network jitter.
         # This is a VLC-specific option; other IPTV apps must use their own buffer setting.
         if not any(line.startswith("#EXTVLCOPT:network-caching=") for line in normalized):
