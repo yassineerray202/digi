@@ -2,8 +2,8 @@
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="Bn sports 1 live" group-title="Sports",Bn sports 1 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797053667&k=03932a0929de412cfa9018e03f9903a9&src=r2
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797054385&k=e968fc74f80c4cef2fdd2beaf440af97&src=r2
 #EXTINF:-1 tvg-id="beinsports2" tvg-name="Bn sports 2 live" group-title="Sports",Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzE5XzE3MV8xMzM5IiwidHMiOjE3OTY5NjcyNzAyNDR9
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzdfMjE5XzEzMzkiLCJ0cyI6MTc5Njk2Nzk4NzE1OX0
