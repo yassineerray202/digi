@@ -115,8 +115,15 @@ def extract_source(source):
         for item in captured:
             if item.get("source") == source and item.get("url"):
                 candidate = item["url"]
+                candidate_referer = item.get("referer") or source
+                # For Alfajer, only accept the player request tied to the exact
+                # selected channel. Ignore requests from the site's generic home page.
+                if "alfajertv.com" in source.lower():
+                    referer_lower = candidate_referer.lower()
+                    if "channel=fajer1-hd2" not in referer_lower:
+                        continue
                 public_url(candidate)
-                browser_candidates.append((candidate, item.get("referer") or source))
+                browser_candidates.append((candidate, candidate_referer))
     except (FileNotFoundError, json.JSONDecodeError, ValueError, TypeError):
         pass
 
@@ -459,7 +466,7 @@ def main():
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
                     label = "test" if index == 1 else f"test — Backup {index}"
                 elif "alfajertv.com" in source.lower():
-                    label = "Al Fajer TV" if index == 1 else f"Al Fajer TV — Backup {index}"
+                    label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
                 elif is_alwan_live:
                     label = "ALWAN LIVE" if index == 1 else f"ALWAN LIVE — Backup {index}"
                 else:
