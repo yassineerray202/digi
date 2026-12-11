@@ -31,6 +31,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      # Push-triggered runs may start from an older event commit. Rebase to
+      # current main before generating playlists, so generated files are based
+      # on the latest source/configuration and don't conflict at publish time.
+      - name: Sync latest main before processing
+        run: git pull --rebase origin main
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -85,6 +91,5 @@ jobs:
             echo "No playlist or report changes to save."
           else
             git commit -m "Two-hour channel refresh and health check"
-            git pull --rebase origin main
             git push
           fi
