@@ -12,6 +12,7 @@ import extract_hls
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
+# Refresh Bn Sports 1 direct HLS URL on every scheduled or source-change run.
 
 # (channel id, playlist label, Player 1 page/referrer, resolver source)
 # Channel 92 is explicitly set to Player 1 (r1), never Player 2 (r2).
