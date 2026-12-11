@@ -141,6 +141,34 @@ def main() -> int:
         status = f"UPDATED | {passed} working sports channels published; {failed} channels had no working primary/fallback."
     else:
         status = f"NO UPDATE | 0 working sports channels; {failed} failed. Existing playlist preserved."
+    # Publish a website-readable channel catalogue alongside the M3U.
+    web_channels = []
+    if passed:
+        for channel in channels:
+            if not isinstance(channel, dict):
+                continue
+            name = str(channel.get("name", "")).strip()
+            group = str(channel.get("group", "")).strip()
+            if not name or group.lower() not in {"sports", "sport", "رياضة"}:
+                continue
+            candidates = [channel.get("url", "")] + list(channel.get("fallbacks", []) or [])
+            for candidate in candidates:
+                if isinstance(candidate, str) and is_http_url(candidate):
+                    ok, _ = validate_hls(candidate)
+                    if ok:
+                        web_channels.append({
+                            "id": str(channel.get("id", name)),
+                            "name": name,
+                            "group": "Sports",
+                            "logo": channel.get("logo", ""),
+                            "url": candidate
+                        })
+                        break
+    from datetime import datetime, timezone
+    Path("channels.json").write_text(
+        json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(), "channels": web_channels}, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     REPORT.write_text(status + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
     print(REPORT.read_text(encoding="utf-8"))
     return 0
