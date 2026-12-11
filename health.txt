@@ -1,12 +1,1 @@
-Live playlist check: 10 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 10 total.
-PASS | Alwan Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 1 — Backup 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 2 — Backup 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 3 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 3 — Backup 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 4 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 4 — Backup 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Alwan Sports 4 — Backup 3 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Bn sports 1 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.
+Playlist cleanup: all Alwan Sports entries removed. Remaining configured channel: Bn sports 1 live. No playback validation performed by this cleanup.
