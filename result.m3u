@@ -1,11 +1,11 @@
 #EXTM3U
-#EXTINF:-1,live.alfajertv.com — Stream 1
+#EXTINF:-1,Al Fajer TV
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=NWdYwL8trrrmASnI8L145Q&expires=1796951695
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=qDrJ1yv1FmIlvrCDihzuxw&expires=1796962101
 #EXTINF:-1,Bn sports 1 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797027299&k=f436f7ed4eee9bce4be146aaaf11d9bc&src=r2
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M18yMl8xMDlfMTMzOSIsInRzIjoxNzk2OTUxMzU3NDU2fQ
 #EXTINF:-1,Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzVfMTA1XzEzMzkiLCJ0cyI6MTc5Njk0MDkwMDkzM30
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzE2XzEyM18xMzM5IiwidHMiOjE3OTY5NTEzNjAzMzZ9

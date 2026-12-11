@@ -1,12 +1,13 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
-Found 1 HLS candidate(s) using page HTML/iframe scan.
+Found 1 HLS candidate(s) using browser network capture.
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=NWdYwL8trrrmASnI8L145Q&expires=1796951695
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=qDrJ1yv1FmIlvrCDihzuxw&expires=1796962101
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://daddylivetv.top/embed/stream-91.php
-No valid candidate found and no previous entry was available. Existing unrelated entries were retained.
-No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration.
+Found 1 HLS candidate(s) using browser network capture.
+Published 1 validated link(s).
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=qDrJ1yv1FmIlvrCDihzuxw&expires=1796962101
+  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
-
-Checked 2 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).
+Checked 2 source page(s); validated 2 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).

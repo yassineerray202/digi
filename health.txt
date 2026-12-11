@@ -1,5 +1,4 @@
 Live playlist check: 3 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 3 total.
-PASS | live.alfajertv.com — Stream 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-PASS | Bn sports 1 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+PASS | Al Fajer TV | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+PASS | Bn sports 1 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 PASS | Bn sports 2 live | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-No refresh needed. Existing playlist passed the hourly check.
