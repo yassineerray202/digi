@@ -1,71 +1,86 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
-<title>Digi — GitHub HLS Extractor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19"><title>Digi Sports TV</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--line:#2b3c58;--text:#eef4ff;--muted:#aab8cd;--blue:#68a4ff;--green:#54d6a1;--amber:#ffcb75}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3153 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:42px 18px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3478f6,#69d1ff);display:grid;place-items:center;color:#071225;font-weight:900;font-size:22px}
-h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px}.card{border:1px solid var(--line);border-radius:18px;background:rgba(18,29,49,.96);padding:22px;margin:16px 0;box-shadow:0 12px 34px #0003}
-h2{font-size:17px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;margin:0 0 15px}label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
-input{width:100%;padding:13px 14px;background:#0a1323;border:1px solid #354967;border-radius:11px;color:var(--text);font:14px system-ui;outline:none}input:focus{border-color:var(--blue)}
-button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 15px;background:var(--blue);color:#08172c;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none}
-.secondary{background:#223754;color:#e8f1ff;border:1px solid #3a506f}.row{display:flex;gap:9px;flex-wrap:wrap}.url{font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#091322;border:1px solid #2c3e59;border-radius:10px;padding:12px;color:#c7ddff}
-.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.number{flex:0 0 27px;height:27px;border-radius:50%;background:#263d5f;color:#d9e9ff;display:grid;place-items:center;font-weight:800;font-size:12px}
-.tag{display:inline-block;border:1px solid #28543f;color:var(--green);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;margin-bottom:13px}
-.warning{border:1px solid #6b552d;background:#2a2114;color:#ffdda0;border-radius:11px;padding:13px;font-size:12px;margin-top:14px}.status{min-height:20px;color:var(--muted);font-size:12px;margin-top:9px}footer{text-align:center;color:#7f91aa;font-size:12px;margin-top:24px}
-@media(max-width:540px){main{padding-top:25px}.card{padding:17px}.row>*{width:100%}}
-</style></head><body><main>
-<header class="brand"><div class="logo">D</div><div><h1>Digi — GitHub HLS Extractor</h1><div class="sub">One page URL in · one GitHub VLC playlist out</div></div></header>
-<section class="card">
-<span class="tag">GitHub only · No Cloudflare</span>
-<h2>1. Paste the webpage or player URL</h2>
-<p class="muted">Paste a public webpage that exposes an HLS playlist in its HTML, or paste a direct .m3u8 URL.</p>
-<label for="pageUrl">Webpage / player URL</label>
-<input id="pageUrl" type="url" placeholder="https://example.com/watch/channel" autocomplete="off">
-<div class="row" style="margin-top:12px"><button id="startBtn">Copy URL & open GitHub extractor</button><button class="secondary" id="openActionBtn">Open GitHub Actions</button></div>
-<div class="status" id="status" aria-live="polite">Your URL will be copied. Paste it into GitHub's page_url workflow input.</div>
-</section>
-<section class="card">
-<h2>2. Your VLC entry URL</h2>
-<p class="muted">After the GitHub extraction workflow finishes, this same URL contains the detected HLS stream, including VLC Referer/User-Agent options.</p>
-<div class="url">https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u</div>
-<div class="row" style="margin-top:11px"><button id="copyVlcBtn">Copy GitHub VLC URL</button><a class="btn secondary" href="https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u" target="_blank" rel="noopener">View playlist</a><a class="btn secondary" href="https://github.com/yassineerray202/digi/blob/main/result.txt" target="_blank" rel="noopener">View extraction result</a></div>
-</section>
-<section class="card">
-<section class="card">
-<h2>IPTV Smarters Pro playlist</h2>
-<p class="muted">Use this simple M3U URL in IPTV Smarters Pro. It omits VLC-only header directives and is refreshed together with the main playlist.</p>
-<div class="url">https://yassineerray202.github.io/digi/smarters.m3u</div>
-<div class="row" style="margin-top:11px"><a class="btn secondary" href="https://yassineerray202.github.io/digi/smarters.m3u" target="_blank" rel="noopener">View Smarters playlist</a></div>
-</section>
-<h2>3. Run the GitHub extraction</h2>
-<div class="steps">
-<div class="step"><span class="number">1</span><div>Click <b>Copy URL & open GitHub extractor</b>. Your webpage URL is copied.</div></div>
-<div class="step"><span class="number">2</span><div>On GitHub, click <b>Run workflow</b>, paste your URL into <b>page_url</b>, then click <b>Run workflow</b> again.</div></div>
-<div class="step"><span class="number">3</span><div>When the run finishes, open VLC and use the GitHub VLC URL above.</div></div>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111b2c;--line:#273851;--muted:#9aabc2;--text:#eef5ff;--accent:#65a7ff;--green:#4bd5a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}
+header{padding:18px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0d1626;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#397cff,#55d9c4);display:grid;place-items:center;color:#071324;font-weight:950}
+small,.muted{color:var(--muted)}main{max-width:1180px;margin:auto;padding:24px 18px 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:16px}
+.player{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+video{width:100%;height:100%;background:#000}.placeholder{position:absolute;text-align:center;color:#aebdd1;padding:20px;pointer-events:none}
+h1{font-size:23px;margin:0 0 8px}h2{font-size:17px;margin:0 0 12px}.now{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px}
+.pill{font-size:11px;border:1px solid #31523f;color:var(--green);border-radius:99px;padding:4px 9px}
+.search{width:100%;background:#0a1321;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;margin-bottom:12px}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:600px;overflow:auto}
+.channel{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#0c1626;color:var(--text);padding:10px;cursor:pointer;min-width:0}
+.channel:hover,.channel.active{border-color:var(--accent);background:#14243a}.channel img{width:43px;height:43px;object-fit:contain;border-radius:9px;background:#18283e}.channel b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.channel small{font-size:11px}
+button{font:inherit}.action{background:var(--accent);border:0;border-radius:9px;color:#07172a;font-weight:800;padding:10px 13px;cursor:pointer}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+details{margin-top:15px}summary{cursor:pointer;color:#c9dcf5;font-weight:700}code{overflow-wrap:anywhere;color:#bcd8ff}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.channels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.channels{grid-template-columns:1fr}header{position:static}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">D</div>Digi Sports TV</div><small>Live sports player</small></header>
+<main>
+<h1>Watch live channels</h1><p class="muted">Choose a channel to load its current stream. The list is refreshed from your configured channel feed.</p>
+<div class="layout">
+<section>
+<div class="panel">
+<div class="player"><video id="video" controls playsinline crossorigin="anonymous"></video><div class="placeholder" id="placeholder">Select a channel to start playback</div></div>
+<div class="now"><div><b id="playing">No channel selected</b><div class="muted" id="group">Choose a channel from the list</div></div><span class="pill" id="liveState">READY</span></div>
+<div class="status" id="playerStatus" aria-live="polite">Playback requires a valid, browser-accessible HLS stream.</div>
 </div>
-<div class="warning">This version scans publicly returned HTML and linked iframe HTML. It does not run a third-party player's JavaScript, inspect private player traffic, or bypass login, subscriptions, DRM, or access controls. As you approved, the detected stream URL including its query token is published in this public repository. Anyone can use it, and it may expire.</div>
+<div class="panel"><h2>Playlist links</h2><p class="muted">Use the M3U playlist in a compatible IPTV app.</p><p><a href="smarters.m3u" style="color:#8dbbff">Open Smarters M3U</a> · <a href="result.m3u" style="color:#8dbbff">Open VLC M3U</a></p></div>
 </section>
-<footer>Digi · Hosted on GitHub Pages · Playlist file stored in this public repository</footer>
+<aside class="panel">
+<h2>Channels <small id="count"></small></h2>
+<input id="search" class="search" type="search" placeholder="Search channels…">
+<div id="channels" class="channels"><div class="empty">Loading channel list…</div></div>
+<div class="status" id="listStatus"></div>
+<details><summary>Feed setup</summary>
+<p class="muted">The site reads <code>channels.json</code>. Populate it using the repository's authorized sports JSON feed secret. Each channel needs a name, group and current direct HLS URL. Streams must permit browser playback (CORS).</p>
+</details>
+</aside>
+</div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-const ACTION_URL="https://github.com/yassineerray202/digi/actions/workflows/extract-hls.yml";
-const VLC_URL="https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u";
-const input=document.getElementById("pageUrl");
-const status=document.getElementById("status");
-document.getElementById("startBtn").addEventListener("click",async()=>{
- const value=input.value.trim();let parsed;
- try{parsed=new URL(value)}catch{status.textContent="Enter a complete URL beginning with http:// or https://.";return}
- if(!["http:","https:"].includes(parsed.protocol)){status.textContent="Only public HTTP/HTTPS URLs are supported.";return}
- const opened=window.open(ACTION_URL,"_blank","noopener");
- try{await navigator.clipboard.writeText(value);status.textContent="URL copied. Paste it into GitHub's page_url workflow input, then run the workflow."}
- catch{status.textContent="Clipboard blocked. Copy the URL from the input box, then paste it into GitHub's workflow input."}
- if(!opened)status.textContent+=" Pop-up blocked: use the Open GitHub Actions button.";
-});
-document.getElementById("openActionBtn").addEventListener("click",()=>window.open(ACTION_URL,"_blank","noopener"));
-document.getElementById("copyVlcBtn").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(VLC_URL);status.textContent="GitHub VLC playlist URL copied."}
- catch{status.textContent="Copy this VLC URL: "+VLC_URL}
-});
+const $=id=>document.getElementById(id);let all=[],hls=null,active=null;
+function safeText(v){return String(v??"")}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),items=all.filter(c=>(safeText(c.name)+" "+safeText(c.group)).toLowerCase().includes(q));
+ $("count").textContent="("+items.length+")";
+ $("channels").innerHTML="";
+ if(!items.length){$("channels").innerHTML='<div class="empty">No matching channels found.</div>';return}
+ for(const c of items){
+  const b=document.createElement("button");b.className="channel"+(active&&active.id===c.id?" active":"");
+  const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=c.logo||"";img.onerror=()=>{img.style.visibility="hidden"};
+  const info=document.createElement("span");info.style.minWidth="0";
+  const name=document.createElement("b");name.textContent=c.name||"Channel";
+  const group=document.createElement("small");group.textContent=c.group||"Sports";
+  info.append(name,group);b.append(img,info);b.addEventListener("click",()=>play(c));$("channels").append(b);
+ }
+}
+function play(c){
+ const url=safeText(c.url).trim();if(!/^https?:\/\//i.test(url)){ $("playerStatus").textContent="This channel has no valid direct stream URL.";return}
+ active=c;$("playing").textContent=c.name||"Live channel";$("group").textContent=c.group||"Sports";$("liveState").textContent="LOADING";$("placeholder").style.display="none";$("playerStatus").textContent="Connecting to stream…";render();
+ const v=$("video");if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute("src");v.load();
+ if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url;v.play().then(()=>{$("liveState").textContent="LIVE"}).catch(e=>{$("liveState").textContent="READY";$("playerStatus").textContent="Tap Play. "+e.message})}
+ else if(window.Hls&&Hls.isSupported()){
+  hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().then(()=>$("liveState").textContent="LIVE").catch(()=>$("liveState").textContent="READY")});
+  hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("liveState").textContent="ERROR";$("playerStatus").textContent="Stream failed: "+d.details+". Check URL expiry and CORS permissions.";hls.destroy();hls=null}});
+ }else{$("liveState").textContent="UNSUPPORTED";$("playerStatus").textContent="This browser does not support HLS playback."}
+}
+$("search").addEventListener("input",render);
+fetch("channels.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("channels.json not found");return r.json()}).then(data=>{
+ all=Array.isArray(data.channels)?data.channels:[];
+ $("listStatus").textContent=data.updated_at?"Updated: "+data.updated_at:"";
+ if(!all.length)$("channels").innerHTML='<div class="empty">No playable channels have been published yet. Configure the authorized feed.</div>';
+ else render();
+}).catch(e=>{$("channels").innerHTML='<div class="empty">Channel feed unavailable. Add an authorized feed to publish channels.json.</div>';$("listStatus").textContent=e.message});
 </script></body></html>
