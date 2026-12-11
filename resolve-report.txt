@@ -1,1 +1,3 @@
-Alwan Sports entries are explicitly excluded from generated playlists. Remaining resolver-managed channel: Bn sports 1 live.
+KEEP Bn sports 1 live: refresh failed; previous entry retained. RuntimeError: No Player 1 resolver candidate passed HLS manifest and segment validation. live.tvnow247.today/live/91/index.m3u8: no-referrer First media segment request failed: HTTPError: HTTP Error 404: Not Found | <?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message>The specified key does
+
+Playlist entries after resolver: 1
