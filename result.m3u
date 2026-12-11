@@ -1,9 +1,59 @@
 #EXTM3U
+#EXTINF:-1,Alwan Sports 1
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles1/playlist.m3u8
+#EXTINF:-1,Alwan Sports 1 — Backup 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd233.okcdn.ru%2Fhls%2F21835405068932.m3u8%2Fsig%2FrCEF9MEM2lo%2Fexpires%2F1797054767027%2FsrcIp%2F104.23.201.123%2Furls%2F185.226.55.77%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18075795791492%2F21835405068932_high%2Findex.m3u8
+#EXTINF:-1,Alwan Sports 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles2/playlist.m3u8
+#EXTINF:-1,Alwan Sports 2 — Backup 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd233.okcdn.ru%2Fhls%2F21971833326212.m3u8%2Fsig%2FuW2MfkO08mg%2Fexpires%2F1797054787172%2FsrcIp%2F104.22.115.30%2Furls%2F176.112.172.114%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18157165354628%2F21971833326212_high%2Findex.m3u8
+#EXTINF:-1,Alwan Sports 3
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles4/playlist.m3u8
+#EXTINF:-1,Alwan Sports 3 — Backup 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd127.okcdn.ru%2Fhls%2F21972413909636.m3u8%2Fsig%2FtodiDdb-244%2Fexpires%2F1797054806897%2FsrcIp%2F104.22.115.30%2Furls%2F178.237.23.115%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18157494214276%2F21972413909636_high%2Findex.m3u8
+#EXTINF:-1,Alwan Sports 4
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles5/playlist.m3u8
+#EXTINF:-1,Alwan Sports 4 — Backup 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd123.okcdn.ru%2Fhls%2F21972724419204.m3u8%2Fsig%2FLOzycoS7z2o%2Fexpires%2F1797054827393%2FsrcIp%2F172.70.91.186%2Furls%2F185.226.55.76%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18157674634884%2F21972724419204_low%2Findex.m3u8
+#EXTINF:-1,Alwan Sports 4 — Backup 3
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://alwanlive.stream/","Origin":"https://alwanlive.stream"}
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd123.okcdn.ru%2Fhls%2F21972724419204.m3u8%2Fsig%2FLOzycoS7z2o%2Fexpires%2F1797054827393%2FsrcIp%2F172.70.91.186%2Furls%2F185.226.55.76%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18157674634884%2F21972724419204_high%2Findex.m3u8
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="Bn sports 1 live" group-title="Sports",Bn sports 1 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797054385&k=e968fc74f80c4cef2fdd2beaf440af97&src=r2
-#EXTINF:-1 tvg-id="beinsports2" tvg-name="Bn sports 2 live" group-title="Sports",Bn sports 2 live
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:network-caching=5000
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzdfMjE5XzEzMzkiLCJ0cyI6MTc5Njk2Nzk4NzE1OX0
+https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797054859&k=6483c5ed960163f1930503532c698f3d&src=r2
