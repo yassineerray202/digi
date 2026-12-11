@@ -3,10 +3,13 @@
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=XTV_04pLtWg6MetVCkzQMQ&expires=1796976619
+#EXTVLCOPT:network-caching=5000
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=KAGH_dQR9iVzMzhRX04v3g&expires=1796976839
 #EXTINF:-1,Bn sports 1 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M184XzE3Ml8xMzM5IiwidHMiOjE3OTY5NjU4NDYzODZ9
+#EXTVLCOPT:network-caching=5000
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M18yXzEzOF8xMzM5IiwidHMiOjE3OTY5NjYwNjc1MzZ9
 #EXTINF:-1,Bn sports 2 live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzNfMTk2XzEzMzkiLCJ0cyI6MTc5Njk2NTg0OTUyOH0
+#EXTVLCOPT:network-caching=5000
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzMwXzE0M18xMzM5IiwidHMiOjE3OTY5NjYwNzEyNjd9
