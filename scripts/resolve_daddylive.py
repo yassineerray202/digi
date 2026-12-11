@@ -14,10 +14,10 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 # Refresh Bn Sports 1 direct HLS URL on every scheduled or source-change run.
 
-# (channel id, playlist label, Player 1 page/referrer, resolver source)
-# Channel 92 is explicitly set to Player 1 (r1), never Player 2 (r2).
+# (channel id, playlist label, source page/referrer, resolver source)
+# beIN Sports 1 is configured to use Player 4 (r4).
 CHANNELS = [
-    ("91", "beIN Sports 1", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
+    ("91", "beIN Sports 1", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
 ]
 
 PLAYER1_PAGE_FALLBACKS = {}
@@ -137,13 +137,13 @@ def main():
                     selected = candidate
                     break
                 ok, reason = extract_hls.validate_hls_candidate(candidate, referer)
-                checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: Player 1 page-referrer {reason}")
+                checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: source-page referrer {reason}")
                 if ok:
                     selected = candidate
                     selected_referrer = referer
                     break
             if not selected:
-                raise RuntimeError("No Player 1 resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
+                raise RuntimeError("No Player 4 resolver candidate passed HLS manifest and segment validation. " + " | ".join(checked))
             replacements[channel_id] = make_block(label, selected, selected_referrer)
             report.append(
                 f"PASS {label}: Player {'1' if channel_id == '92' else 'configured'} direct HLS candidate "
@@ -151,10 +151,10 @@ def main():
             )
         except Exception as exc:
             if channel_id in PLAYER1_PAGE_FALLBACKS:
-                # Do not retain an old Player 2 URL when Player 1 cannot be resolved.
+                # Do not retain an old URL when Player 4 cannot be resolved.
                 replacements[channel_id] = make_block(label, PLAYER1_PAGE_FALLBACKS[channel_id], referer)
                 report.append(
-                    f"PAGE ONLY {label}: Player 1 webpage route selected; no direct HLS URL was validated. "
+                    f"PAGE ONLY {label}: Player 4 webpage route selected; no direct HLS URL was validated. "
                     f"{type(exc).__name__}: {str(exc)[:300]}"
                 )
             else:
