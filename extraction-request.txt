@@ -1,1 +1,5 @@
-# Alfajer removed by request. Only beIN Sports 1 and 2 are maintained by resolve_daddylive.py.
+# Maintain four Alwan Sports player pages. Bn Sports 2 and Alfajer removed.
+https://alwanlive.stream/?live=1&server=1
+https://alwanlive.stream/?live=2&server=1
+https://alwanlive.stream/?live=3&server=1
+https://alwanlive.stream/?live=4&server=1
