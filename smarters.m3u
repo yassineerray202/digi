@@ -1,11 +1,8 @@
 #EXTM3U
-#EXTINF:-1,Al Fajer TV
+#EXTINF:-1,Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=cbXC-XdkgeYQfTUiTDqhNg&expires=1796970041
-#EXTINF:-1,Al Fajer TV — Backup 2
-#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/","Origin":"https://tv.alfajertv.com"}
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=6FmnXo4HxCshT4n14MoSeg&expires=1796969973
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=XTV_04pLtWg6MetVCkzQMQ&expires=1796976619
 #EXTINF:-1,Bn sports 1 live
-https://live.tvnow247.today/live/91/index.m3u8?v=1&e=1797045643&k=525f64316e1b69fb60007ae3e2f29734&src=r2
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M184XzE3Ml8xMzM5IiwidHMiOjE3OTY5NjU4NDYzODZ9
 #EXTINF:-1,Bn sports 2 live
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzE4XzU5XzEzMzkiLCJ0cyI6MTc5Njk1OTI0NTM1Nn0
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MiIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzNfMTk2XzEzMzkiLCJ0cyI6MTc5Njk2NTg0OTUyOH0
