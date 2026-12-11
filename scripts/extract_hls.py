@@ -109,17 +109,16 @@ def extract_source(source):
         return [(source, None)], "Direct HLS URL supplied."
 
     browser_candidates = []
-    if "eishha.com/2026/04/mbc-3.html" in source.lower():
-        try:
-            with open("browser-hls.json", encoding="utf-8") as stream:
-                captured = json.load(stream)
-            for item in captured:
-                if item.get("source") == source and item.get("url"):
-                    candidate = item["url"]
-                    public_url(candidate)
-                    browser_candidates.append((candidate, item.get("referer") or source))
-        except (FileNotFoundError, json.JSONDecodeError, ValueError, TypeError):
-            pass
+    try:
+        with open("browser-hls.json", encoding="utf-8") as stream:
+            captured = json.load(stream)
+        for item in captured:
+            if item.get("source") == source and item.get("url"):
+                candidate = item["url"]
+                public_url(candidate)
+                browser_candidates.append((candidate, item.get("referer") or source))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError, TypeError):
+        pass
 
     queue=deque([(source,None)])
     seen=set()
@@ -407,6 +406,8 @@ def main():
             for index, (url, referer) in enumerate(valid, 1):
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
                     label = "test" if index == 1 else f"test — Backup {index}"
+                elif "alfajertv.com" in source.lower():
+                    label = "Al Fajer TV" if index == 1 else f"Al Fajer TV — Backup {index}"
                 elif is_alwan_live:
                     label = "ALWAN LIVE" if index == 1 else f"ALWAN LIVE — Backup {index}"
                 else:
