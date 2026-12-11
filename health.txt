@@ -1,3 +1,4 @@
-Live playlist check: 1 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 1 total.
+Live playlist check: 2 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 2 total.
+PASS | beIN Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 PASS | beIN Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.

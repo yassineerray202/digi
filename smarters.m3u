@@ -1,3 +1,5 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN Sports 1" group-title="Sports",beIN Sports 1
 https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoicjIiLCJlZ3Jlc3NJZCI6IjE5NV82M18yMl80XzEzMzkiLCJ0cyI6MTc5Njk5MTgxNzE3M30
+#EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN Sports 1" group-title="Sports",beIN Sports 1
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV85NV8xMzJfMTMzOSIsInRzIjoxNzk2OTk0MTYxNzI1fQ
