@@ -17,12 +17,9 @@ API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 # Channel 92 is explicitly set to Player 1 (r1), never Player 2 (r2).
 CHANNELS = [
     ("91", "Bn sports 1 live", "https://tvnow247.top/embed/bein-sports-1-arabic", "r2"),
-    ("92", "Bn sports 2 live", "https://tvnow247.top/embed/bein-sports-2-arabic", "r1"),
 ]
 
-PLAYER1_PAGE_FALLBACKS = {
-    "92": "https://tvnow247.top/embed/bein-sports-2-arabic",
-}
+PLAYER1_PAGE_FALLBACKS = {}
 
 
 def request_json(channel_id, referer, source):
@@ -67,7 +64,6 @@ def is_channel_block(block, channel_id):
     text = "\n".join(block).lower()
     label = {
         "91": "bn sports 1 live",
-        "92": "bn sports 2 live",
     }[channel_id]
     if label in text:
         return True
@@ -170,7 +166,10 @@ def main():
         # User explicitly removed Alfajer; never carry old entries forward.
         if any(marker in block_text for marker in ("alfajertv.com", "al fajr", "alfajr1hd2", "ftv1_720p")):
             continue
-        if "bn sports 3 live" in block_text or "stream-93" in block_text:
+        if any(marker in block_text for marker in (
+            "bn sports 2 live", "beinsports2", "stream-92", "/92/index.m3u8",
+            "bn sports 3 live", "stream-93"
+        )):
             continue
         matched = next((channel_id for channel_id, *_ in CHANNELS if is_channel_block(block, channel_id)), None)
         if matched and matched in replacements:
