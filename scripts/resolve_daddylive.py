@@ -84,6 +84,37 @@ def make_block(label, url, referer=None):
     return lines
 
 
+
+def unwrap_master_playlist(candidate, referer=None):
+    """If the resolver returns a proxy master manifest, prefer its actual child HLS variant."""
+    current = candidate
+    seen = set()
+    for _ in range(4):
+        if current in seen:
+            break
+        seen.add(current)
+        status, ctype, final_url, body = extract_hls.request_hls_resource(
+            extract_hls.build_opener(extract_hls.Redirects()),
+            current, referer, extract_hls.MAX_BYTES
+        )
+        if status != 200 or not body.lstrip().startswith(b"#EXTM3U"):
+            break
+        child = extract_hls.next_hls_media_uri(
+            body.decode("utf-8", errors="replace"), final_url
+        )
+        if not child:
+            break
+        child_path = urlsplit(child).path.lower()
+        if child_path.endswith(".m3u8") or child_path.endswith(".m3"):
+            # Prefer a real .m3u8 path over the generic /api/proxy/playlist endpoint.
+            if "/api/proxy/" not in urlsplit(child).path.lower():
+                return child
+            current = child
+            continue
+        break
+    return candidate
+
+
 def main():
     blocks = get_current_blocks("result.m3u")
     report = []
@@ -96,6 +127,13 @@ def main():
             selected = None
             selected_referrer = None
             for candidate in candidates:
+                unwrapped = unwrap_master_playlist(candidate, None)
+                if unwrapped != candidate:
+                    checked.append(
+                        f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: "
+                        f"unwrapped to {urlsplit(unwrapped).hostname}{urlsplit(unwrapped).path}"
+                    )
+                    candidate = unwrapped
                 ok, reason = extract_hls.validate_hls_candidate(candidate, None)
                 checked.append(f"{urlsplit(candidate).hostname}{urlsplit(candidate).path}: no-referrer {reason}")
                 if ok:
