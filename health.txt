@@ -1,5 +1,30 @@
-Live playlist check: 3 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 3 total.
-PASS | cdn.hdm1.net — Stream 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-PASS | cdn.hdm1.net — Stream 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+Live playlist check: 2 direct HLS passed; 2 direct HLS failed; 0 Player 1 webpage-only; 4 total.
+PASS | Bn1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+FAIL | cdn.hdm1.net — Stream 1 | Playlist request failed: HTTPError: HTTP Error 403: Forbidden | <!DOCTYPE html>
+<html>
+<head>
+  <title>Streaming server</title>
+  <meta name="fragment" content="!" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf8">
+</head>
+<body>
+
+<style type="text/css">
+body {
+  font-family: "Helvetica
+FAIL | cdn.hdm1.net — Stream 2 | Playlist request failed: HTTPError: HTTP Error 403: Forbidden | <!DOCTYPE html>
+<html>
+<head>
+  <title>Streaming server</title>
+  <meta name="fragment" content="!" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf8">
+</head>
+<body>
+
+<style type="text/css">
+body {
+  font-family: "Helvetica
 PASS | beIN Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.

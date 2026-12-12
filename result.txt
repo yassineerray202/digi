@@ -1,9 +1,9 @@
 https://livelive24.com/live24tv.html?id=beINAR
 Found 2 HLS candidate(s) using browser network capture.
-Published 2 validated link(s).
-https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ=.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
+Published 1 validated link(s).
+https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDcxNjQ=.38c9df1e99e76b0ee17475424715f943c7d7a583570556487c8039fd2d0a414f
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://cdn.hdm1.net/beINAR/tracks-v1a1/mono.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ%3D.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
+https://cdn.hdm1.net/beINAR/tracks-v1a1/mono.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDcxNjQ%3D.38c9df1e99e76b0ee17475424715f943c7d7a583570556487c8039fd2d0a414f
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
-Checked 1 source page(s); validated 2 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).
+Checked 1 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 4 entr(y/ies).
