@@ -1,16 +1,4 @@
 #EXTM3U
-#EXTINF:-1,Bn1
-#EXTVLCOPT:http-referrer=https://wideiptv.top/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDcxNjQ=.38c9df1e99e76b0ee17475424715f943c7d7a583570556487c8039fd2d0a414f
-#EXTINF:-1,cdn.hdm1.net — Stream 1
-#EXTVLCOPT:http-referrer=https://wideiptv.top/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ=.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
-#EXTINF:-1,cdn.hdm1.net — Stream 2
-#EXTVLCOPT:http-referrer=https://wideiptv.top/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.hdm1.net/beINAR/tracks-v1a1/mono.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ%3D.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN Sports 1" group-title="Sports",beIN Sports 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzhfMTcyXzEzMzkiLCJ0cyI6MTc5NzA0Njg4OTg1M30
