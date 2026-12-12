@@ -1,4 +1,4 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN Sports 1" group-title="Sports",beIN Sports 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk1XzYzXzhfMTcyXzEzMzkiLCJ0cyI6MTc5NzA0Njg4OTg1M30
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV84Ml8xNjZfMTMzOSIsInRzIjoxNzk3MDQ3MTA2NzQ4fQ

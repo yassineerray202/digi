@@ -1,3 +1,3 @@
 PASS beIN Sports 1: Player 4 direct HLS candidate validated with its manifest and first media segment.
 
-Playlist entries after resolver: 4
+Playlist entries after resolver: 1
