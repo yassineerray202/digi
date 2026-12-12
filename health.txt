@@ -1,3 +1,5 @@
-Live playlist check: 0 direct HLS passed; 1 direct HLS failed; 0 Player 1 webpage-only; 1 total.
-FAIL | beIN Sports 1 | Playlist request failed: HTTPError: HTTP Error 503: Service Unavailable | upstream error
+Live playlist check: 3 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 3 total.
+PASS | cdn.hdm1.net — Stream 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+PASS | cdn.hdm1.net — Stream 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+PASS | beIN Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.

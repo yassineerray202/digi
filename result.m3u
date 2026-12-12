@@ -1,5 +1,17 @@
 #EXTM3U
+#EXTINF:-1,cdn.hdm1.net — Stream 1
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
+#EXTVLCOPT:http-referrer=https://wideiptv.top/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ=.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
+#EXTINF:-1,cdn.hdm1.net — Stream 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
+#EXTVLCOPT:http-referrer=https://wideiptv.top/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://cdn.hdm1.net/beINAR/tracks-v1a1/mono.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDYyNTQ%3D.383154c877b2298131695bba339fc3af4b223df607fa66f36d5060273f2ae202
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN Sports 1" group-title="Sports",beIN Sports 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiYjJtaXJyb3IiLCJ0cyI6MTc5Njk5NTA0NDkyNX0
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMjE3XzE4MV84Nl8xNzJfMTMzOSIsInRzIjoxNzk3MDQ1OTgwNTU4fQ
