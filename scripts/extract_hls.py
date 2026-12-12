@@ -425,13 +425,12 @@ def save_playlist_blocks(blocks):
             None,
         )
         if channel:
+            # IPTV Smarters can parse #EXTHTTP JSON as a fake channel.
+            # Keep its playlist clean and retain only VLC-style header directives.
             smarters_output.append(channel)
-            ext_http = next(
-                (line for line in normalized if line.startswith("#EXTHTTP:")),
-                None,
-            )
-            if ext_http:
-                smarters_output.append(ext_http)
+            for header in normalized:
+                if header.startswith(("#EXTVLCOPT:http-referrer=", "#EXTVLCOPT:http-user-agent=")):
+                    smarters_output.append(header)
             smarters_output.append(url)
 
     if seen_urls:
@@ -481,6 +480,10 @@ def main():
 
         if valid:
             alwan_id = parse_qs(urlsplit(source).query).get("live", [""])[0] if "alwanlive.stream" in source.lower() else ""
+            # The browser sees both the master playlist and its audio rendition;
+            # publish only the master as one channel in IPTV apps.
+            if "livelive24.com/live24tv.html" in source.lower():
+                valid = valid[:1]
             for index, (url, referer) in enumerate(valid, 1):
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
                     label = "test" if index == 1 else f"test — Backup {index}"
@@ -488,6 +491,8 @@ def main():
                     label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
                 elif alwan_id in ("1", "2", "3", "4"):
                     label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
+                elif "livelive24.com/live24tv.html" in source.lower():
+                    label = "Bn1"
                 else:
                     label = f"{urlsplit(url).hostname or 'HLS'} — Stream {index}"
                 output_blocks.append(playlist_block(url, referer, label))
