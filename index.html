@@ -26,7 +26,7 @@ details{margin-top:15px}summary{cursor:pointer;color:#c9dcf5;font-weight:700}cod
 <body>
 <header><div class="brand"><div class="logo">D</div>Digi Sports TV</div><small>Live sports player</small></header>
 <main>
-<h1>Watch live channels</h1><p class="muted">Only beIN Sports 1 is listed. The player reads the current entry from the published Smarters playlist.</p>
+<h1>Watch live channels</h1><p class="muted">beIN Sports 1 and Bn1 are listed from the published Smarters playlist.</p>
 <div class="layout">
 <section>
 <div class="panel">
@@ -86,7 +86,7 @@ fetch("smarters.m3u?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw E
    item={id,name,group};
   }else if(item&&line.startsWith("http")&&!line.startsWith("#")){item.url=line;all.push(item);item=null;}
  }
- all=all.filter(c=>c.name.toLowerCase().includes("bein sports 1")).slice(0,1);
+ all=all.filter(c=>c.name.toLowerCase().includes("bein sports 1")||c.name.toLowerCase()==="bn1");
  if(!all.length)$("channels").innerHTML='<div class="empty">beIN Sports 1 is not present in the published playlist yet.</div>';
  else {render();$("listStatus").textContent="Loaded from smarters.m3u";}
 }).catch(e=>{$("channels").innerHTML='<div class="empty">Playlist unavailable. Check that smarters.m3u is published.</div>';$("listStatus").textContent=e.message});
