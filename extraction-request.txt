@@ -1,1 +1,2 @@
-# No Alwan Sports sources configured. Keep only the remaining requested channels.
+# Public source page for Bn1
+https://livelive24.com/live24tv.html?id=beINAR
