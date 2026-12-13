@@ -7,6 +7,7 @@ on:
       - extraction-request.txt
       - scripts/extract_hls.py
       - scripts/capture_hls.js
+      - scripts/browser_extract.js
       - scripts/check_playlist.py
       - scripts/resolve_daddylive.py
   schedule:
@@ -49,16 +50,16 @@ jobs:
           echo "refresh=true" >> "$GITHUB_OUTPUT"
           echo "Refreshing configured sources on every two-hour run so expiring stream URLs are renewed even if an old URL still responds."
 
-      - name: Capture browser HLS requests for JavaScript players
-        if: steps.precheck.outputs.refresh == 'true' && (github.event_name != 'workflow_dispatch' || contains(inputs.page_url, 'eishha.com') || contains(inputs.page_url, 'alfajertv.com'))
+      - name: browser_extract — run player in headless Chromium and capture HLS requests
+        if: steps.precheck.outputs.refresh == 'true'
         run: |
           npm install --no-save playwright
           npx playwright install chromium
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
-            node scripts/capture_hls.js browser-request.txt
+            node scripts/browser_extract.js browser-request.txt
           else
-            node scripts/capture_hls.js extraction-request.txt
+            node scripts/browser_extract.js extraction-request.txt
           fi
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
