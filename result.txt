@@ -1,9 +1,7 @@
-https://livelive24.com/live24tv.html?id=beINAR
-Found 2 HLS candidate(s) using browser network capture.
+https://tv.alfajertv.com/webos/?channel=fajer1-hd2
+Found 1 HLS candidate(s) using page HTML/iframe scan.
 Published 1 validated link(s).
-https://cdn.hdm1.net/beINAR/index.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDcxNjQ=.38c9df1e99e76b0ee17475424715f943c7d7a583570556487c8039fd2d0a414f
-  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://cdn.hdm1.net/beINAR/tracks-v1a1/mono.m3u8?token=YmVJTkFSfG5vX2NoZWNrX2lwfDE3OTcwNDcxNjQ%3D.38c9df1e99e76b0ee17475424715f943c7d7a583570556487c8039fd2d0a414f
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=HsYqcfXNXcCXIQBllF1gBg&expires=1797184092
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
-Checked 1 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 4 entr(y/ies).
+Checked 1 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 2 entr(y/ies).
