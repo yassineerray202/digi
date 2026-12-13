@@ -1,3 +1,3 @@
-PASS beIN SPORTS 1 FHD: Player 4 direct HLS candidate validated with its manifest and first media segment.
+PASS beIN sports 1 vlc player: Player 4 direct HLS candidate validated with its manifest and first media segment.
 
-Playlist entries after resolver: 2
+Playlist entries after resolver: 4
