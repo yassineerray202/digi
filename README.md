@@ -1,38 +1,44 @@
 # Digi — GitHub HLS Extractor
 
-A small GitHub-only helper. It has no Cloudflare Worker, external hosting account, or server to configure.
+A GitHub-only helper. It does not require Render, a Cloudflare Worker, or a separate hosting account.
 
-## What it does
+## Automatic playlist refresh
 
-1. Enter a public webpage/player URL (or a direct .m3u8 URL) on the GitHub Pages site.
-2. The page copies the URL and opens the GitHub Actions workflow.
-3. In GitHub, select Run workflow, paste the URL into page_url, and run it.
-4. The workflow fetches the public HTML and linked iframe HTML, looking for directly exposed .m3u8 / .m3 addresses.
-5. If it finds safe direct links, it creates result.m3u in this repository.
-6. Open this fixed URL in VLC:
+The GitHub Actions workflow refreshes the configured source pages every **5 minutes**. It opens each configured public player page in headless Chromium, captures its current HLS playlist requests, validates newly found HLS manifests and media segments, and updates:
+
+- `smarters.m3u` — the IPTV Smarters playlist.
+- `result.m3u` — the VLC playlist with source headers where required.
+- `health.txt` — the latest HTTP manifest/segment check.
+- `result.txt` — the latest extraction report.
+
+The refresh also runs after changes to the source list or extractor scripts. A failed scheduled run is retried at the next scheduled interval; a refresh does not intentionally publish a newly captured URL unless its HLS manifest and a media segment pass validation.
+
+## Playlist links
+
+IPTV Smarters:
+
+https://yassineerray202.github.io/digi/smarters.m3u
+
+VLC / raw playlist:
 
 https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u
 
 ## Important limitations
 
-- GitHub Pages is static hosting; it cannot run an always-on stream proxy.
-- GitHub Actions runs a short, one-off extraction job when you start it. It is not a permanent streaming server.
-- The extractor scans publicly returned page and iframe HTML only. It does not execute third-party player JavaScript, inspect private browser network traffic, or bypass a login, subscription, DRM, or access control.
-- Public GitHub repositories must not contain private access tokens. The workflow refuses to publish playlist URLs with query strings, fragments, or token-like paths. The generated M3U is public.
-- The GitHub M3U file is a stable playlist address, not a permanent stream URL. If the source stream expires or changes, run the extraction again. Automatic renewal requires the provider's official refresh API.
+- The playlist URL is stable, but each provider's underlying stream URL may expire, be revoked, or stop working independently.
+- GitHub Actions schedules are best-effort: GitHub may delay or drop scheduled runs during periods of high load. The workflow uses the minimum supported five-minute interval and is offset from the top of the hour to reduce scheduling contention.
+- GitHub Pages is static hosting; it is not an always-on stream proxy. A source that is down, changes its player, or blocks GitHub's runner cannot be made available by refreshing.
+- HTTP validation confirms that the HLS manifest and a media segment respond. It does not prove playback in every IPTV app or network.
+- The repository publishes public playlist URLs. Do not add private credentials, account passwords, or private subscription tokens to the source list.
 
-## Run the workflow manually
+## Manual refresh
 
-Open Actions → Extract public HLS link → Run workflow:
+Open Actions → **Extract public HLS link** → **Run workflow**:
 
 https://github.com/yassineerray202/digi/actions/workflows/extract-hls.yml
 
-Paste a public webpage URL or direct .m3u8 URL into page_url.
+The scheduled workflow normally handles refreshes automatically, so manual runs should not be needed for routine token renewal.
 
-## Files
+## Source configuration
 
-- index.html — simple GitHub-only interface.
-- scripts/extract_hls.py — public HTML scanner and M3U generator.
-- .github/workflows/extract-hls.yml — one-off GitHub Actions job.
-- result.m3u — stable raw GitHub playlist file.
-- result.txt — latest extraction status.
+Edit `extraction-request.txt` to add or remove public source pages. The scheduled job reads this file each time it runs.
