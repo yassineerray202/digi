@@ -343,7 +343,10 @@ def previous_blocks_for_source(source, blocks):
 
 
 def playlist_block(url, referer, label):
-    lines = [f"#EXTINF:-1,{label}"]
+    if "ntv source" in label.lower():
+        lines = [f'#EXTINF:-1 tvg-name="{label}" group-title="Sports",{label}']
+    else:
+        lines = [f"#EXTINF:-1,{label}"]
     if referer:
         lines.append("#EXTVLCOPT:http-referrer=" + referer)
     lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -404,6 +407,13 @@ def save_playlist_blocks(blocks):
             continue
         seen_urls.add(url)
         normalized = with_http_headers(block)
+        # Keep NTV in Sports and avoid #EXTHTTP being misread as a channel by Smarters.
+        if "cdnlivetv.tv/secure/api/" in url.lower():
+            normalized = [
+                '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
+                if line.startswith("#EXTINF:") else line
+                for line in normalized if not line.startswith("#EXTHTTP:")
+            ]
         # Normalize the Alfajer display name and add explicit EPG/app metadata.
         if "live.alfajertv.com" in url.lower():
             normalized = [
@@ -502,7 +512,7 @@ def main():
                 elif "alfajertv.com" in source.lower():
                     label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
                 elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in source.lower():
-                    label = "beIN SPORTS 1 — NTV Source" if index == 1 else f"beIN SPORTS 1 — NTV Source Backup {index}"
+                    label = "bn sports 1 (ntv source)" if index == 1 else f"bn sports 1 (ntv source) — Backup {index}"
                 elif alwan_id in ("1", "2", "3", "4"):
                     label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
                 elif "livelive24.com/live24tv.html" in source.lower():
