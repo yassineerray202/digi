@@ -1,4 +1,6 @@
 #EXTM3U
+#EXTINF:-1 tvg-id="demo-mux-test" tvg-name="Demo stream (Mux test)" group-title="Demo",Demo stream (Mux test)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
