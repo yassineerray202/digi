@@ -165,6 +165,7 @@ def main():
     for block in blocks:
         block_text = "\n".join(block).lower()
         if any(marker in block_text for marker in (
+            "bein sports 1 fhd", "bein sports 1 vlc player",
             "alwan sports", "alwanlive.stream", "chanles1/", "chanles2/",
             "chanles4/", "chanles5/", "koflixstreamtv.site/memfs/",
             "bn sports 2 live", "beinsports2", "stream-92", "/92/index.m3u8",
