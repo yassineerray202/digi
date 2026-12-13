@@ -1,2 +1,4 @@
 # Public source page for Al Fajr 1 HD2
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
+# beIN Sports 1 — NTV source
+https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
