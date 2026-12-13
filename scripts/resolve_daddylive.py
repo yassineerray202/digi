@@ -16,9 +16,9 @@ API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 
 # (channel id, playlist label, source page/referrer, resolver source)
 # beIN Sports 1 is configured to use Player 4 (r4).
-CHANNELS = [
-    ("91", "beIN sports 1 vlc player", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
-]
+# The previous Player 4 proxy URL was reported unplayable in IPTV apps.
+# Keep this resolver disabled until a direct, app-compatible source is verified.
+CHANNELS = []
 
 PLAYER1_PAGE_FALLBACKS = {}
 
