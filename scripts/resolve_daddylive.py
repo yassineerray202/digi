@@ -17,7 +17,7 @@ API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 # (channel id, playlist label, source page/referrer, resolver source)
 # beIN Sports 1 is configured to use Player 4 (r4).
 CHANNELS = [
-    ("91", "beIN Sports 1", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
+    ("91", "beIN SPORTS 1 FHD", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
 ]
 
 PLAYER1_PAGE_FALLBACKS = {}
@@ -164,9 +164,6 @@ def main():
     found = set()
     for block in blocks:
         block_text = "\n".join(block).lower()
-        # User explicitly removed Alfajer; never carry old entries forward.
-        if any(marker in block_text for marker in ("alfajertv.com", "al fajr", "alfajr1hd2", "ftv1_720p")):
-            continue
         if any(marker in block_text for marker in (
             "alwan sports", "alwanlive.stream", "chanles1/", "chanles2/",
             "chanles4/", "chanles5/", "koflixstreamtv.site/memfs/",
