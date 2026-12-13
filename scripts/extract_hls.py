@@ -327,6 +327,8 @@ def previous_blocks_for_source(source, blocks):
         marker = "stream=dady92"
     elif "alfajertv.com" in lower:
         marker = "tv.alfajertv.com"
+    elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in lower:
+        marker = "beIN SPORTS 1 — NTV Source".lower()
     elif "eishha.com/2026/04/mbc-3.html" in lower:
         marker = "test"
     elif "alwanlive.stream" in lower:
@@ -489,6 +491,8 @@ def main():
                     label = "test" if index == 1 else f"test — Backup {index}"
                 elif "alfajertv.com" in source.lower():
                     label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
+                elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in source.lower():
+                    label = "beIN SPORTS 1 — NTV Source" if index == 1 else f"beIN SPORTS 1 — NTV Source Backup {index}"
                 elif alwan_id in ("1", "2", "3", "4"):
                     label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
                 elif "livelive24.com/live24tv.html" in source.lower():
