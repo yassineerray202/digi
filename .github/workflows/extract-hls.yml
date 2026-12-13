@@ -11,7 +11,8 @@ on:
       - scripts/check_playlist.py
       - scripts/resolve_daddylive.py
   schedule:
-    - cron: "17 */2 * * *" # Refresh every two hours (UTC)
+    # Every 5 minutes, offset from the top of the hour to reduce queue delays.
+    - cron: "2-57/5 * * * *"
   workflow_dispatch:
     inputs:
       page_url:
@@ -46,9 +47,10 @@ jobs:
       - name: Check current links and schedule refresh
         id: precheck
         run: |
-          python scripts/check_playlist.py
+          # Health-check failures must not block the unconditional source refresh.
+          python scripts/check_playlist.py || echo "Precheck failed; continuing with a full refresh."
           echo "refresh=true" >> "$GITHUB_OUTPUT"
-          echo "Refreshing configured sources on every two-hour run so expiring stream URLs are renewed even if an old URL still responds."
+          echo "Refreshing every configured source on every five-minute run so expiring URLs are renewed even when an old URL still responds."
 
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
@@ -84,6 +86,7 @@ jobs:
         run: python scripts/check_playlist.py
 
       - name: Save GitHub playlists and health report
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -91,6 +94,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No playlist or report changes to save."
           else
-            git commit -m "Two-hour channel refresh and health check"
+            git commit -m "Automatic five-minute channel refresh and health check"
             git push
           fi
