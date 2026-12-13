@@ -1,10 +1,12 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=gDLDSxW3KvXjwbDoyRoKzQ&expires=1797185675
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=7F4_abcSu42wZlOzsR6jIw&expires=1797186406
+#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcxODk5NzIzMzc6Y2RubGl2ZXR2LnR2OmQ4MTUwOGJhMjU2MDcxMGUuZmU0ODI3NzMwZDIwOWUxZTE3ZDM3NzFjYmQ2YzllNzQ0OTQxMzFmN2NjYmY0MGQ5YTBkNjE5NGFlNzE1ODAyNg
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcxODkyNDIzNzk6Y2RubGl2ZXR2LnR2OmIzY2RlYmU4MTBmNTNjMjYuZTE5YTdiNDY4ZTM0NDg5MmM1NzE3NTExNDFkMTYwNzhmNGVkYWIxMjM5OTRiZWQ5Yjg4MTBkYTJhOWVhNmM5Yw
 #EXTINF:-1 tvg-id="demo-mux-test" tvg-name="Demo stream (Mux test)" group-title="Demo",Demo stream (Mux test)
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 #EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN sports 1 vlc player" group-title="Sports",beIN sports 1 vlc player
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiYjJtaXJyb3IiLCJ0cyI6MTc5NzE3NDg4MTU5Nn0
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiYjJtaXJyb3IiLCJ0cyI6MTc5NzE3NTYwOTk2Nn0
