@@ -17,7 +17,7 @@ API = "https://chat.cfbu247.sbs/api/resolve-dlstream/"
 # (channel id, playlist label, source page/referrer, resolver source)
 # beIN Sports 1 is configured to use Player 4 (r4).
 CHANNELS = [
-    ("91", "beIN SPORTS 1 FHD", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
+    ("91", "beIN sports 1 vlc player", "https://tvnow247.top/embed/bein-sports-1-arabic", "r4"),
 ]
 
 PLAYER1_PAGE_FALLBACKS = {}
@@ -64,7 +64,7 @@ def get_current_blocks(path):
 def is_channel_block(block, channel_id):
     text = "\n".join(block).lower()
     label = {
-        "91": "bein sports 1",
+        "91": "bein sports 1 vlc player",
     }[channel_id]
     if label in text:
         return True
