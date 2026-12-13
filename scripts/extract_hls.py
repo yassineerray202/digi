@@ -328,7 +328,7 @@ def previous_blocks_for_source(source, blocks):
     elif "alfajertv.com" in lower:
         marker = "tv.alfajertv.com"
     elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in lower:
-        marker = "beIN SPORTS 1 — NTV Source".lower()
+        marker = "bn sports 1 (ntv source)"
     elif "eishha.com/2026/04/mbc-3.html" in lower:
         marker = "test"
     elif "alwanlive.stream" in lower:
@@ -437,13 +437,14 @@ def save_playlist_blocks(blocks):
             None,
         )
         if channel:
-            # IPTV Smarters treats #EXTVLCOPT lines as channel-title text.
-            # Keep its playlist standards-clean; #EXTHTTP carries HTTP headers.
-            smarters_output.append(channel)
-            http_header = next((line for line in normalized if line.startswith("#EXTHTTP:")), None)
-            if http_header:
-                smarters_output.append(http_header)
-            smarters_output.append(url)
+            # Smarters misreads #EXTHTTP and #EXTVLCOPT as extra channel titles.
+            # Keep its feed to clean EXTINF + URL pairs; VLC headers stay in result.m3u.
+            smarters_channel = channel
+            if "live.alfajertv.com" in url.lower():
+                smarters_channel = '#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²'
+            elif "cdnlivetv.tv/secure/api/" in url.lower():
+                smarters_channel = '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
+            smarters_output.extend([smarters_channel, url])
 
     # Keep the public demo stream first on every generated playlist refresh.
     def is_demo(block):
