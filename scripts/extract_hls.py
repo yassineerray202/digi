@@ -405,6 +405,9 @@ def save_playlist_blocks(blocks):
         )
         if not url or url in seen_urls:
             continue
+        # Never publish the public Mux demo as a real channel.
+        if "test-streams.mux.dev" in url.lower() or "demo-mux-test" in "\n".join(block).lower():
+            continue
         seen_urls.add(url)
         normalized = with_http_headers(block)
         # Keep NTV in Sports and avoid #EXTHTTP being misread as a channel by Smarters.
