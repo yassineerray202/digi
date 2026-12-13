@@ -2,3 +2,4 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 # beIN Sports 1 — NTV source
 https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+# Trigger a fresh extraction after detecting expired published tokens.
