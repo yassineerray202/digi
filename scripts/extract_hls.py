@@ -427,13 +427,23 @@ def save_playlist_blocks(blocks):
             None,
         )
         if channel:
-            # IPTV Smarters can parse #EXTHTTP JSON as a fake channel.
-            # Keep its playlist clean and retain only VLC-style header directives.
+            # IPTV Smarters treats #EXTVLCOPT lines as channel-title text.
+            # Keep its playlist standards-clean; #EXTHTTP carries HTTP headers.
             smarters_output.append(channel)
-            for header in normalized:
-                if header.startswith(("#EXTVLCOPT:http-referrer=", "#EXTVLCOPT:http-user-agent=")):
-                    smarters_output.append(header)
+            http_header = next((line for line in normalized if line.startswith("#EXTHTTP:")), None)
+            if http_header:
+                smarters_output.append(http_header)
             smarters_output.append(url)
+
+    # Keep the public demo stream first on every generated playlist refresh.
+    def is_demo(block):
+        return any("demo-mux-test" in line.lower() or "test-streams.mux.dev/x36xhzz" in line.lower() for line in block)
+    demo_blocks = [block for block in output[1:] if is_demo(block)]
+    if demo_blocks:
+        output = ["#EXTM3U"] + demo_blocks + [block for block in output[1:] if not is_demo(block)]
+        smarters_demo = [block for block in smarters_output[1:] if is_demo(block)]
+        smarters_rest = [block for block in smarters_output[1:] if not is_demo(block)]
+        smarters_output = ["#EXTM3U"] + smarters_demo + smarters_rest
 
     if seen_urls:
         with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
