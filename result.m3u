@@ -4,16 +4,9 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=MiW2LL5-WzKGG9Lh-VUx2A&expires=1797207007
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=4qqs0zDm3X_Ym3opMxdlDQ&expires=1797207524
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyMTA2MTgxNDU6Y2RubGl2ZXR2LnR2OjUyZjdjMGMxZmExMWYwMTguMjQ1ZTZjMTM5YTVmZTdhMzU1ZmE1YzcyNmM0Nzc0NDg0NzY2YzkyODRlYTIzNTMwNjI0NGM3MjE0MmUyYzRjOQ
-#EXTINF:-1 tvg-id="demo-mux-test" tvg-name="Demo stream (Mux test)" group-title="Demo",Demo stream (Mux test)
-#EXTVLCOPT:network-caching=5000
-https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-#EXTINF:-1 tvg-id="beinsports1" tvg-name="beIN sports 1 vlc player" group-title="Sports",beIN sports 1 vlc player
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:network-caching=5000
-https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiYjJtaXJyb3IiLCJ0cyI6MTc5NzE5NjI1OTkyNX0
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyMTEwOTAxMDU6Y2RubGl2ZXR2LnR2OjdkM2FhYWEzMDdkMzViOTAuOWZhYmZhNDE3NWVjZGU2NTkzZDc5ZTNjNmIxNGEwMWFjNmRkZWNjN2JiMWNlN2NkN2Q0MGZlYWY0NmU3OGY2YQ
