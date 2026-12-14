@@ -88,19 +88,40 @@ def main():
             else: rejected.append((item["extinf"].split(",",1)[-1], reason))
         if not good:
             raise ValueError("No source channels passed HLS validation.")
-        for filename in ("result.m3u", "smarters.m3u"):
-            existing = read_blocks(filename)
-            kept = [b for b in existing if MARKER not in b]
-            fresh = []
-            for item in good:
-                extinf = item["extinf"]
-                if "group-title=" not in extinf:
-                    head, sep, label = extinf.partition(",")
-                    if sep: extinf = head + ' group-title="Live Events",' + label
-                fresh.append([extinf, MARKER] + item["meta"] + [item["url"]])
-            lines = ["#EXTM3U"]
-            for block in kept + fresh: lines.extend(block)
-            Path(filename).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        # VLC keeps source headers and an importer marker so the next refresh can replace
+        # the previous event set. Smarters gets only EXTINF + URL: it treats #EXTHTTP
+        # and custom/VLC tags as part of channel titles.
+        existing = read_blocks("result.m3u")
+        kept = [b for b in existing if MARKER not in b]
+        fresh_vlc = []
+        fresh_smarters = []
+        for item in good:
+            extinf = item["extinf"]
+            head, sep, label = extinf.partition(",")
+            if sep:
+                head = __import__("re").sub(r'group-title="[^"]*"', 'group-title="Sports"', head)
+                if 'group-title=' not in head:
+                    head += ' group-title="Sports"'
+                extinf = head + "," + label
+            fresh_vlc.append([extinf, MARKER] + item["meta"] + [item["url"]])
+            fresh_smarters.append([extinf, item["url"]])
+        vlc_lines = ["#EXTM3U"]
+        for block in kept + fresh_vlc:
+            vlc_lines.extend(block)
+        Path("result.m3u").write_text("\n".join(vlc_lines) + "\n", encoding="utf-8")
+
+        smarters_existing = read_blocks("smarters.m3u")
+        # Event IDs in this provider's feed use the ic_ prefix. Remove the prior
+        # imported event set even though the Smarters-safe file has no custom marker.
+        smarters_kept = [b for b in smarters_existing
+                         if not any('tvg-id="ic_' in line for line in b)]
+        smarters_lines = ["#EXTM3U"]
+        for block in smarters_kept + fresh_smarters:
+            ext = next((line for line in block if line.startswith("#EXTINF:")), None)
+            url = next((line for line in reversed(block) if line.startswith("https://")), None)
+            if ext and url:
+                smarters_lines.extend([ext, url])
+        Path("smarters.m3u").write_text("\n".join(smarters_lines) + "\n", encoding="utf-8")
         msg = f"Live-events import: {len(good)} validated channel(s) published from {len(entries)} source entries."
         if rejected: msg += "\nRejected: " + " | ".join(f"{n}: {r}" for n,r in rejected[:8])
         print(msg)
