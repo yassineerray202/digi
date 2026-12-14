@@ -10,6 +10,8 @@ on:
       - scripts/browser_extract.js
       - scripts/check_playlist.py
       - scripts/resolve_daddylive.py
+      - index.html
+      - scripts/test_site.py
   schedule:
     # Every 5 minutes, offset from the top of the hour to reduce queue delays.
     - cron: "2-57/5 * * * *"
@@ -43,6 +45,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Validate channel garden frontend
+        run: python scripts/test_site.py
 
       - name: Check current links and schedule refresh
         id: precheck
