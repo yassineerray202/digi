@@ -1,7 +1,7 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjUxNjQy.cad9b67e830c77130a14be4e4390441633ef2f8fa13e52c0a3837c14bc080b0e
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjUyNDg1.9160d7060cdc093c35190e89f521b8e514ba3100c79bcda121c727c3766d6041
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=8kAe1VfIoC2uBpJ2yvjdlA&expires=1797262152
