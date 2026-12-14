@@ -14,14 +14,23 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
       // attributed to the next source in the configured list.
       const page = await context.newPage();
       const seen = new Set();
-      const record = (url, referer) => {
-        if (/^https?:\/\//i.test(url) && /\.(m3u8|m3)(?:$|[?#])/i.test(url) && !seen.has(url)) {
+      const record = (url, referer, contentType = '') => {
+        // Some players use extensionless or signed HLS manifest URLs.
+        const looksLikeHls = /\\.(m3u8|m3)(?:$|[?#])/i.test(url) ||
+          /(?:mpegurl|vnd\\.apple\\.mpegurl|x-mpegurl)/i.test(contentType);
+        if (/^https?:\\/\\//i.test(url) && looksLikeHls && !seen.has(url)) {
           seen.add(url);
-          found.push({ source, url, referer: referer || source });
+          found.push({ source, url, referer: referer || source, contentType });
+          console.log('HLS candidate for ' + source + ': ' + url.slice(0, 220));
         }
       };
       page.on('request', req => { try { record(req.url(), req.headers()['referer'] || source); } catch (_) {} });
-      page.on('response', res => { try { record(res.url(), res.request().headers()['referer'] || source); } catch (_) {} });
+      page.on('response', res => {
+        try {
+          const headers = res.headers();
+          record(res.url(), res.request().headers()['referer'] || source, headers['content-type'] || '');
+        } catch (_) {}
+      });
       try {
         await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 45000 });
         await page.waitForTimeout(2500);
