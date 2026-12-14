@@ -165,7 +165,8 @@ async function proxyResource(request, env, id) {
   const headers = new Headers({
     "User-Agent": USER_AGENT,
     "Accept": request.headers.get("Accept") || "*/*",
-    "Referer": target.referer || new URL(target.url).origin + "/",\n    "Origin": new URL(target.referer || target.url).origin,
+    "Referer": target.referer || new URL(target.url).origin + "/",
+    "Origin": new URL(target.referer || target.url).origin,
   });
   const range = request.headers.get("Range");
   if (range) headers.set("Range", range);
