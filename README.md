@@ -15,7 +15,7 @@ The refresh also runs after changes to the source list or extractor scripts. A f
 
 ## Channel Garden website
 
-The GitHub Pages site at https://yassineerray202.github.io/digi/ provides a browser-based channel library and player. It reads every channel in `smarters.m3u`, groups entries by `group-title`, supports search and category filtering, and lets you import an M3U file or try a remote M3U URL (if its host permits browser CORS access). You can select channels and export a smaller M3U file locally.
+The GitHub Pages site at https://yassineerray202.github.io/digi/ provides a browser-based channel library and player. The channel configuration dashboard is at https://yassineerray202.github.io/digi/manager.html. It reads every channel in `smarters.m3u`, groups entries by `group-title`, supports search and category filtering, and lets you import an M3U file or try a remote M3U URL (if its host permits browser CORS access). You can select channels and export a smaller M3U file locally.
 
 The website is static. Imported files and selected-channel exports stay in the browser; they are not uploaded or saved back to this repository. Browser playback also depends on provider CORS and stream compatibility.
 
@@ -54,3 +54,20 @@ The scheduled workflow normally handles refreshes automatically, so manual runs 
 ## Source configuration
 
 Edit `extraction-request.txt` to add or remove public source pages. The scheduled job reads this file each time it runs.
+
+
+## Channel Manager (new)
+
+Open https://yassineerray202.github.io/digi/manager.html to manage `channels.json`. The manager supports adding, editing, and deleting channel source configurations and commits those changes to the repository after GitHub authorization.
+
+### One-time GitHub authorization setup
+
+1. Create a GitHub OAuth App in GitHub Developer settings.
+2. Enable **Device Flow** for the OAuth App.
+3. Set its homepage URL to `https://yassineerray202.github.io/digi/`.
+4. Copy its public Client ID (never a client secret) into `CLIENT_ID` at the top of `manager.html`, replacing `REPLACE_WITH_GITHUB_OAUTH_APP_CLIENT_ID`.
+5. Commit that one-line configuration change, open the manager, choose **Connect GitHub**, and authorize the displayed device code.
+
+The manager requests `public_repo` and `workflow` permissions so it can update this public repository's channel configuration and later dispatch its refresh workflow. The access token is held only in the page's memory and is not written to local storage or the repository. Sign out by closing the tab.
+
+**Important:** this first dashboard version saves channel configuration only. It does not yet extract arbitrary new provider players or prove that a channel is playable. The existing automatic extractor and stable Worker currently support only their separately configured sources. Do not treat a newly added configuration as a working playlist entry until extraction/publishing support has been implemented and verified.
