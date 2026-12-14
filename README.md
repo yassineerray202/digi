@@ -1,17 +1,17 @@
-# Digi — Channel Garden and HLS Resolver
+# Digi — Channel Garden and Direct HLS Playlist
 
-Digi includes the static Channel Garden and a Cloudflare Worker resolver scaffold. It does not use Render. The Worker code is in `worker/`; it is not live until deployed to a Cloudflare account and connected to a KV namespace.
+Digi includes the static Channel Garden and a GitHub Actions workflow that publishes direct, temporary HLS links. Playlist delivery does not depend on Cloudflare Workers, KV, or Render. The old Worker code is retained in `worker/` but is not used by the public playlists.
 
 ## Automatic playlist refresh
 
-The GitHub Actions workflow refreshes the configured source pages every **5 minutes**. It opens each configured public player page in headless Chromium, captures its current HLS playlist requests, validates newly found HLS manifests and media segments, and updates:
+The GitHub Actions workflow refreshes the configured source pages every **10 minutes**. It opens each configured public player page in headless Chromium, captures its current HLS playlist requests, validates newly found HLS manifests and media segments, and updates:
 
 - `smarters.m3u` — the IPTV Smarters playlist.
 - `result.m3u` — the VLC playlist with source headers where required.
 - `health.txt` — the latest HTTP manifest/segment check.
 - `result.txt` — the latest extraction report.
 
-The refresh also runs after changes to the source list or extractor scripts. A failed scheduled run is retried at the next scheduled interval; a refresh does not intentionally publish a newly captured URL unless its HLS manifest and a media segment pass validation.
+The refresh also runs after changes to the source list or extractor scripts. Each run writes newly captured provider HLS URLs directly into both playlists; no Worker proxy URLs are inserted. A failed scheduled run is retried at the next scheduled interval; a refresh does not intentionally publish a newly captured URL unless its HLS manifest and a media segment pass validation.
 
 ## Channel Garden website
 
@@ -19,7 +19,7 @@ The GitHub Pages site at https://yassineerray202.github.io/digi/ provides a brow
 
 The website is static. Imported files and selected-channel exports stay in the browser; they are not uploaded or saved back to this repository. Browser playback also depends on provider CORS and stream compatibility.
 
-**Stable playlist address is not the same as stable channel playback.** The Smarters URL stays fixed, but the channel URLs inside it can still expire. GitHub Pages cannot run a live `/watch/{channel}` resolver or proxy video requests. A Cloudflare Worker implementation now exists in `worker/`; it must be deployed and tested before the playlist can safely use its stable `/watch/` endpoints. The current published playlist has intentionally been left unchanged until that happens.
+**The playlist address stays fixed, but the HLS URLs inside it are temporary.** The workflow refreshes those direct URLs every 10 minutes. IPTV Smarters must refresh/reload the playlist to pick up newly published URLs; an already-open channel may stop when its signed URL expires.
 
 ## Stable resolver backend
 
@@ -49,7 +49,7 @@ Open Actions → **Extract public HLS link** → **Run workflow**:
 
 https://github.com/yassineerray202/digi/actions/workflows/extract-hls.yml
 
-The scheduled workflow normally handles refreshes automatically, so manual runs should not be needed for routine token renewal.
+The scheduled workflow normally handles refreshes automatically every 10 minutes, so manual runs should not be needed for routine token renewal.
 
 ## Source configuration
 
@@ -70,4 +70,4 @@ Open https://yassineerray202.github.io/digi/manager.html to manage `channels.jso
 
 The manager requests `public_repo` and `workflow` permissions so it can update this public repository's channel configuration and later dispatch its refresh workflow. The access token is held only in the page's memory and is not written to local storage or the repository. Sign out by closing the tab.
 
-**Important:** this first dashboard version saves channel configuration only. It does not yet extract arbitrary new provider players or prove that a channel is playable. The existing automatic extractor and stable Worker currently support only their separately configured sources. Do not treat a newly added configuration as a working playlist entry until extraction/publishing support has been implemented and verified.
+**Important:** this first dashboard version saves channel configuration only. It does not yet extract arbitrary new provider players or prove that a channel is playable. A new channel is included in the playlist only when its page yields a direct HLS URL that passes manifest and media-segment validation. A page that hides streams behind unsupported player logic or access controls may not be extractable.
