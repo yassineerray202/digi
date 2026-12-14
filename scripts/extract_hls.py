@@ -544,7 +544,7 @@ def main():
             alwan_id = parse_qs(urlsplit(source).query).get("live", [""])[0] if "alwanlive.stream" in source.lower() else ""
             # The browser sees both the master playlist and its audio rendition;
             # publish only the master as one channel in IPTV apps.
-            if "livelive24.com/live24tv.html" in source.lower():
+            if "livelive24.com/live24tv.html" in source.lower() or channel_name == "BN Sports 2":
                 valid = valid[:1]
             for index, (url, referer) in enumerate(valid, 1):
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
