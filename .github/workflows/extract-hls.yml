@@ -114,7 +114,7 @@ jobs:
         run: python scripts/resolve_daddylive.py
 
       - name: Replace volatile channel URLs with stable Digi Worker endpoints
-        if: vars.DIGI_WORKER_BASE_URL != ''
+        if: vars.DIGI_WORKER_BASE_URL != '' && steps.cloudflare.outputs.enabled == 'true'
         env:
           DIGI_WORKER_BASE_URL: ${{ vars.DIGI_WORKER_BASE_URL }}
         run: python scripts/use_stable_worker_urls.py
