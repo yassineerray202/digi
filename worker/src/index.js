@@ -165,7 +165,7 @@ async function proxyResource(request, env, id) {
   const headers = new Headers({
     "User-Agent": USER_AGENT,
     "Accept": request.headers.get("Accept") || "*/*",
-    "Referer": target.referer || new URL(target.url).origin + "/",
+    "Referer": target.referer || new URL(target.url).origin + "/",\n    "Origin": new URL(target.referer || target.url).origin,
   });
   const range = request.headers.get("Range");
   if (range) headers.set("Range", range);
@@ -224,7 +224,7 @@ export default {
       const resolved = await resolveChannel(match[1].toLowerCase(), channel, env);
       const target = assertAllowedUrl(resolved.url, env);
       const upstream = await fetch(target.href, {
-        headers: { "User-Agent": USER_AGENT, "Referer": resolved.referer, "Accept": "*/*" },
+        headers: { "User-Agent": USER_AGENT, "Referer": resolved.referer, "Origin": new URL(resolved.referer).origin, "Accept": "*/*" },
         redirect: "follow",
         signal: AbortSignal.timeout(20000),
       });
