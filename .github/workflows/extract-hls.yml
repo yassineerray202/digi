@@ -12,6 +12,7 @@ on:
       - scripts/resolve_daddylive.py
       - index.html
       - scripts/test_site.py
+      - scripts/use_stable_worker_urls.py
       - worker/**
   schedule:
     # Every 5 minutes, offset from the top of the hour to reduce queue delays.
@@ -64,7 +65,7 @@ jobs:
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright wrangler
           npx playwright install chromium
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
@@ -74,6 +75,14 @@ jobs:
           fi
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
+
+      - name: Publish captured HLS sources to private Cloudflare KV
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && env.CLOUDFLARE_KV_NAMESPACE_ID != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
+        run: node worker/scripts/publish-captured-sources.js browser-hls.json
 
       - name: Scan configured public source pages
         if: steps.precheck.outputs.refresh == 'true'
@@ -89,6 +98,12 @@ jobs:
       - name: Refresh DaddyLive channels using configured player sources
         if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/resolve_daddylive.py
+
+      - name: Replace volatile channel URLs with stable Digi Worker endpoints
+        if: env.DIGI_WORKER_BASE_URL != ''
+        env:
+          DIGI_WORKER_BASE_URL: ${{ vars.DIGI_WORKER_BASE_URL }}
+        run: python scripts/use_stable_worker_urls.py
 
       - name: Check refreshed playlist
         if: steps.precheck.outputs.refresh == 'true'
