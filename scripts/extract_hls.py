@@ -342,8 +342,10 @@ def previous_blocks_for_source(source, blocks):
     ]
 
 
-def playlist_block(url, referer, label):
-    if "ntv source" in label.lower():
+def playlist_block(url, referer, label, group=None):
+    if group:
+        lines = [f'#EXTINF:-1 tvg-name="{label}" group-title="{group}",{label}']
+    elif "ntv source" in label.lower():
         lines = [f'#EXTINF:-1 tvg-name="{label}" group-title="Sports",{label}']
     else:
         lines = [f"#EXTINF:-1,{label}"]
@@ -352,7 +354,6 @@ def playlist_block(url, referer, label):
     lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
     lines.append(url)
     return lines
-
 
 def save_playlist_blocks(blocks):
     """Write the VLC playlist and a header-aware M3U copy for compatible apps."""
@@ -490,7 +491,16 @@ def main():
     validated_count = 0
     preserved_count = 0
 
+    try:
+        configured = json.loads(open("channels.json", encoding="utf-8").read()).get("channels", [])
+    except (FileNotFoundError, json.JSONDecodeError):
+        configured = []
+    config_by_source = {item.get("source", "").strip(): item for item in configured if item.get("source")}
+
     for source in sources:
+        channel_config = config_by_source.get(source, {})
+        channel_name = channel_config.get("name")
+        channel_group = channel_config.get("group")
         candidates, extraction_message = extract_source(source)
         valid = []
         candidate_notes = []
@@ -520,10 +530,12 @@ def main():
                 elif alwan_id in ("1", "2", "3", "4"):
                     label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
                 elif "livelive24.com/live24tv.html" in source.lower():
-                    label = "Bn1"
+                    label = "BN Sports 2"
                 else:
                     label = f"{urlsplit(url).hostname or 'HLS'} — Stream {index}"
-                output_blocks.append(playlist_block(url, referer, label))
+                if channel_name and index == 1:
+                    label = channel_name
+                output_blocks.append(playlist_block(url, referer, label, channel_group))
             validated_count += len(valid)
             reports.append(
                 f"{source}\n{extraction_message}\n"
