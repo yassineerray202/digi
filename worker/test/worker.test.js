@@ -62,7 +62,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
       ...envForWorker,
       STREAMS: {
         get: async (key) => key === "source:alfajr1"
-          ? JSON.stringify({ url: "https://live.alfajertv.com/hls/master.m3u8?token=private", referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2" })
+          ? JSON.stringify({ url: "https://live.alfajertv.com/hls/master.m3u8?token=private", referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2", publishedAt: new Date().toISOString() })
           : null,
         put: async (key, value) => writes.push({ key, value }),
       },
