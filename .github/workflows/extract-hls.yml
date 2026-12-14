@@ -73,6 +73,7 @@ jobs:
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
             node scripts/browser_extract.js browser-request.txt
           else
+            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("channels.json","utf8"));fs.writeFileSync("extraction-request.txt",(c.channels||[]).map(x=>x.source).filter(Boolean).join("\\n")+"\\n")'
             node scripts/browser_extract.js extraction-request.txt
           fi
         env:
