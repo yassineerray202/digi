@@ -9,7 +9,7 @@ The scheduled GitHub workflow opens configured provider pages in Chromium and ca
 
 ## Important source limitation
 
-This first resolver uses ordinary server-side HTTP fetch and HTML/JavaScript text scanning. It does **not** run Chromium or execute a site's player JavaScript. If NTV/Alfajer only creates the HLS URL after browser-side JavaScript, this Worker will return a clear 503 instead of inventing a stream URL or publishing a broken playlist. It does not bypass DRM, logins, paywalls, or anti-bot controls. Such a source needs a provider-supported endpoint or an authorized browser-capable resolver.
+The Worker itself does not run Chromium. For JavaScript-driven players, the scheduled GitHub workflow runs the browser capture, then publishes the captured HLS URL privately to KV. The Worker reads that private KV record on each playback request. If no captured source has ever been published, it falls back to scanning the provider page's HTML/JavaScript text and returns a clear 503 if no direct HLS URL is exposed. It does not bypass DRM, logins, paywalls, or anti-bot controls. Such a source needs a provider-supported endpoint or an authorized browser-capable resolver.
 
 ## Deploy once
 
@@ -17,7 +17,7 @@ This first resolver uses ordinary server-side HTTP fetch and HTML/JavaScript tex
 2. In GitHub repository Settings → Secrets and variables → Actions, add secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_KV_NAMESPACE_ID` (the ID of the namespace you created). The API token needs permission to edit Workers Scripts and Workers KV for this account.
 3. Open GitHub Actions → **Deploy Digi stream resolver** → **Run workflow**. The workflow runs the unit tests, configures the namespace ID from the secret, installs Wrangler, and deploys the Worker.
 4. Set the Actions variable `DIGI_WORKER_BASE_URL` to the deployed Worker origin, for example `https://digi-stream-resolver.YOUR-SUBDOMAIN.workers.dev`.
-5. Test `https://YOUR-WORKER.workers.dev/health`, then test each `/watch/{channel}` URL in a player.
+5. Test `https://YOUR-WORKER.workers.dev/health`, then test each `/watch/{channel}` URL in a player. Once deployed, set `DIGI_WORKER_BASE_URL` as a repository Actions variable; the scheduled workflow will then write stable Worker URLs into both playlists and publish captured source URLs to KV.
 
 You can also deploy manually from this directory with `npm install` and `npx wrangler deploy` after authenticating. No Render service is used. A custom domain is optional; the default `workers.dev` hostname can be used.
 
