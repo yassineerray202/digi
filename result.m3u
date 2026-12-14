@@ -1,18 +1,18 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
-#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
-#EXTVLCOPT:http-referrer=https://wideiptv.top/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:network-caching=5000
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5NTEy.6cdf502e661f9b0abf1f9613d2b3e1dd66b3033ef2f07d71d665f979cb1d70e6
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=tr0yny4GV2hUghzRUCWHJg&expires=1797239766
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=eBaHazpTTPmZXCA1LEC_Og&expires=1797240356
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDMyOTUyMTU6Y2RubGl2ZXR2LnR2OmE0ZTFjZDQ4ZjVjOGU4MzAuYzFlZWQyZTY1ODI1OTM0NTA4NjgyY2ViYjc1NWU4MzA5MmI2NTgzZDVkOWUzZmIzNzhkN2I4MmIxYjc0N2Y5MA
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDM4ODY2NDE6Y2RubGl2ZXR2LnR2OjRiNjRkNzFlMDc0MzEyMGMuYWE3MDQ3ZjkwYWFkNzhhMDY4ZmE2ZmFjNDA5YTdkM2U0MjM1NmJlODA5MDEwMzNiYWRlZmQ1M2I0NjlhYTgzNw
+#EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
+#EXTVLCOPT:http-referrer=https://wideiptv.top/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5ODIx.c134e76ff94770d6acc52a61964c72fb7d3360d3a7abae3107549866cd1d8b8a
