@@ -28,23 +28,21 @@ jobs:
       - name: Install Wrangler
         working-directory: worker
         run: npm install
-      - name: Validate Cloudflare deployment settings
-        id: config
+      - name: Check Cloudflare secrets
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_KV_NAMESPACE_ID" ]; then
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Worker deployment skipped: add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_KV_NAMESPACE_ID repository secrets."
-          else
-            sed -i "s/REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID/$CLOUDFLARE_KV_NAMESPACE_ID/" wrangler.toml
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          fi
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_KV_NAMESPACE_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::$v is empty"
+              exit 1
+            fi
+          done
+          sed -i "s/REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID/$CLOUDFLARE_KV_NAMESPACE_ID/" wrangler.toml
       - name: Deploy Worker
-        if: steps.config.outputs.enabled == 'true'
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
