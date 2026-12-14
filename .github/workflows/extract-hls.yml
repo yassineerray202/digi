@@ -76,22 +76,25 @@ jobs:
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
 
-      - name: Check Cloudflare source-publishing configuration
-        id: cloudflare
+      - name: Require Cloudflare source-publishing configuration
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
         run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$CLOUDFLARE_KV_NAMESPACE_ID" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Cloudflare credentials are not configured; private source update will be skipped."
+          missing=0
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_KV_NAMESPACE_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::$v is empty; configure it in Settings > Secrets and variables > Actions."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Captured sources cannot be made stable until Cloudflare KV is configured."
+            exit 1
           fi
 
       - name: Publish captured HLS sources to private Cloudflare KV
-        if: steps.cloudflare.outputs.enabled == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -114,7 +117,7 @@ jobs:
         run: python scripts/resolve_daddylive.py
 
       - name: Replace volatile channel URLs with stable Digi Worker endpoints
-        if: vars.DIGI_WORKER_BASE_URL != '' && steps.cloudflare.outputs.enabled == 'true'
+        if: vars.DIGI_WORKER_BASE_URL != ''
         env:
           DIGI_WORKER_BASE_URL: ${{ vars.DIGI_WORKER_BASE_URL }}
         run: python scripts/use_stable_worker_urls.py
