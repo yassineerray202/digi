@@ -1,4 +1,21 @@
 {
   "updated_at": null,
-  "channels": []
+  "channels": [
+    {
+      "id": "alfajr1",
+      "name": "Al Fajr 1 HD²",
+      "group": "LIVE TV",
+      "source": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+      "referer": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+      "allowed_hosts": [".alfajertv.com"]
+    },
+    {
+      "id": "bn1",
+      "name": "BN Sports 1 (NTV source)",
+      "group": "Sports",
+      "source": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
+      "referer": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
+      "allowed_hosts": [".ntv.st", ".cdnlivetv.tv"]
+    }
+  ]
 }
