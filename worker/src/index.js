@@ -1,0 +1,234 @@
+const CHANNELS = {
+  alfajr1: {
+    name: "Al Fajr 1 HD²",
+    page: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+    referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+  },
+  bn1: {
+    name: "BN Sports 1 (NTV source)",
+    page: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
+    referer: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
+  },
+};
+
+const DEFAULT_ALLOWED_SUFFIXES = [".alfajertv.com", ".ntv.st", ".cdnlivetv.tv"];
+const USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const TOKEN_TTL_SECONDS = 2 * 60 * 60;
+
+function allowedHost(hostname, env) {
+  const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
+  const configured = String(env.ALLOWED_UPSTREAM_HOSTS || "")
+    .split(",").map((v) => v.trim().toLowerCase()).filter(Boolean);
+  const suffixes = configured.length ? configured : DEFAULT_ALLOWED_SUFFIXES;
+  return suffixes.some((entry) => {
+    const rule = entry.replace(/^\*\./, ".");
+    return rule.startsWith(".")
+      ? host.endsWith(rule) && host.length > rule.length
+      : host === rule;
+  });
+}
+
+function assertAllowedUrl(value, env) {
+  const url = new URL(value);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password ||
+      !allowedHost(url.hostname, env)) {
+    throw new Error("Upstream URL is not on the configured allowlist.");
+  }
+  return url;
+}
+
+function normalizeSourceText(text) {
+  return text.replace(/\\\//g, "/")
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\x26/gi, "&")
+    .replace(/&amp;/gi, "&");
+}
+
+export function extractCandidates(text, baseUrl, env = {}) {
+  const body = normalizeSourceText(text);
+  const matches = body.match(/(?:https?:)?[^\s"'<>\\]+?\.m3u8(?:\?[^\s"'<>\\]*)?/gi) || [];
+  const results = [];
+  for (let raw of matches) {
+    raw = raw.replace(/^[=:([\s]+/, "").replace(/[),;\]}]+$/, "");
+    try {
+      const url = new URL(raw, baseUrl);
+      assertAllowedUrl(url.href, env);
+      if (!results.includes(url.href)) results.push(url.href);
+    } catch { /* Ignore malformed or disallowed candidates. */ }
+    if (results.length >= 12) break;
+  }
+  return results;
+}
+
+async function resolveChannel(channel, env) {
+  const page = assertAllowedUrl(channel.page, env);
+  const response = await fetch(page.href, {
+    headers: {
+      "User-Agent": USER_AGENT,
+      "Accept": "text/html,application/xhtml+xml,application/javascript,*/*;q=0.8",
+      "Referer": channel.referer,
+    },
+    redirect: "follow",
+    signal: AbortSignal.timeout(15000),
+  });
+  assertAllowedUrl(response.url || page.href, env);
+  if (!response.ok) throw new Error(`Provider page returned HTTP ${response.status}.`);
+  const body = await response.text();
+  const candidates = extractCandidates(body, response.url || page.href, env);
+  if (!candidates.length) {
+    throw new Error("No direct HLS URL found in provider HTML/JavaScript. This source may require browser-side player execution.");
+  }
+  return { url: candidates[0], referer: channel.referer };
+}
+
+async function saveProxyTarget(env, url, referer) {
+  if (!env.STREAMS) throw new Error("Missing Cloudflare KV binding STREAMS.");
+  const id = crypto.randomUUID().replace(/-/g, "");
+  await env.STREAMS.put(id, JSON.stringify({ url, referer }), {
+    expirationTtl: TOKEN_TTL_SECONDS,
+  });
+  return `/p/${id}`;
+}
+
+async function rewritePlaylist(text, baseUrl, referer, env) {
+  const lines = text.split(/\r?\n/);
+  const output = [];
+  for (const line of lines) {
+    if (!line.trim()) { output.push(line); continue; }
+    if (line.startsWith("#")) {
+      const rewritten = await replaceUriAttributes(line, baseUrl, referer, env);
+      output.push(rewritten);
+    } else {
+      const absolute = new URL(line.trim(), baseUrl).href;
+      output.push(await saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer));
+    }
+  }
+  return output.join("\n");
+}
+
+async function replaceUriAttributes(line, baseUrl, referer, env) {
+  const pattern = /URI="([^"]+)"/g;
+  let result = "";
+  let cursor = 0;
+  for (const match of line.matchAll(pattern)) {
+    const raw = match[1];
+    const absolute = new URL(raw, baseUrl).href;
+    const proxied = await saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer);
+    result += line.slice(cursor, match.index) + `URI="${proxied}"`;
+    cursor = match.index + match[0].length;
+  }
+  return result + line.slice(cursor);
+}
+
+function corsHeaders() {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers": "Range, Origin, Accept, Content-Type",
+    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges",
+  };
+}
+
+function response(body, status = 200, headers = {}) {
+  return new Response(body, {
+    status,
+    headers: {
+      ...corsHeaders(),
+      "Cache-Control": "no-store",
+      ...headers,
+    },
+  });
+}
+
+async function proxyResource(request, env, id) {
+  if (!env.STREAMS) return response("KV binding STREAMS is not configured.", 503);
+  const saved = await env.STREAMS.get(id);
+  if (!saved) return response("Stream reference expired. Reopen the channel to resolve a fresh stream.", 410);
+  let target;
+  try {
+    target = JSON.parse(saved);
+    assertAllowedUrl(target.url, env);
+  } catch {
+    return response("Invalid or disallowed stream reference.", 400);
+  }
+  const headers = new Headers({
+    "User-Agent": USER_AGENT,
+    "Accept": request.headers.get("Accept") || "*/*",
+    "Referer": target.referer || new URL(target.url).origin + "/",
+  });
+  const range = request.headers.get("Range");
+  if (range) headers.set("Range", range);
+  let upstream;
+  try {
+    upstream = await fetch(target.url, {
+      method: request.method === "HEAD" ? "HEAD" : "GET",
+      headers,
+      redirect: "follow",
+      signal: AbortSignal.timeout(20000),
+    });
+    assertAllowedUrl(upstream.url || target.url, env);
+  } catch (error) {
+    return response(`Upstream fetch failed: ${String(error.message || error).slice(0, 180)}`, 502);
+  }
+  const contentType = upstream.headers.get("Content-Type") || "";
+  const looksLikePlaylist = /\.m3u8(?:$|\?)/i.test(new URL(target.url).href) ||
+    contentType.toLowerCase().includes("mpegurl");
+  const headersOut = new Headers();
+  for (const name of ["Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "Last-Modified"]) {
+    const value = upstream.headers.get(name);
+    if (value) headersOut.set(name, value);
+  }
+  if (looksLikePlaylist && upstream.ok && request.method !== "HEAD") {
+    const body = await upstream.text();
+    if (body.trimStart().startsWith("#EXTM3U")) {
+      const rewritten = await rewritePlaylist(body, upstream.url || target.url, target.referer, env);
+      headersOut.set("Content-Type", "application/vnd.apple.mpegurl");
+      headersOut.delete("Content-Length");
+      return response(rewritten, upstream.status, Object.fromEntries(headersOut));
+    }
+  }
+  return response(request.method === "HEAD" ? null : upstream.body, upstream.status, Object.fromEntries(headersOut));
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return response(null, 204);
+    if (!["GET", "HEAD"].includes(request.method)) return response("Method not allowed.", 405);
+    if (url.pathname === "/health") {
+      return response(JSON.stringify({ ok: true, service: "digi-stream-resolver", channels: Object.keys(CHANNELS) }), 200, {
+        "Content-Type": "application/json",
+      });
+    }
+    if (url.pathname.startsWith("/p/")) {
+      return proxyResource(request, env, url.pathname.slice(3));
+    }
+    const match = url.pathname.match(/^\/watch\/([a-z0-9_-]+)$/i);
+    if (!match) return response("Digi stream resolver. Use /watch/alfajr1 or /watch/bn1.", 404);
+    const channel = CHANNELS[match[1].toLowerCase()];
+    if (!channel) return response("Unknown channel.", 404);
+    try {
+      const resolved = await resolveChannel(channel, env);
+      const target = assertAllowedUrl(resolved.url, env);
+      const proxyPath = await saveProxyTarget(env, target.href, resolved.referer);
+      const upstream = await fetch(target.href, {
+        headers: { "User-Agent": USER_AGENT, "Referer": resolved.referer, "Accept": "*/*" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(20000),
+      });
+      assertAllowedUrl(upstream.url || target.href, env);
+      if (!upstream.ok) return response(`Provider stream returned HTTP ${upstream.status}.`, 502);
+      const body = await upstream.text();
+      if (!body.trimStart().startsWith("#EXTM3U")) {
+        return response("Provider did not return an HLS playlist.", 502);
+      }
+      const rewritten = await rewritePlaylist(body, upstream.url || target.href, resolved.referer, env);
+      return response(rewritten, 200, { "Content-Type": "application/vnd.apple.mpegurl" });
+    } catch (error) {
+      return response(String(error.message || error).slice(0, 300), 503, { "Content-Type": "text/plain; charset=utf-8" });
+    }
+  },
+};
+
+export { allowedHost, rewritePlaylist };
