@@ -1,16 +1,9 @@
 #!/usr/bin/env python3
-"""Replace volatile provider URLs with stable Digi Worker channel endpoints."""
-import os
+"""Replace volatile provider URLs with the verified Digi Worker endpoints."""
 from pathlib import Path
-from urllib.parse import urlsplit
 
-BASE = os.environ.get("DIGI_WORKER_BASE_URL", "").strip().rstrip("/")
-if not BASE:
-    raise SystemExit("DIGI_WORKER_BASE_URL is not set; keeping the existing playlist URLs.")
-parsed = urlsplit(BASE)
-if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
-    raise SystemExit("DIGI_WORKER_BASE_URL must be an HTTPS origin/base URL without query or fragment.")
-
+# This hostname is taken from the successful Wrangler deployment output.
+BASE = "https://digi-stream-resolver.mayaedawrd.workers.dev"
 CHANNELS = {
     "alfajr1": ("al fajr 1 hd", "/watch/alfajr1"),
     "bn1": ("bn sports 1 (ntv source)", "/watch/bn1"),
@@ -44,7 +37,7 @@ def rewrite(path):
             changed += 1
         else:
             output.append(line)
-    file.write_text("\n".join(output) + "\n", encoding="utf-8")
+    file.write_text("\\n".join(output) + "\\n", encoding="utf-8")
     print(f"{path}: replaced {changed} provider URL(s) with stable Digi endpoints.")
 
 for playlist in ("smarters.m3u", "result.m3u"):
