@@ -73,7 +73,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     assert.ok(body.includes("/p/"));
     assert.ok(body.includes("/p/"));
     assert.doesNotMatch(body, /live\.alfajertv\.com|private/);
-    assert.equal(writes.length, 1);
+    assert.equal(writes.length, 0);
   } finally {
     globalThis.fetch = originalFetch;
   }
