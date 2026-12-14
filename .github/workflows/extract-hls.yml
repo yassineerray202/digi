@@ -16,7 +16,7 @@ on:
       - scripts/test_site.py
   schedule:
     # Every 5 minutes, offset from the top of the hour to reduce queue delays.
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       page_url:
