@@ -1,19 +1,4 @@
-Live playlist check: 16 direct HLS passed; 1 direct HLS failed; 0 Player 1 webpage-only; 17 total.
-FAIL | bn sports 1 (ntv source) | Playlist request failed: HTTPError: HTTP Error 503: Service Unavailable | provider-cap
+Live playlist check: 2 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 2 total.
 PASS | Al Fajr 1 HD² | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-PASS | Al Tai vs Al Najma(KSA) | Saudi Arabia Division 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Al-Saqer vs Al-Zlfe | Saudi Arabia Division 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Persib Bandung vs PSS Sleman | Indonesia Liga 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Persik Kediri vs Persijap Jepara | Indonesia Liga 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Tripoli AC vs Al Nejmeh | Lebanon Division 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Turan Tovuz vs Araz Nakhchivan PFK | Azerbaijan Premier League | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Jilin vs Zhejiang Dongyang Lions | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Guandong Southern Tigers vs Sichuan | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Guangzhou L.L. vs Beijing Fly Dragon | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | liaoning vs Tianjin Rong Gang | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Jiangsu Dragons vs Zhejiang Golden Bulls | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Hongkong" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Beijing Shougang vs Fujian, Hongkong | China CBA | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Guizhou Menglong vs Shandong Honey Badger | China National Basketball League | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | 1 de Agosto [W] vs MFM Queens [W] | Basketball Africa League Women | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | Jenny Lim vs Lucrezia Stefanini | WTA Limoges | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
+PASS | bn sports 1 (ntv source) | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.

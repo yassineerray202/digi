@@ -1,12 +1,12 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
-#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjczMjg3NzU6Y2RubGl2ZXR2LnR2OjMyY2FhZTE3NTY4ZWJmZTAuYzI0MmMyNGEzMjE3MjZkMzVjMGFhZGU0YjIyNGY5NWIzM2FiY2QzMzUzOWY4MTkyYzViYTBhNjZlYTAwYWU5ZA
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=E0_FvHW7MF2l77iEMxLs_A&expires=1797264230
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=mJNENZ1TSoE8cyJlqJl-hg&expires=1797275024
+#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
+#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNzg2MzYyMTc6Y2RubGl2ZXR2LnR2OmY3NTIwMzhlMzUyMTE3YTcuMTQ2YjA0YTgzZTFhZWZhYzljMjZjOTExOTM0Mzc3NGVhZjAwZGI1ZDUyYjZjYmM3OGIzNjRjYjU1MGJlYzU1MA
