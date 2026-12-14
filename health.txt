@@ -1,5 +1,5 @@
 Live playlist check: 3 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 3 total.
+PASS | BN Sports 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 PASS | Al Fajr 1 HD² | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 PASS | bn sports 1 (ntv source) | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | BN Sports 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.
