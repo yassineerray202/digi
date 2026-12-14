@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { allowedHost, extractCandidates, rewritePlaylist } from "../src/index.js";
+const envForWorker = env;
 
-const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv" };\nconst envForWorker = env;
+const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv" };
 
 test("allowlist accepts provider subdomains and rejects lookalikes", () => {
   assert.equal(allowedHost("live.alfajertv.com", env), true);
