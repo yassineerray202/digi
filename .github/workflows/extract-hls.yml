@@ -23,8 +23,8 @@ on:
     inputs:
       page_url:
         description: "Public webpage/player URL or direct .m3u8 URL"
-        required: true
-        default: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2"
+        required: false
+        default: ""
         type: string
 permissions:
   contents: write
@@ -66,7 +66,7 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install chromium
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$PAGE_URL_INPUT" ]; then
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
             node scripts/browser_extract.js browser-request.txt
           else
@@ -81,7 +81,7 @@ jobs:
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$PAGE_URL_INPUT" ]; then
             python scripts/extract_hls.py "$PAGE_URL_INPUT"
           else
             python scripts/extract_hls.py --file extraction-request.txt
