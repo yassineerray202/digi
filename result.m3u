@@ -1,20 +1,15 @@
 #EXTM3U
+#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
+#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjczMjg3NzU6Y2RubGl2ZXR2LnR2OjMyY2FhZTE3NTY4ZWJmZTAuYzI0MmMyNGEzMjE3MjZkMzVjMGFhZGU0YjIyNGY5NWIzM2FiY2QzMzUzOWY4MTkyYzViYTBhNjZlYTAwYWU5ZA
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
 https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=E0_FvHW7MF2l77iEMxLs_A&expires=1797264230
-#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
-#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjczMjg3NzU6Y2RubGl2ZXR2LnR2OjMyY2FhZTE3NTY4ZWJmZTAuYzI0MmMyNGEzMjE3MjZkMzVjMGFhZGU0YjIyNGY5NWIzM2FiY2QzMzUzOWY4MTkyYzViYTBhNjZlYTAwYWU5ZA
-#EXTINF:-1 tvg-id="ic_918452484505464832" tvg-name="Obolon-Brovar Kiev vs Epitsentr Dunaivtsi" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Obolon-Brovar Kiev vs Epitsentr Dunaivtsi | Ukrainian Premier League
-#Digi-Source:live-events-feed
-#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://pulltx.klmysrmyy.com/live/202_5765893_1.m3u8?txSecret=13880ec48d1ac9a7c9b453aeafbfdcc3&txTime=6B2519A1
 #EXTINF:-1 tvg-id="ic_918839114118590464" tvg-name="Al Tai vs Al Najma(KSA)" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Al Tai vs Al Najma(KSA) | Saudi Arabia Division 1
 #Digi-Source:live-events-feed
 #EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
@@ -45,6 +40,41 @@ https://pulltx.klmysrmyy.com/live/202_5869299_1.m3u8?txSecret=5cb31113b49162db9c
 #EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://pulltx.klmysrmyy.com/live/sd-6MwarYAjzRBpi4kC2z.m3u8?txSecret=4032149d1426cc507b04f0d799cacc9f&txTime=6B24E4A9
+#EXTINF:-1 tvg-id="ic_919914477712125952" tvg-name="Jilin vs Zhejiang Dongyang Lions" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Jilin vs Zhejiang Dongyang Lions | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820393_1.m3u8?txSecret=55ac6bc068bdad1b27d0a6347f0af6c7&txTime=6B251B09
+#EXTINF:-1 tvg-id="ic_919914477959577600" tvg-name="Guandong Southern Tigers vs Sichuan" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guandong Southern Tigers vs Sichuan | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820392_1.m3u8?txSecret=d7dbff014c5ac2205a5f0366cc35ce16&txTime=6B251875
+#EXTINF:-1 tvg-id="ic_919914478362193920" tvg-name="Guangzhou L.L. vs Beijing Fly Dragon" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guangzhou L.L. vs Beijing Fly Dragon | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820391_1.m3u8?txSecret=3514fd8c6ae162718be1167985bb270a&txTime=6B251929
+#EXTINF:-1 tvg-id="ic_919914478773235712" tvg-name="liaoning vs Tianjin Rong Gang" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",liaoning vs Tianjin Rong Gang | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820394_1.m3u8?txSecret=1ff711046f078d13ceb55c95c603075d&txTime=6B2519DD
+#EXTINF:-1 tvg-id="ic_919914479033319424" tvg-name="Jiangsu Dragons vs Zhejiang Golden Bulls" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Jiangsu Dragons vs Zhejiang Golden Bulls | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820396_1.m3u8?txSecret=b739b5b4ff4c3021ccd5053fa7a9c6a8&txTime=6B251A19
+#EXTINF:-1 tvg-id="ic_919932967881867264" tvg-name="Beijing Shougang vs Fujian group-title="Sports", Hongkong" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Beijing Shougang vs Fujian, Hongkong | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820395_1.m3u8?txSecret=4e240a42302559abf197de19f18e7071&txTime=6B251A19
+#EXTINF:-1 tvg-id="ic_919966831236902912" tvg-name="Guizhou Menglong vs Shandong Honey Badger" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guizhou Menglong vs Shandong Honey Badger | China National Basketball League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_6059975_1.m3u8?txSecret=bd29e4ef2b31c32a79e5cff22d89f06c&txTime=6B2517C1
 #EXTINF:-1 tvg-id="ic_919999747434311680" tvg-name="1 de Agosto [W] vs MFM Queens [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",1 de Agosto [W] vs MFM Queens [W] | Basketball Africa League Women
 #Digi-Source:live-events-feed
 #EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/

@@ -1,1 +1,1 @@
-Live-events import: 9 validated channel(s) published from 9 source entries.
+Live-events import: 15 validated channel(s) published from 15 source entries.
