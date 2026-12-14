@@ -24,7 +24,7 @@ function allowedHost(hostname, env) {
   return suffixes.some((entry) => {
     const rule = entry.replace(/^\*\./, ".");
     return rule.startsWith(".")
-      ? host.endsWith(rule) && host.length > rule.length
+      ? (host === rule.slice(1) || (host.endsWith(rule) && host.length > rule.length))
       : host === rule;
   });
 }
