@@ -1,5 +1,16 @@
-# Public source page for Al Fajr 1 HD2
+# Al Fajr 1 HD2
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
-# beIN Sports 1 — NTV source
+# BN Sports 1 — NTV source
 https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
-# Trigger a fresh extraction after detecting expired published tokens.
+# beIN Sports 1 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR
+# beIN Sports 2 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR2
+# beIN Sports 3 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR3
+# beIN Sports 4 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR4
+# beIN Sports 5 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR5
+# beIN Sports 6 — Live 24 source
+https://livelive24.com/live24tv.html?id=beINAR6
