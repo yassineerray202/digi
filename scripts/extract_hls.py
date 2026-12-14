@@ -471,6 +471,19 @@ def save_playlist_blocks(blocks):
                     None,
                 )
                 if referrer_line:
+                    # Keep the player-origin headers in a format understood by
+                    # IPTV apps that support per-entry HTTP headers.
+                    referer = referrer_line.split("=", 1)[1].strip()
+                    user_agent = (
+                        user_agent_line.split("=", 1)[1].strip()
+                        if user_agent_line else
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                    )
+                    origin_parts = urlsplit(referer)
+                    header_values = {"User-Agent": user_agent, "Referer": referer}
+                    if origin_parts.scheme and origin_parts.netloc:
+                        header_values["Origin"] = f"{origin_parts.scheme}://{origin_parts.netloc}"
+                    smarters_output.append("#EXTHTTP:" + json.dumps(header_values, separators=(",", ":")))
                     smarters_output.append(referrer_line)
                 if user_agent_line:
                     smarters_output.append(user_agent_line)
