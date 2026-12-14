@@ -2,17 +2,6 @@
   "updated_at": "2026-12-14T06:29:49.057Z",
   "channels": [
     {
-      "id": "bn-sports-2",
-      "name": "BN Sports 2",
-      "group": "Sports",
-      "source": "https://livelive24.com/watch.html?name=beIN+SPORTS+2+Mena&url=https%3A%2F%2Flivelive24.com%2Flive24tv.html%3Fid%3DbeINAR2&tab=live-tv",
-      "referer": "https://livelive24.com/watch.html?name=beIN+SPORTS+2+Mena&url=https%3A%2F%2Flivelive24.com%2Flive24tv.html%3Fid%3DbeINAR2&tab=live-tv",
-      "allowed_hosts": [
-        ".livelive24.com",
-        ".vpplayer.tech"
-      ]
-    },
-    {
       "id": "alfajr1",
       "name": "Al Fajr 1 HD²",
       "group": "LIVE TV",
