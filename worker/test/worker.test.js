@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { allowedHost, extractCandidates, rewritePlaylist } from "../src/index.js";
+import worker, { allowedHost, extractCandidates, rewritePlaylist } from "../src/index.js";
 
-const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv" };
+const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv" };\nconst envForWorker = env;
 
 test("allowlist accepts provider subdomains and rejects lookalikes", () => {
   assert.equal(allowedHost("live.alfajertv.com", env), true);
@@ -47,4 +47,33 @@ test("rejects a manifest URI outside the allowlist", async () => {
   await assert.rejects(
     rewritePlaylist("https://evil.example/segment.ts", "https://live.alfajertv.com/master.m3u8", "", fakeEnv),
   );
+});
+
+test("stable watch endpoint uses latest private KV source without exposing it", async () => {
+  const writes = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("#EXTM3U\\n#EXTINF:6,\\nsegment.ts\\n", {
+    status: 200,
+    headers: { "Content-Type": "application/vnd.apple.mpegurl" },
+  });
+  try {
+    const env = {
+      ...envForWorker,
+      STREAMS: {
+        get: async (key) => key === "source:alfajr1"
+          ? JSON.stringify({ url: "https://live.alfajertv.com/hls/master.m3u8?token=private", referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2" })
+          : null,
+        put: async (key, value) => writes.push({ key, value }),
+      },
+    };
+    const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1"), env);
+    const body = await result.text();
+    assert.equal(result.status, 200);
+    assert.match(body, /^#EXTM3U/);
+    assert.match(body, /\\/p\\//);
+    assert.doesNotMatch(body, /live\\.alfajertv\\.com|private/);
+    assert.equal(writes.length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
