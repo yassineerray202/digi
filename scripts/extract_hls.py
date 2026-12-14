@@ -457,36 +457,27 @@ def save_playlist_blocks(blocks):
             elif "cdnlivetv.tv/secure/api/" in url.lower():
                 smarters_channel = '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
             smarters_output.append(smarters_channel)
-            # BN Sports 2 is served with hotlink protection: its captured HLS
-            # request requires the player-site Referer. Keep this header in the
-            # Smarters feed as well as the VLC feed, otherwise Smarters receives
-            # a blank/blocked response despite the manifest passing CI checks.
-            if "cdn.hdm1.net/beinar2/" in url.lower():
-                referrer_line = next(
-                    (line for line in normalized if line.startswith("#EXTVLCOPT:http-referrer=")),
-                    None,
+            # Preserve actual player request headers for BN Sports 1 and 2.
+            referrer_line = next(
+                (line for line in normalized if line.startswith("#EXTVLCOPT:http-referrer=")),
+                None,
+            )
+            user_agent_line = next(
+                (line for line in normalized if line.startswith("#EXTVLCOPT:http-user-agent=")),
+                None,
+            )
+            if referrer_line:
+                referer = referrer_line.split("=", 1)[1].strip()
+                user_agent = (
+                    user_agent_line.split("=", 1)[1].strip()
+                    if user_agent_line else
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
                 )
-                user_agent_line = next(
-                    (line for line in normalized if line.startswith("#EXTVLCOPT:http-user-agent=")),
-                    None,
-                )
-                if referrer_line:
-                    # Keep the player-origin headers in a format understood by
-                    # IPTV apps that support per-entry HTTP headers.
-                    referer = referrer_line.split("=", 1)[1].strip()
-                    user_agent = (
-                        user_agent_line.split("=", 1)[1].strip()
-                        if user_agent_line else
-                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-                    )
-                    origin_parts = urlsplit(referer)
-                    header_values = {"User-Agent": user_agent, "Referer": referer}
-                    if origin_parts.scheme and origin_parts.netloc:
-                        header_values["Origin"] = f"{origin_parts.scheme}://{origin_parts.netloc}"
-                    smarters_output.append("#EXTHTTP:" + json.dumps(header_values, separators=(",", ":")))
-                    smarters_output.append(referrer_line)
-                if user_agent_line:
-                    smarters_output.append(user_agent_line)
+                origin_parts = urlsplit(referer)
+                header_values = {"User-Agent": user_agent, "Referer": referer}
+                if origin_parts.scheme and origin_parts.netloc:
+                    header_values["Origin"] = origin_parts.scheme + "://" + origin_parts.netloc
+                smarters_output.append("#EXTHTTP:" + json.dumps(header_values, separators=(",", ":")))
             smarters_output.append(url)
 
     # Keep the public demo stream first on every generated playlist refresh.
