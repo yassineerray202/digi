@@ -3,33 +3,3 @@
 https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjczMjg3NzU6Y2RubGl2ZXR2LnR2OjMyY2FhZTE3NTY4ZWJmZTAuYzI0MmMyNGEzMjE3MjZkMzVjMGFhZGU0YjIyNGY5NWIzM2FiY2QzMzUzOWY4MTkyYzViYTBhNjZlYTAwYWU5ZA
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=E0_FvHW7MF2l77iEMxLs_A&expires=1797264230
-#EXTINF:-1 tvg-id="ic_918839114118590464" tvg-name="Al Tai vs Al Najma(KSA)" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Al Tai vs Al Najma(KSA) | Saudi Arabia Division 1
-https://pulltx.klmysrmyy.com/live/202_5761905_1.m3u8?txSecret=520044a03e9b41a55dcf78797b5f0394&txTime=6B252685
-#EXTINF:-1 tvg-id="ic_919254325883432960" tvg-name="Al-Saqer vs Al-Zlfe" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Al-Saqer vs Al-Zlfe | Saudi Arabia Division 1
-https://pulltx.klmysrmyy.com/live/202_5762029_1.m3u8?txSecret=f564c310e60b535e3ac7fded50ad5d0a&txTime=6B252559
-#EXTINF:-1 tvg-id="ic_918425091908636672" tvg-name="Persib Bandung vs PSS Sleman" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Persib Bandung vs PSS Sleman | Indonesia Liga 1
-https://pulltx.klmysrmyy.com/live/sd-6MxiKavokQ3iTsN6HC.m3u8?txSecret=0d77b195358fa9db20eaf9e92b850fcc&txTime=6B252559
-#EXTINF:-1 tvg-id="ic_918839669612150784" tvg-name="Persik Kediri vs Persijap Jepara" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Persik Kediri vs Persijap Jepara | Indonesia Liga 1
-https://pulltx.klmysrmyy.com/live/sd-6MxiKavokMrEbPYB8J.m3u8?txSecret=d8e95f4fd2a87140c05d5234ed2c3874&txTime=6B252211
-#EXTINF:-1 tvg-id="ic_919884583263301632" tvg-name="Tripoli AC vs Al Nejmeh" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Tripoli AC vs Al Nejmeh | Lebanon Division 1
-https://pulltx.klmysrmyy.com/live/202_5869299_1.m3u8?txSecret=5cb31113b49162db9cd09074925a3d2d&txTime=6B25242D
-#EXTINF:-1 tvg-id="ic_918700734932123648" tvg-name="Turan Tovuz vs Araz Nakhchivan PFK" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Turan Tovuz vs Araz Nakhchivan PFK | Azerbaijan Premier League
-https://pulltx.klmysrmyy.com/live/sd-6MwarYAjzRBpi4kC2z.m3u8?txSecret=4032149d1426cc507b04f0d799cacc9f&txTime=6B24E4A9
-#EXTINF:-1 tvg-id="ic_919914477712125952" tvg-name="Jilin vs Zhejiang Dongyang Lions" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Jilin vs Zhejiang Dongyang Lions | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820393_1.m3u8?txSecret=55ac6bc068bdad1b27d0a6347f0af6c7&txTime=6B251B09
-#EXTINF:-1 tvg-id="ic_919914477959577600" tvg-name="Guandong Southern Tigers vs Sichuan" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guandong Southern Tigers vs Sichuan | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820392_1.m3u8?txSecret=d7dbff014c5ac2205a5f0366cc35ce16&txTime=6B251875
-#EXTINF:-1 tvg-id="ic_919914478362193920" tvg-name="Guangzhou L.L. vs Beijing Fly Dragon" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guangzhou L.L. vs Beijing Fly Dragon | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820391_1.m3u8?txSecret=3514fd8c6ae162718be1167985bb270a&txTime=6B251929
-#EXTINF:-1 tvg-id="ic_919914478773235712" tvg-name="liaoning vs Tianjin Rong Gang" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",liaoning vs Tianjin Rong Gang | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820394_1.m3u8?txSecret=1ff711046f078d13ceb55c95c603075d&txTime=6B2519DD
-#EXTINF:-1 tvg-id="ic_919914479033319424" tvg-name="Jiangsu Dragons vs Zhejiang Golden Bulls" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Jiangsu Dragons vs Zhejiang Golden Bulls | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820396_1.m3u8?txSecret=b739b5b4ff4c3021ccd5053fa7a9c6a8&txTime=6B251A19
-#EXTINF:-1 tvg-id="ic_919932967881867264" tvg-name="Beijing Shougang vs Fujian group-title="Sports", Hongkong" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Beijing Shougang vs Fujian, Hongkong | China CBA
-https://pulltx.klmysrmyy.com/live/201_5820395_1.m3u8?txSecret=4e240a42302559abf197de19f18e7071&txTime=6B251A19
-#EXTINF:-1 tvg-id="ic_919966831236902912" tvg-name="Guizhou Menglong vs Shandong Honey Badger" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Guizhou Menglong vs Shandong Honey Badger | China National Basketball League
-https://pulltx.klmysrmyy.com/live/201_6059975_1.m3u8?txSecret=bd29e4ef2b31c32a79e5cff22d89f06c&txTime=6B2517C1
-#EXTINF:-1 tvg-id="ic_919999747434311680" tvg-name="1 de Agosto [W] vs MFM Queens [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",1 de Agosto [W] vs MFM Queens [W] | Basketball Africa League Women
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNCXohm6JrhAX8.m3u8?txSecret=3f3f908db6d9232d350ce99379747559&txTime=6B24E4A9
-#EXTINF:-1 tvg-id="ic_919754778744320000" tvg-name="Jenny Lim vs Lucrezia Stefanini" tvg-logo="https://livelive24.com/fav.png" group-title="Sports",Jenny Lim vs Lucrezia Stefanini | WTA Limoges
-https://pulltx.klmysrmyy.com/live/sd-6SmqcEuWqLCef6N7ZQ.m3u8?txSecret=58dd27fb6eb43920114d9d03c7d6e8b8&txTime=6B25242D
