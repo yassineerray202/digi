@@ -43,9 +43,8 @@ for (const [id, config] of Object.entries(pages)) {
     console.log(`No eligible browser-captured HLS URL for ${id}; existing private KV value is retained.`);
     continue;
   }
-  // The last unique HLS request is generally the most recently observed request
-  // after player interaction; use it as the fresh source candidate.
-  const selected = matches.find(item => /playlist\\.m3u8(?:$|[?#])/i.test(item.url)) || matches[0];
+  // Prefer the master playlist endpoint when present; otherwise use the first valid capture.
+  const selected = matches.find(item => /playlist\.m3u8(?:$|[?#])/i.test(item.url)) || matches[0];
   const value = JSON.stringify({
     url: selected.url,
     referer: selected.referer || config.source,
