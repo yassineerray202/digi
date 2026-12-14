@@ -16,9 +16,12 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
       const seen = new Set();
       const record = (url, referer, contentType = '') => {
         // Some players use extensionless or signed HLS manifest URLs.
-        const looksLikeHls = /\\.(m3u8|m3)(?:$|[?#])/i.test(url) ||
-          /(?:mpegurl|vnd\\.apple\\.mpegurl|x-mpegurl)/i.test(contentType);
-        if (/^https?:\\/\\//i.test(url) && looksLikeHls && !seen.has(url)) {
+        const lowerUrl = url.toLowerCase();
+        const lowerType = contentType.toLowerCase();
+        const looksLikeHls = lowerUrl.includes('.m3u8') || lowerUrl.includes('.m3') ||
+          lowerType.includes('mpegurl');
+        const isHttp = url.startsWith('https://') || url.startsWith('http://');
+        if (isHttp && looksLikeHls && !seen.has(url)) {
           seen.add(url);
           found.push({ source, url, referer: referer || source, contentType });
           console.log('HLS candidate for ' + source + ': ' + url.slice(0, 220));
