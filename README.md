@@ -1,6 +1,6 @@
-# Digi — GitHub HLS Extractor
+# Digi — Channel Garden and HLS Resolver
 
-A GitHub-only helper. It does not require Render, a Cloudflare Worker, or a separate hosting account.
+Digi includes the static Channel Garden and a Cloudflare Worker resolver scaffold. It does not use Render. The Worker code is in `worker/`; it is not live until deployed to a Cloudflare account and connected to a KV namespace.
 
 ## Automatic playlist refresh
 
@@ -19,7 +19,11 @@ The GitHub Pages site at https://yassineerray202.github.io/digi/ provides a brow
 
 The website is static. Imported files and selected-channel exports stay in the browser; they are not uploaded or saved back to this repository. Browser playback also depends on provider CORS and stream compatibility.
 
-**Stable playlist address is not the same as stable channel playback.** The Smarters URL stays fixed, but the channel URLs inside it can still expire. GitHub Pages cannot run a live `/watch/{channel}` resolver or proxy video requests. A permanent per-channel URL requires an always-on server-side resolver/proxy or a provider-supported stable URL. The existing GitHub Actions workflow refreshes direct URLs periodically; it does not turn them into permanent stream URLs.
+**Stable playlist address is not the same as stable channel playback.** The Smarters URL stays fixed, but the channel URLs inside it can still expire. GitHub Pages cannot run a live `/watch/{channel}` resolver or proxy video requests. A Cloudflare Worker implementation now exists in `worker/`; it must be deployed and tested before the playlist can safely use its stable `/watch/` endpoints. The current published playlist has intentionally been left unchanged until that happens.
+
+## Stable resolver backend
+
+See [`worker/README.md`](worker/README.md) for the one-time Cloudflare Worker + KV deployment steps. The resolver supports `/watch/alfajr1` and `/watch/bn1`, but this initial version can only discover HLS URLs exposed in provider HTML/JavaScript text. It does not execute browser-side player JavaScript. CI runs the Worker unit tests, but CI cannot deploy it to your Cloudflare account or verify live playback. Do not replace the current playlist entries until the Worker is deployed and both channels pass playback tests.
 
 ## Playlist links
 
