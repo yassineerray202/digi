@@ -36,7 +36,7 @@ function safeUrl(value) {
     return parsed.origin + parsed.pathname + (parsed.search ? "?[query-redacted]" : "");
   } catch { return "[invalid URL]"; }
 }
-async function inspectMaster(item, id) {
+async function inspectCandidate(item, id) {
   const label = safeUrl(item.url);
   try {
     const response = await fetch(item.url, {
@@ -73,13 +73,21 @@ async function inspectMaster(item, id) {
       }
       if (uri) variants.push({ bandwidth, uri });
     }
-    if (!variants.length) {
-      console.error(`REFUSED ${id}: no #EXT-X-STREAM-INF variant URI (media playlist or malformed master); candidate=${label}`);
-      return null;
+    if (variants.length) {
+      const maxBandwidth = Math.max(...variants.map(v => v.bandwidth));
+      console.log(`Verified master ${id}: candidate=${label}; BANDWIDTH values=${variants.map(v => v.bandwidth).join(", ")}; highest=${maxBandwidth}`);
+      return { item, maxBandwidth, isMaster: true, variants };
     }
-    const maxBandwidth = Math.max(...variants.map(v => v.bandwidth));
-    console.log(`Verified master ${id}: candidate=${label}; BANDWIDTH values=${variants.map(v => v.bandwidth).join(", ")}; highest=${maxBandwidth}`);
-    return { item, maxBandwidth, variants };
+    // Some providers capture a direct media playlist rather than a master.
+    // It is still a valid HLS source and can be proxied by the Worker.
+    const isMediaPlaylist = lines.some(line => /^#EXTINF:/i.test(line.trim())) &&
+      lines.some(line => /^#EXT-X-(TARGETDURATION|MEDIA-SEQUENCE):/i.test(line.trim()));
+    if (isMediaPlaylist) {
+      console.log(`Verified direct media playlist ${id}: candidate=${label}; no master BANDWIDTH metadata is available.`);
+      return { item, maxBandwidth: 0, isMaster: false, variants: [] };
+    }
+    console.error(`REFUSED ${id}: valid #EXTM3U but neither master variants nor recognizable media-playlist tags; candidate=${label}`);
+    return null;
   } catch (error) {
     const reason = error?.name === "TimeoutError" || error?.name === "AbortError"
       ? "manifest fetch timed out"
@@ -102,16 +110,19 @@ for (const [id, config] of Object.entries(pages)) {
     failures.push(id);
     continue;
   }
-  const inspected = (await Promise.all(matches.map(item => inspectMaster(item, id)))).filter(Boolean);
+  const inspected = (await Promise.all(matches.map(item => inspectCandidate(item, id)))).filter(Boolean);
   if (!inspected.length) {
-    console.error(`REFUSED ${id}: no verified master playlist among ${matches.length} eligible candidate(s); last-known-good KV value was not overwritten.`);
+    console.error(`REFUSED ${id}: no verified HLS master or media playlist among ${matches.length} eligible candidate(s); last-known-good KV value was not overwritten.`);
     failures.push(id);
     continue;
   }
-  inspected.sort((a, b) => b.maxBandwidth - a.maxBandwidth);
+  // Prefer the highest-bandwidth master when present; use a direct media
+  // playlist only when no verified master was captured.
+  inspected.sort((a, b) => Number(b.isMaster) - Number(a.isMaster) || b.maxBandwidth - a.maxBandwidth);
   const selected = inspected[0].item;
   const publishedAt = new Date().toISOString();
-  console.log(`Selected master ${id}: ${safeUrl(selected.url)}; chosen BANDWIDTH=${inspected[0].maxBandwidth}`);
+  const kind = inspected[0].isMaster ? "master" : "direct media";
+  console.log(`Selected ${kind} playlist ${id}: ${safeUrl(selected.url)}; chosen BANDWIDTH=${inspected[0].maxBandwidth || "not advertised"}`);
   const value = JSON.stringify({
     url: selected.url,
     referer: selected.referer || config.source,
@@ -122,7 +133,7 @@ for (const [id, config] of Object.entries(pages)) {
     "wrangler", "kv", "key", "put", `source:${id}`, value,
     "--namespace-id", namespaceId, "--remote",
   ], { stdio: "inherit", env: process.env });
-  console.log(`PUBLISHED ${id}: verified master saved to private KV at ${publishedAt}.`);
+  console.log(`PUBLISHED ${id}: verified ${kind} playlist saved to private KV at ${publishedAt}.`);
   published += 1;
 }
 if (failures.length) {
