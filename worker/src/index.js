@@ -187,6 +187,8 @@ async function proxyResource(request, env, id) {
       headersOut.delete("Content-Length");
       return response(rewritten, upstream.status, Object.fromEntries(headersOut));
     }
+    headersOut.delete("Content-Length");
+    return response(body, upstream.status, Object.fromEntries(headersOut));
   }
   return response(request.method === "HEAD" ? null : upstream.body, upstream.status, Object.fromEntries(headersOut));
 }
