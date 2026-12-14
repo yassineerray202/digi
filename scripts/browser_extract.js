@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const input = process.argv[2] || 'extraction-request.txt';
-const captureWaitMs = Math.min(30000, Math.max(5000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 20000)));
+const captureWaitMs = Math.min(30000, Math.max(3000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 5000)));
 const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
 (async () => {
   const found = [];
@@ -62,7 +62,7 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
             for (const resource of resources) record(resource, frame.url() || source);
           } catch (_) {}
         }
-        await page.waitForTimeout(12000);
+        await page.waitForTimeout(1500);
       } catch (err) {
         console.log('Could not fully load ' + source + ': ' + String(err).slice(0, 200));
       } finally {
