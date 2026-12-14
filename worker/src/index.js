@@ -9,36 +9,6 @@ const CHANNELS = {
     page: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
     referer: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
   },
-  live24_bein1: {
-    name: "beIN Sports 1 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR",
-  },
-  live24_bein2: {
-    name: "beIN Sports 2 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR2",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR2",
-  },
-  live24_bein3: {
-    name: "beIN Sports 3 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR3",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR3",
-  },
-  live24_bein4: {
-    name: "beIN Sports 4 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR4",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR4",
-  },
-  live24_bein5: {
-    name: "beIN Sports 5 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR5",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR5",
-  },
-  live24_bein6: {
-    name: "beIN Sports 6 (Live 24 source)",
-    page: "https://livelive24.com/live24tv.html?id=beINAR6",
-    referer: "https://livelive24.com/live24tv.html?id=beINAR6",
-  },
 };
 
 const DEFAULT_ALLOWED_SUFFIXES = [".alfajertv.com", ".ntv.st", ".cdnlivetv.tv"];
