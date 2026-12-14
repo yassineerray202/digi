@@ -1,93 +1,125 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d19"><title>Digi Sports TV</title>
+<meta name="theme-color" content="#090b14">
+<title>Digi — Live Channel Garden</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#111b2c;--line:#273851;--muted:#9aabc2;--text:#eef5ff;--accent:#65a7ff;--green:#4bd5a0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}
-header{padding:18px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0d1626;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#397cff,#55d9c4);display:grid;place-items:center;color:#071324;font-weight:950}
-small,.muted{color:var(--muted)}main{max-width:1180px;margin:auto;padding:24px 18px 60px}
-.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:16px}
-.player{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
-video{width:100%;height:100%;background:#000}.placeholder{position:absolute;text-align:center;color:#aebdd1;padding:20px;pointer-events:none}
-h1{font-size:23px;margin:0 0 8px}h2{font-size:17px;margin:0 0 12px}.now{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px}
-.pill{font-size:11px;border:1px solid #31523f;color:var(--green);border-radius:99px;padding:4px 9px}
-.search{width:100%;background:#0a1321;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;margin-bottom:12px}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:600px;overflow:auto}
-.channel{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#0c1626;color:var(--text);padding:10px;cursor:pointer;min-width:0}
-.channel:hover,.channel.active{border-color:var(--accent);background:#14243a}.channel img{width:43px;height:43px;object-fit:contain;border-radius:9px;background:#18283e}.channel b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.channel small{font-size:11px}
-button{font:inherit}.action{background:var(--accent);border:0;border-radius:9px;color:#07172a;font-weight:800;padding:10px 13px;cursor:pointer}
-.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
-details{margin-top:15px}summary{cursor:pointer;color:#c9dcf5;font-weight:700}code{overflow-wrap:anywhere;color:#bcd8ff}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.channels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.channels{grid-template-columns:1fr}header{position:static}}
-</style></head>
+:root{color-scheme:dark;--bg:#090b14;--surface:#111522;--surface2:#171c2b;--line:#262d40;--muted:#929bb0;--text:#f4f6fb;--accent:#8b7cff;--accent2:#4ed7bd;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#211d43 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial}
+button,input,select{font:inherit}button{cursor:pointer}a{color:#b7adff}
+.top{position:sticky;top:0;z-index:10;background:#0b0e19eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topin{max-width:1440px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;white-space:nowrap}.mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(140deg,#8b7cff,#48d7bd);display:grid;place-items:center;color:#090b14;font-weight:950}
+.topmeta{margin-left:auto;color:var(--muted);font-size:12px}.wrap{max-width:1440px;margin:auto;padding:24px 22px 70px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:8px 0 20px}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0 7px}.sub{color:var(--muted);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:9px 13px;font-weight:700}.btn.primary{background:var(--accent);border-color:var(--accent);color:#0c0b18}.btn:hover{filter:brightness(1.12)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(150deg,#151a2a,#101421);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:16px;box-shadow:0 12px 40px #0002}
+.player{background:#000;border:1px solid #24283a;border-radius:13px;aspect-ratio:16/9;overflow:hidden;position:relative;display:grid;place-items:center}
+video{width:100%;height:100%;background:#000}.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#aab2c7;padding:20px;pointer-events:none;background:radial-gradient(ellipse at center,#171b2a 0,transparent 70%)}
+.placeholder .big{font-size:42px;display:block;margin-bottom:8px}.now{display:flex;align-items:center;gap:12px;margin-top:13px}.nowinfo{min-width:0;flex:1}.nowinfo b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nowinfo small{color:var(--muted)}.status{font-size:11px;font-weight:800;border:1px solid #315b53;color:var(--accent2);border-radius:99px;padding:5px 9px}
+.playernote{color:var(--muted);font-size:12px;margin:10px 0 0;min-height:18px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted)}
+.tools{display:flex;gap:8px;margin-bottom:12px}.search{min-width:0;flex:1;background:#0b0f1b;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);outline:none}.search:focus,input:focus,select:focus{border-color:var(--accent)}
+select{background:#0b0f1b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:44%}
+.chips{display:flex;gap:7px;overflow:auto;padding:1px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:#0d1220;color:#b9c0d1;border-radius:99px;padding:6px 11px;font-size:12px}.chip.active{background:#292449;border-color:#6558bd;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:620px;overflow:auto;padding-right:2px}
+.channel{min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:#0c1120;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--text)}
+.channel:hover,.channel.active{border-color:#8275ef;background:#1b1a31}.logo{width:42px;height:42px;flex:0 0 42px;border-radius:10px;object-fit:contain;background:#20263a;padding:4px}.channelinfo{min-width:0;flex:1}.channelinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.channelinfo small{display:block;color:var(--muted);font-size:11px}.playicon{color:var(--accent2);font-size:12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 12px;border:1px dashed var(--line);border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.field{width:100%;background:#0b0f1b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin:5px 0 9px}.mini{font-size:11px;color:var(--muted);margin:2px 0 10px}.linkline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;overflow-wrap:anywhere}.linkline code{color:#c9c2ff}
+.toast{min-height:18px;color:var(--accent2);font-size:12px;margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.grid{max-height:none}.topmeta{display:none}.hero{align-items:start;flex-direction:column}}
+@media(max-width:470px){.wrap{padding:17px 12px 45px}.topin{padding:10px 13px}.grid{grid-template-columns:1fr}.tools{flex-direction:column}select{max-width:none}.actions{width:100%}.actions .btn{flex:1}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">D</div>Digi Sports TV</div><small>Live sports player</small></header>
-<main>
-<h1>Watch live channels</h1><p class="muted">beIN SPORTS 1 FHD and Al Fajr 1 HD² are listed from the published Smarters playlist.</p>
+<header class="top"><div class="topin"><div class="brand"><div class="mark">D</div>Digi <span style="font-weight:500;color:#a8afc3">Channel Garden</span></div><div class="topmeta">Your playlists · your channels · one player</div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Live TV workspace</div><h1>Find a channel. Press play.</h1><p class="sub">Browse your playlist, switch categories, and build a smaller M3U list.</p></div><div class="actions"><button class="btn" id="copyPlaylist">Copy Smarters URL</button><button class="btn primary" id="downloadAll">Download M3U</button></div></section>
 <div class="layout">
 <section>
 <div class="panel">
-<div class="player"><video id="video" controls playsinline crossorigin="anonymous"></video><div class="placeholder" id="placeholder">Select a channel to start playback</div></div>
-<div class="now"><div><b id="playing">No channel selected</b><div class="muted" id="group">Choose a channel from the list</div></div><span class="pill" id="liveState">READY</span></div>
-<div class="status" id="playerStatus" aria-live="polite">Playback requires a valid, browser-accessible HLS stream.</div>
+<div class="player"><video id="video" controls playsinline></video><div class="placeholder" id="placeholder"><div><span class="big">▶</span><b>Choose a channel to start</b><div class="muted">Your selected stream appears here</div></div></div></div>
+<div class="now"><div class="nowinfo"><b id="playing">No channel selected</b><small id="group">Select a channel from the library</small></div><span class="status" id="liveState">READY</span></div>
+<p class="playernote" id="playerStatus" aria-live="polite">Browser playback depends on the stream provider allowing this website to access its HLS files.</p>
 </div>
-<div class="panel"><h2>Playlist links</h2><p class="muted">Use the M3U playlist in a compatible IPTV app.</p><p><a href="smarters.m3u" style="color:#8dbbff">Open Smarters M3U</a> · <a href="result.m3u" style="color:#8dbbff">Open VLC M3U</a></p></div>
+<div class="panel">
+<div class="sectionhead"><h2>Playlist tools</h2><span class="muted" id="playlistCount">0 channels</span></div>
+<label class="mini" for="playlistUrl">Load a public M3U URL (provider must allow browser access)</label>
+<div class="row"><input id="playlistUrl" class="field" type="url" placeholder="https://example.com/playlist.m3u"><button class="btn" id="loadUrl" style="flex:0 0 auto;margin:5px 0 9px">Load URL</button></div>
+<div class="row"><label class="btn" for="fileInput" style="text-align:center">Import M3U file<input id="fileInput" type="file" accept=".m3u,.m3u8,text/plain" hidden></label><button class="btn" id="resetPlaylist">Use Digi playlist</button></div>
+<p class="mini">Remote playlist loading may be blocked by CORS. Importing a file works locally in this browser and does not upload it to GitHub.</p>
+<div class="sectionhead" style="margin-top:15px"><h2>Build a playlist</h2><span class="muted">Select channels</span></div>
+<div class="row"><button class="btn" id="selectVisible">Select visible</button><button class="btn" id="clearSelection">Clear selection</button><button class="btn primary" id="downloadSelected">Export selected M3U</button></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+</div>
+<div class="panel">
+<div class="sectionhead"><h2>Playlist links</h2></div>
+<div class="linkline"><span>Smarters:</span><code>https://yassineerray202.github.io/digi/smarters.m3u</code></div>
+<div class="linkline" style="margin-top:8px"><span>VLC:</span><code>https://raw.githubusercontent.com/yassineerray202/digi/main/result.m3u</code></div>
+</div>
 </section>
 <aside class="panel">
-<h2>Channels <small id="count"></small></h2>
-<input id="search" class="search" type="search" placeholder="Search channels…">
-<div id="channels" class="channels"><div class="empty">Loading channel list…</div></div>
-<div class="status" id="listStatus"></div>
-
+<div class="sectionhead"><h2>Channel library</h2><span class="muted" id="count">0</span></div>
+<div class="tools"><input id="search" class="search" type="search" placeholder="Search channels…"><select id="sort"><option value="name">Name A–Z</option><option value="group">Category</option></select></div>
+<div class="chips" id="categories"><button class="chip active" data-group="all">All channels</button></div>
+<div class="grid" id="channels"><div class="empty">Loading playlist…</div></div>
+<p class="mini" id="listStatus" style="margin-top:12px">Loading the published Smarters playlist…</p>
 </aside>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script>
-const $=id=>document.getElementById(id);let all=[],hls=null,active=null;
-function safeText(v){return String(v??"")}
-function render(){
- const q=$("search").value.trim().toLowerCase(),items=all.filter(c=>(safeText(c.name)+" "+safeText(c.group)).toLowerCase().includes(q));
- $("count").textContent="("+items.length+")";
- $("channels").innerHTML="";
- if(!items.length){$("channels").innerHTML='<div class="empty">No matching channels found.</div>';return}
- for(const c of items){
-  const b=document.createElement("button");b.className="channel"+(active&&active.id===c.id?" active":"");
-  const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=c.logo||"";img.onerror=()=>{img.style.visibility="hidden"};
-  const info=document.createElement("span");info.style.minWidth="0";
-  const name=document.createElement("b");name.textContent=c.name||"Channel";
-  const group=document.createElement("small");group.textContent=c.group||"Sports";
-  info.append(name,group);b.append(img,info);b.addEventListener("click",()=>play(c));$("channels").append(b);
+const $=id=>document.getElementById(id);
+const PLAYLIST_URL='smarters.m3u';
+let all=[],filtered=[],selected=new Set(),active=null,hls=null,currentGroup='all',usingLocal=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseM3U(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);const items=[];let meta=null,opts=[];
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  if(line.startsWith('#EXTINF:')){const comma=line.indexOf(',');const attrs=comma>=0?line.slice(0,comma):line;const name=comma>=0?line.slice(comma+1).trim():'Unknown channel';const get=k=>{const m=attrs.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'));return m?m[1]:''};meta={id:get('tvg-id')||name,name,group:get('group-title')||'Uncategorized',logo:get('tvg-logo')};opts=[];}
+  else if(line.startsWith('#EXTVLCOPT:')||line.startsWith('#EXTHTTP:')){if(meta)opts.push(line);}
+  else if(!line.startsWith('#')&&meta){if(/^https?:\/\//i.test(line)){items.push({...meta,url:line,options:[...opts],key:meta.id+'|'+line});}meta=null;opts=[];}
  }
+ return items;
 }
+function stopPlayback(){if(hls){hls.destroy();hls=null}const v=$('video');v.pause();v.removeAttribute('src');v.load();}
 function play(c){
- const url=safeText(c.url).trim();if(!/^https?:\/\//i.test(url)){ $("playerStatus").textContent="This channel has no valid direct stream URL.";return}
- active=c;$("playing").textContent=c.name||"Live channel";$("group").textContent=c.group||"Sports";$("liveState").textContent="LOADING";$("placeholder").style.display="none";$("playerStatus").textContent="Connecting to stream…";render();
- const v=$("video");if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute("src");v.load();
- if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url;v.play().then(()=>{$("liveState").textContent="LIVE"}).catch(e=>{$("liveState").textContent="READY";$("playerStatus").textContent="Tap Play. "+e.message})}
- else if(window.Hls&&Hls.isSupported()){
-  hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(v);
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().then(()=>$("liveState").textContent="LIVE").catch(()=>$("liveState").textContent="READY")});
-  hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("liveState").textContent="ERROR";$("playerStatus").textContent="Stream failed: "+d.details+". Check URL expiry and CORS permissions.";hls.destroy();hls=null}});
- }else{$("liveState").textContent="UNSUPPORTED";$("playerStatus").textContent="This browser does not support HLS playback."}
+ if(!c||!/^https?:\/\//i.test(c.url)){toast('This entry does not have a playable HTTP(S) stream URL.');return}
+ active=c;$('playing').textContent=c.name;$('group').textContent=c.group;$('liveState').textContent='LOADING';$('placeholder').style.display='none';$('playerStatus').textContent='Connecting to '+c.name+'…';stopPlayback();renderChannels();
+ const v=$('video');const fail=msg=>{$('liveState').textContent='ERROR';$('playerStatus').textContent=msg};
+ if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.url;v.play().then(()=>$('liveState').textContent='LIVE').catch(()=>{$('liveState').textContent='READY';$('playerStatus').textContent='Stream loaded. Press Play if playback did not start.'});}
+ else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(c.url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().then(()=>$('liveState').textContent='LIVE').catch(()=>$('liveState').textContent='READY'));hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){fail('Playback error: '+d.details+'. The provider may block browser CORS or this URL may have expired.');stopPlayback()}});}
+ else fail('This browser does not support HLS playback.');
 }
-$("search").addEventListener("input",render);
-fetch("smarters.m3u?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("smarters.m3u not found");return r.text()}).then(text=>{
- const lines=text.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean);
- let item=null;
- for(const line of lines){
-  if(line.startsWith("#EXTINF:")){
-   const name=line.split(",").slice(1).join(",").trim()||"beIN Sports 1";
-   const id=(line.match(/tvg-id="([^"]*)"/)||[])[1]||"beinsports1";
-   const group=(line.match(/group-title="([^"]*)"/)||[])[1]||"Sports";
-   item={id,name,group};
-  }else if(item&&line.startsWith("http")&&!line.startsWith("#")){item.url=line;all.push(item);item=null;}
+function toast(msg){$('toast').textContent=msg}
+function groups(){return [...new Set(all.map(c=>c.group||'Uncategorized'))].sort((a,b)=>a.localeCompare(b))}
+function renderCategories(){const gs=groups();$('categories').innerHTML='';const add=(g,label)=>{const b=document.createElement('button');b.className='chip'+(currentGroup===g?' active':'');b.textContent=label;b.dataset.group=g;b.onclick=()=>{currentGroup=g;renderCategories();renderChannels()};$('categories').append(b)};add('all','All channels');gs.forEach(g=>add(g,g));}
+function renderChannels(){
+ const q=$('search').value.trim().toLowerCase();filtered=all.filter(c=>(currentGroup==='all'||c.group===currentGroup)&&(c.name+' '+c.group).toLowerCase().includes(q));
+ if($('sort').value==='name')filtered.sort((a,b)=>a.name.localeCompare(b.name));else filtered.sort((a,b)=>a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
+ $('count').textContent=filtered.length;$('playlistCount').textContent=all.length+' channels';$('channels').innerHTML='';
+ if(!filtered.length){$('channels').innerHTML='<div class="empty">No channels found in this category.</div>';return}
+ for(const c of filtered){const b=document.createElement('button');b.className='channel'+(active&&active.key===c.key?' active':'');b.title=c.name;
+  const img=document.createElement('img');img.className='logo';img.alt='';img.loading='lazy';img.src=c.logo||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"%3E%3Crect width="40" height="40" rx="9" fill="%2320263a"/%3E%3Ctext x="20" y="26" font-size="21" text-anchor="middle" fill="%238b7cff"%3E▶%3C/text%3E%3C/svg%3E';img.onerror=()=>{img.style.visibility='hidden'};
+  const info=document.createElement('span');info.className='channelinfo';const name=document.createElement('b');name.textContent=c.name;const group=document.createElement('small');group.textContent=c.group;info.append(name,group);
+  const tick=document.createElement('input');tick.type='checkbox';tick.checked=selected.has(c.key);tick.title='Include in exported playlist';tick.onclick=e=>e.stopPropagation();tick.onchange=()=>{tick.checked?selected.add(c.key):selected.delete(c.key)};
+  const p=document.createElement('span');p.className='playicon';p.textContent='▶';b.append(img,info,tick,p);b.onclick=()=>play(c);$('channels').append(b);
  }
- all=all.filter(c=>c.name.toLowerCase().includes("bein sports 1")||c.name.toLowerCase().includes("al fajr 1"));
- if(!all.length)$("channels").innerHTML='<div class="empty">beIN Sports 1 is not present in the published playlist yet.</div>';
- else {render();$("listStatus").textContent="Loaded from smarters.m3u";}
-}).catch(e=>{$("channels").innerHTML='<div class="empty">Playlist unavailable. Check that smarters.m3u is published.</div>';$("listStatus").textContent=e.message});
-</script></body></html>
+}
+function setPlaylist(items,label){all=items;selected.clear();active=null;currentGroup='all';usingLocal=label!=='Digi';stopPlayback();$('playing').textContent='No channel selected';$('group').textContent='Select a channel from the library';$('liveState').textContent='READY';$('placeholder').style.display='grid';$('playerStatus').textContent='Loaded '+items.length+' channel(s).';$('listStatus').textContent=label+' · '+items.length+' channels';renderCategories();renderChannels();}
+function makeM3U(items){return '#EXTM3U\n'+items.map(c=>{const attrs=[];if(c.id)attrs.push('tvg-id="'+String(c.id).replace(/"/g,'')+'"');if(c.name)attrs.push('tvg-name="'+String(c.name).replace(/"/g,'')+'"');if(c.logo)attrs.push('tvg-logo="'+String(c.logo).replace(/"/g,'')+'"');attrs.push('group-title="'+String(c.group||'Uncategorized').replace(/"/g,'')+'"');return '#EXTINF:-1 '+attrs.join(' ')+','+c.name+'\n'+c.url}).join('\n')+'\n';}
+function download(items,name){if(!items.length){toast('Select at least one channel first.');return}const blob=new Blob([makeM3U(items)],{type:'audio/x-mpegurl;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Exported '+items.length+' channel(s).');}
+async function loadDefault(){try{const r=await fetch(PLAYLIST_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const items=parseM3U(await r.text());setPlaylist(items,'Digi playlist');}catch(e){$('channels').innerHTML='<div class="empty">Could not load smarters.m3u. You can import an M3U file below.</div>';$('listStatus').textContent='Playlist load failed: '+e.message}}
+$('search').addEventListener('input',renderChannels);$('sort').addEventListener('change',renderChannels);
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{setPlaylist(parseM3U(await f.text()),'Imported file: '+f.name)}catch(err){toast('Could not parse file: '+err.message)}e.target.value=''});
+$('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!/^https?:\/\//i.test(url)){toast('Enter a valid public HTTP or HTTPS M3U URL.');return}try{const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const items=parseM3U(await r.text());if(!items.length)throw Error('No valid channel entries found');setPlaylist(items,'Remote URL');}catch(e){toast('Could not load URL. It may block browser CORS: '+e.message)}};
+$('resetPlaylist').onclick=loadDefault;$('downloadAll').onclick=()=>download(all,'digi-all-channels.m3u');$('downloadSelected').onclick=()=>download(all.filter(c=>selected.has(c.key)),'digi-selected-channels.m3u');
+$('selectVisible').onclick=()=>{filtered.forEach(c=>selected.add(c.key));renderChannels();toast('Selected '+filtered.length+' visible channels.')};$('clearSelection').onclick=()=>{selected.clear();renderChannels();toast('Selection cleared.')};
+$('copyPlaylist').onclick=async()=>{try{await navigator.clipboard.writeText('https://yassineerray202.github.io/digi/smarters.m3u');toast('Smarters playlist URL copied.')}catch(e){toast('Copy is unavailable in this browser.')}
+};
+loadDefault();
+</script>
+</body></html>
