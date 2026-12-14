@@ -211,7 +211,6 @@ export default {
     try {
       const resolved = await resolveChannel(channel, env);
       const target = assertAllowedUrl(resolved.url, env);
-      const proxyPath = await saveProxyTarget(env, target.href, resolved.referer);
       const upstream = await fetch(target.href, {
         headers: { "User-Agent": USER_AGENT, "Referer": resolved.referer, "Accept": "*/*" },
         redirect: "follow",
