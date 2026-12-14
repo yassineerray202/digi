@@ -53,7 +53,7 @@ jobs:
       - name: Validate channel garden frontend
         run: python scripts/test_site.py
 
-      - name: Test stable stream resolver
+      - name: Test stream resolver code (not used for playlist delivery)
         run: node --test worker/test/worker.test.js
 
       - name: Check current links and schedule refresh
@@ -62,7 +62,7 @@ jobs:
           # Health-check failures must not block the unconditional source refresh.
           python scripts/check_playlist.py || echo "Precheck failed; continuing with a full refresh."
           echo "refresh=true" >> "$GITHUB_OUTPUT"
-          echo "Refreshing every configured source on every five-minute run so expiring URLs are renewed even when an old URL still responds."
+          echo "Refreshing every configured source every ten minutes to renew expiring provider URLs."
 
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
@@ -73,36 +73,11 @@ jobs:
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
             node scripts/browser_extract.js browser-request.txt
           else
-            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("channels.json","utf8"));fs.writeFileSync("extraction-request.txt",(c.channels||[]).map(x=>x.source).filter(Boolean).join("\\n")+"\\n")'
+            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("channels.json","utf8"));fs.writeFileSync("extraction-request.txt",(c.channels||[]).map(x=>x.source).filter(Boolean).join("\n")+"\n")'
             node scripts/browser_extract.js extraction-request.txt
           fi
         env:
           PAGE_URL_INPUT: ${{ inputs.page_url }}
-
-      - name: Require Cloudflare source-publishing configuration
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
-        run: |
-          missing=0
-          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_KV_NAMESPACE_ID; do
-            if [ -z "${!v}" ]; then
-              echo "::error::$v is empty; configure it in Settings > Secrets and variables > Actions."
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "Captured sources cannot be made stable until Cloudflare KV is configured."
-            exit 1
-          fi
-
-      - name: Publish captured HLS sources to private Cloudflare KV
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
-        run: node worker/scripts/publish-captured-sources.js browser-hls.json
 
       - name: Scan configured public source pages
         if: steps.precheck.outputs.refresh == 'true'
@@ -118,15 +93,6 @@ jobs:
       - name: Refresh DaddyLive channels using configured player sources
         if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/resolve_daddylive.py
-
-      - name: Generate Smarters and VLC playlists from every configured channel
-        run: python scripts/generate_configured_playlists.py
-
-      - name: Replace volatile channel URLs with stable Digi Worker endpoints
-        if: vars.DIGI_WORKER_BASE_URL != ''
-        env:
-          DIGI_WORKER_BASE_URL: ${{ vars.DIGI_WORKER_BASE_URL }}
-        run: python scripts/use_stable_worker_urls.py
 
       - name: Check refreshed playlist
         if: steps.precheck.outputs.refresh == 'true'
