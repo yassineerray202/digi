@@ -8,16 +8,11 @@ if (!namespaceId || !process.env.CLOUDFLARE_API_TOKEN || !process.env.CLOUDFLARE
   console.error("Cloudflare namespace/API credentials are required; refusing to publish.");
   process.exit(2);
 }
-const pages = {
-  alfajr1: {
-    source: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
-    suffixes: [".alfajertv.com"],
-  },
-  bn1: {
-    source: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
-    suffixes: [".ntv.st", ".cdnlivetv.tv"],
-  },
-};
+const channelConfig = JSON.parse(fs.readFileSync("channels.json", "utf8"));
+const pages = Object.fromEntries((channelConfig.channels || []).map(channel => [
+  channel.id,
+  { source: channel.source, suffixes: Array.isArray(channel.allowed_hosts) ? channel.allowed_hosts : [] },
+]).filter(([id, config]) => id && config.source && config.suffixes.length));
 const captures = JSON.parse(fs.readFileSync(input, "utf8"));
 function allowed(url, suffixes) {
   try {
