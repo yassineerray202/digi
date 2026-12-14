@@ -13,6 +13,12 @@ if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragm
 CHANNELS = {
     "alfajr1": ("al fajr 1 hd", "/watch/alfajr1.m3u8"),
     "bn1": ("bn sports 1 (ntv source)", "/watch/bn1.m3u8"),
+    "live24_bein1": ("bein sports 1 (live 24 source)", "/watch/live24_bein1.m3u8"),
+    "live24_bein2": ("bein sports 2 (live 24 source)", "/watch/live24_bein2.m3u8"),
+    "live24_bein3": ("bein sports 3 (live 24 source)", "/watch/live24_bein3.m3u8"),
+    "live24_bein4": ("bein sports 4 (live 24 source)", "/watch/live24_bein4.m3u8"),
+    "live24_bein5": ("bein sports 5 (live 24 source)", "/watch/live24_bein5.m3u8"),
+    "live24_bein6": ("bein sports 6 (live 24 source)", "/watch/live24_bein6.m3u8"),
 }
 
 def rewrite(path):
