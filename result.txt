@@ -1,21 +1,21 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s) using page HTML/iframe scan.
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=wVRa8TA9KtDaMgVZCNp9oA&expires=1797240723
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=UJxLf1su_ySePrAThUx7Wg&expires=1797240871
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 Found 1 HLS candidate(s) using browser network capture.
 Published 1 validated link(s).
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDQyNTM1MTA6Y2RubGl2ZXR2LnR2OmVlNzYyOWY4YTlmM2YxMzMuNzJkZGU5NWZmZmU4Zjc0MzNjN2Y2OWUxNzA0NGI0Y2RiNTQ2YzQzOGVkZDlmZTczN2Y0ODkwZGUyNTE2YzU0MQ
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDQ0MDc4ODY6Y2RubGl2ZXR2LnR2OmU3OGQ2YjUyMTg3ZGU1YTMuMjU2ZDgwYWU0OGY5M2NjNjBmZjVkOGVlMWUxZjBiZTJiYzVmZTUyNmFmZDE2ZmQxYjhkYjI0ZWY5NDIwZDYxNw
   Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 
 https://livelive24.com/watch.html?name=beIN+SPORTS+2+Mena&url=https%3A%2F%2Flivelive24.com%2Flive24tv.html%3Fid%3DbeINAR2&tab=live-tv
 Found 2 HLS candidate(s) using browser network capture.
 Published 1 validated link(s).
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwMTg4.88a277973e9bb74cb67e26b70d3a170df41e8d16a749b8fdbd5eb28c5426f2af
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwMzQz.b96e44f39554db63876cce58100b731845bdbadb228c5c58593e09849e2d5fa8
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://cdn.hdm1.net/beINAR2/tracks-v1a1/mono.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwMTg4.88a277973e9bb74cb67e26b70d3a170df41e8d16a749b8fdbd5eb28c5426f2af
+https://cdn.hdm1.net/beINAR2/tracks-v1a1/mono.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwMzQz.b96e44f39554db63876cce58100b731845bdbadb228c5c58593e09849e2d5fa8
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 Checked 3 source page(s); validated 3 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).
