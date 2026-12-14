@@ -226,7 +226,7 @@ export default {
     if (url.pathname.startsWith("/p/")) {
       return proxyResource(request, env, url.pathname.slice(3));
     }
-    const match = url.pathname.match(/^\/watch\/([a-z0-9_-]+)$/i);
+    const match = url.pathname.match(/^\/watch\/([a-z0-9_-]+)(?:\.m3u8)?$/i);
     if (!match) return response("Digi stream resolver. Use /watch/alfajr1 or /watch/bn1.", 404);
     const channel = CHANNELS[match[1].toLowerCase()];
     if (!channel) return response("Unknown channel.", 404);
