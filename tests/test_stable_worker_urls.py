@@ -30,8 +30,8 @@ https://cdnlivetv.tv/live/master.m3u8?token=secret2
             )
             for path in (smarters, vlc):
                 result = path.read_text(encoding="utf-8")
-                self.assertIn("https://digi-stream-resolver.example.workers.dev/watch/alfajr1", result)
-                self.assertIn("https://digi-stream-resolver.example.workers.dev/watch/bn1", result)
+                self.assertIn("https://digi-stream-resolver.mayaedawrd.workers.dev/watch/alfajr1.m3u8", result)
+                self.assertIn("https://digi-stream-resolver.mayaedawrd.workers.dev/watch/bn1.m3u8", result)
                 self.assertNotIn("secret", result)
                 self.assertNotIn("#EXTVLCOPT:http-referrer=", result)
                 self.assertNotIn("#EXTVLCOPT:http-user-agent=", result)
