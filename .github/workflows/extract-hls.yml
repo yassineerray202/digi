@@ -49,6 +49,9 @@ jobs:
       - name: Validate channel garden frontend
         run: python scripts/test_site.py
 
+      - name: Test stable stream resolver
+        run: node --test worker/test/worker.test.js
+
       - name: Check current links and schedule refresh
         id: precheck
         run: |
