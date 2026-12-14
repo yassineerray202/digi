@@ -456,7 +456,25 @@ def save_playlist_blocks(blocks):
                 smarters_channel = '#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²'
             elif "cdnlivetv.tv/secure/api/" in url.lower():
                 smarters_channel = '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
-            smarters_output.extend([smarters_channel, url])
+            smarters_output.append(smarters_channel)
+            # BN Sports 2 is served with hotlink protection: its captured HLS
+            # request requires the player-site Referer. Keep this header in the
+            # Smarters feed as well as the VLC feed, otherwise Smarters receives
+            # a blank/blocked response despite the manifest passing CI checks.
+            if "cdn.hdm1.net/beinar2/" in url.lower():
+                referrer_line = next(
+                    (line for line in normalized if line.startswith("#EXTVLCOPT:http-referrer=")),
+                    None,
+                )
+                user_agent_line = next(
+                    (line for line in normalized if line.startswith("#EXTVLCOPT:http-user-agent=")),
+                    None,
+                )
+                if referrer_line:
+                    smarters_output.append(referrer_line)
+                if user_agent_line:
+                    smarters_output.append(user_agent_line)
+            smarters_output.append(url)
 
     # Keep the public demo stream first on every generated playlist refresh.
     def is_demo(block):
