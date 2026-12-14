@@ -61,7 +61,17 @@ export function extractCandidates(text, baseUrl, env = {}) {
   return results;
 }
 
-async function resolveChannel(channel, env) {
+async function resolveChannel(channelId, channel, env) {
+  // Prefer the latest browser-captured URL published privately by the scheduled
+  // GitHub workflow. This supports players whose HLS URL only appears after JS runs.
+  if (env.STREAMS) {
+    const cached = await env.STREAMS.get(`source:${channelId}`);
+    if (cached) {
+      const source = JSON.parse(cached);
+      const target = assertAllowedUrl(source.url, env);
+      return { url: target.href, referer: source.referer || channel.referer };
+    }
+  }
   const page = assertAllowedUrl(channel.page, env);
   const response = await fetch(page.href, {
     headers: {
@@ -211,7 +221,7 @@ export default {
     const channel = CHANNELS[match[1].toLowerCase()];
     if (!channel) return response("Unknown channel.", 404);
     try {
-      const resolved = await resolveChannel(channel, env);
+      const resolved = await resolveChannel(match[1].toLowerCase(), channel, env);
       const target = assertAllowedUrl(resolved.url, env);
       const upstream = await fetch(target.href, {
         headers: { "User-Agent": USER_AGENT, "Referer": resolved.referer, "Accept": "*/*" },
