@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Replace volatile provider URLs with the verified Digi Worker endpoints."""
 from pathlib import Path
+import os
 
-# This hostname is taken from the successful Wrangler deployment output.
-BASE = "https://digi-stream-resolver.mayaedawrd.workers.dev"
+# Correct deployed Worker origin; allow an explicit Actions variable override.
+BASE = os.environ.get("DIGI_WORKER_BASE_URL", "https://digi-stream-resolver.mayaedawrd.workers.dev").strip().rstrip("/")
 CHANNELS = {
     "alfajr1": ("al fajr 1 hd", "/watch/alfajr1"),
     "bn1": ("bn sports 1 (ntv source)", "/watch/bn1"),
