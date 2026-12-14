@@ -457,27 +457,7 @@ def save_playlist_blocks(blocks):
             elif "cdnlivetv.tv/secure/api/" in url.lower():
                 smarters_channel = '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
             smarters_output.append(smarters_channel)
-            # Preserve actual player request headers for BN Sports 1 and 2.
-            referrer_line = next(
-                (line for line in normalized if line.startswith("#EXTVLCOPT:http-referrer=")),
-                None,
-            )
-            user_agent_line = next(
-                (line for line in normalized if line.startswith("#EXTVLCOPT:http-user-agent=")),
-                None,
-            )
-            if referrer_line:
-                referer = referrer_line.split("=", 1)[1].strip()
-                user_agent = (
-                    user_agent_line.split("=", 1)[1].strip()
-                    if user_agent_line else
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-                )
-                origin_parts = urlsplit(referer)
-                header_values = {"User-Agent": user_agent, "Referer": referer}
-                if origin_parts.scheme and origin_parts.netloc:
-                    header_values["Origin"] = origin_parts.scheme + "://" + origin_parts.netloc
-                smarters_output.append("#EXTHTTP:" + json.dumps(header_values, separators=(",", ":")))
+            # Smarters must receive clean EXTINF + URL pairs; it displays unknown tags as title text.
             smarters_output.append(url)
 
     # Keep the public demo stream first on every generated playlist refresh.
