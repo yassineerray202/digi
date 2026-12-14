@@ -9,9 +9,14 @@ const CHANNELS = {
     page: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
     referer: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
   },
+  "bn-sports-2": {
+    name: "BN Sports 2",
+    page: "https://livelive24.com/live24tv.html?id=beINAR2",
+    referer: "https://livelive24.com/live24tv.html?id=beINAR2",
+  },
 };
 
-const DEFAULT_ALLOWED_SUFFIXES = [".alfajertv.com", ".ntv.st", ".cdnlivetv.tv"];
+const DEFAULT_ALLOWED_SUFFIXES = [".alfajertv.com", ".ntv.st", ".cdnlivetv.tv", ".livelive24.com", ".vpplayer.tech"];
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const TOKEN_TTL_SECONDS = 2 * 60 * 60;
