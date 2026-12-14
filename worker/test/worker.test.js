@@ -67,7 +67,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
         put: async (key, value) => writes.push({ key, value }),
       },
     };
-    const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1"), env);
+    const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1.m3u8"), env);
     const body = await result.text();
     assert.equal(result.status, 200);
     assert.ok(body.includes("/p/"));
