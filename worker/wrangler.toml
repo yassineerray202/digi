@@ -9,4 +9,4 @@ id = "REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID"
 [vars]
 # Optional comma-separated exact hostnames or suffixes (prefix a suffix with a dot).
 # Defaults allow only *.alfajertv.com, *.ntv.st, and *.cdnlivetv.tv.
-ALLOWED_UPSTREAM_HOSTS = ".alfajertv.com,.ntv.st,.cdnlivetv.tv,.livelive24.com,.vpplayer.tech"
+ALLOWED_UPSTREAM_HOSTS = ".alfajertv.com,.ntv.st,.cdnlivetv.tv"
