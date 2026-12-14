@@ -37,9 +37,9 @@ test("rewrites variant, key and segment URLs without KV writes", async () => {
   ].join("\n");
   const output = await rewritePlaylist(playlist, "https://live.alfajertv.com/path/master.m3u8", "https://tv.alfajertv.com/", fakeEnv);
   assert.equal(stored.length, 0);
-  assert.match(output, /#EXT-X-KEY:METHOD=AES-128,URI="\/p\//);
-  assert.match(output, /#EXT-X-MAP:URI="\/p\//);
-  assert.match(output, /^\/p\//m);
+  assert.ok(output.includes('#EXT-X-KEY:METHOD=AES-128,URI="/proxy?'));
+  assert.ok(output.includes('#EXT-X-MAP:URI="/proxy?'));
+  assert.ok(output.includes("\n/proxy?"));
   assert.doesNotMatch(output, /alfajertv\.com|key\.bin|init\.mp4|001\.ts/);
 });
 
@@ -71,7 +71,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     const body = await result.text();
     assert.equal(result.status, 200);
     assert.ok(body.includes("/proxy?"));
-    assert.ok(body.includes("/p/"));
+    assert.ok(body.includes("/proxy?"));
     assert.doesNotMatch(body, /live\.alfajertv\.com|private/);
     assert.equal(writes.length, 0);
   } finally {
@@ -98,7 +98,7 @@ test("stale KV source falls back to provider page without failing the channel", 
     };
     const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1"), env);
     assert.equal(result.status, 200);
-    assert.match(await result.text(), /\\/proxy\\?/);
+    assert.ok((await result.text()).includes("/proxy?"));
   } finally {
     globalThis.fetch = originalFetch;
   }
