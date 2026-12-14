@@ -4,15 +4,15 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=eBaHazpTTPmZXCA1LEC_Og&expires=1797240356
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=wVRa8TA9KtDaMgVZCNp9oA&expires=1797240723
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDM4ODY2NDE6Y2RubGl2ZXR2LnR2OjRiNjRkNzFlMDc0MzEyMGMuYWE3MDQ3ZjkwYWFkNzhhMDY4ZmE2ZmFjNDA5YTdkM2U0MjM1NmJlODA5MDEwMzNiYWRlZmQ1M2I0NjlhYTgzNw
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDQyNTM1MTA6Y2RubGl2ZXR2LnR2OmVlNzYyOWY4YTlmM2YxMzMuNzJkZGU5NWZmZmU4Zjc0MzNjN2Y2OWUxNzA0NGI0Y2RiNTQ2YzQzOGVkZDlmZTczN2Y0ODkwZGUyNTE2YzU0MQ
 #EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
 #EXTVLCOPT:http-referrer=https://wideiptv.top/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5ODIx.c134e76ff94770d6acc52a61964c72fb7d3360d3a7abae3107549866cd1d8b8a
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwMTg4.88a277973e9bb74cb67e26b70d3a170df41e8d16a749b8fdbd5eb28c5426f2af
