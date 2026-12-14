@@ -4,15 +4,15 @@
 #EXTVLCOPT:http-referrer=https://wideiptv.top/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMxMTQ5.bfbbcda744822a460c55810a6a89a98ea0d5f30edfb264104247ad33b344c9c5
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjUxMjc4.0fdd4eeeb44813e42dc3d29a3615e458344763436b5530b12ee47202b1f319f6
 #EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tv.alfajertv.com/webos/?channel=fajer1-hd2","Origin":"https://tv.alfajertv.com"}
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=c5kItIfwuaBvALOciM-X9w&expires=1797241658
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=buAPNiWVD2PrUDxZO5qG1w&expires=1797261787
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDUyNzEwNzQ6Y2RubGl2ZXR2LnR2OmQ2MDI2MWQ4NmMwNzIzYjIuN2Y5MGVjNjlkY2RhMmI4M2MzZjgyNDA5MTNlMTEzYzM2ZDhlYmRhYzE5ZDY1YjMwZjc4YTdjOTU0NzQ0NTgxNw
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjUzOTk2NDA6Y2RubGl2ZXR2LnR2OjE0YWFmNWU4YzI5ZGNkNDMuM2QyNzBlZjhiYjhkNjk4YmRkMTYxMDdmM2U5N2E0ZTc0N2FkZWExNzI3MzM4NzNkMzQzZTMzN2VkOWNkMmZkZQ
