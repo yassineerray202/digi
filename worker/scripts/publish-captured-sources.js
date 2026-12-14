@@ -17,6 +17,30 @@ const pages = {
     source: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
     suffixes: [".ntv.st", ".cdnlivetv.tv"],
   },
+  live24_bein1: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
+  live24_bein2: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR2",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
+  live24_bein3: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR3",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
+  live24_bein4: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR4",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
+  live24_bein5: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR5",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
+  live24_bein6: {
+    source: "https://livelive24.com/live24tv.html?id=beINAR6",
+    suffixes: [".livelive24.com", ".vpplayer.tech"],
+  },
 };
 const captures = JSON.parse(fs.readFileSync(input, "utf8"));
 function allowed(url, suffixes) {
