@@ -1,10 +1,10 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=fkrVC-Hg8NfYPJHj1jCsvA&expires=1797241169
-#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDQ2OTg1MDg6Y2RubGl2ZXR2LnR2OjEyMGUwNWE3NDFhNTQ1ZmIuNTlmNmJkZmY5Y2Q2ODk3OTY4MDIzYTYzYjllOTkzMTk1ZDU1OTU1MjAzNDhhMDJiZjgyN2FjMjQwMmE5ODMyYQ
 #EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://wideiptv.top/","Origin":"https://wideiptv.top"}
 #EXTVLCOPT:http-referrer=https://wideiptv.top/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMwNjM0.0bea4ec5389c3ef5517a417f6b323b3a7528a05e1d7089f2d9c868d82c85c4d6
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjMxMDgy.19a8ad0b342522dc21e50ca87c0db674310ee19d14ad957f480d9fdcd15fab83
+#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=g_szsuqhEaN4fOKNTIZGnA&expires=1797241591
+#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDQ2OTg1MDg6Y2RubGl2ZXR2LnR2OjEyMGUwNWE3NDFhNTQ1ZmIuNTlmNmJkZmY5Y2Q2ODk3OTY4MDIzYTYzYjllOTkzMTk1ZDU1OTU1MjAzNDhhMDJiZjgyN2FjMjQwMmE5ODMyYQ
