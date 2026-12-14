@@ -13,13 +13,13 @@ This first resolver uses ordinary server-side HTTP fetch and HTML/JavaScript tex
 
 ## Deploy once
 
-1. Create a Cloudflare Worker named `digi-stream-resolver`.
-2. Create a Cloudflare KV namespace, then replace the placeholder `id` in `wrangler.toml` with its namespace ID.
-3. From this directory, run `npm install`, then `npm test`.
-4. Run `npx wrangler deploy` while authenticated to the Cloudflare account.
+1. In Cloudflare, create a KV namespace named `STREAMS`.
+2. Replace the placeholder `id` in `wrangler.toml` with that namespace ID.
+3. In GitHub repository Settings → Secrets and variables → Actions, add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The API token needs permission to edit Workers Scripts and Workers KV for this account.
+4. Open GitHub Actions → **Deploy Digi stream resolver** → **Run workflow**. The workflow runs the unit tests, installs Wrangler, and deploys the Worker.
 5. Test `https://YOUR-WORKER.workers.dev/health`, then test each `/watch/{channel}` URL in a player.
 
-No Render service is used. A custom domain is optional; the default `workers.dev` hostname can be used.
+You can also deploy manually from this directory with `npm install` and `npx wrangler deploy` after authenticating. No Render service is used. A custom domain is optional; the default `workers.dev` hostname can be used.
 
 ## Configure the playlist only after deployment
 
