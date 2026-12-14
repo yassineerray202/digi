@@ -45,7 +45,7 @@ for (const [id, config] of Object.entries(pages)) {
   }
   // The last unique HLS request is generally the most recently observed request
   // after player interaction; use it as the fresh source candidate.
-  const selected = matches[matches.length - 1];
+  const selected = matches.find(item => /playlist\\.m3u8(?:$|[?#])/i.test(item.url)) || matches[0];
   const value = JSON.stringify({
     url: selected.url,
     referer: selected.referer || config.source,
