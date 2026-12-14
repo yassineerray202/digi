@@ -15,6 +15,7 @@ const DEFAULT_ALLOWED_SUFFIXES = [".alfajertv.com", ".ntv.st", ".cdnlivetv.tv"];
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const TOKEN_TTL_SECONDS = 2 * 60 * 60;
+const DEFAULT_SOURCE_MAX_AGE_SECONDS = 10 * 60;
 
 function allowedHost(hostname, env) {
   const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
@@ -62,12 +63,20 @@ export function extractCandidates(text, baseUrl, env = {}) {
 }
 
 async function resolveChannel(channelId, channel, env) {
-  // Prefer the latest browser-captured URL published privately by the scheduled
-  // GitHub workflow. This supports players whose HLS URL only appears after JS runs.
   if (env.STREAMS) {
     const cached = await env.STREAMS.get(`source:${channelId}`);
     if (cached) {
       const source = JSON.parse(cached);
+      const publishedAt = Date.parse(source.publishedAt || source.capturedAt || "");
+      const maxAgeSeconds = Math.max(60, Number(env.SOURCE_MAX_AGE_SECONDS) || DEFAULT_SOURCE_MAX_AGE_SECONDS);
+      const ageSeconds = Number.isFinite(publishedAt) ? (Date.now() - publishedAt) / 1000 : Infinity;
+      if (ageSeconds < 0 || ageSeconds > maxAgeSeconds) {
+        const ageLabel = Number.isFinite(ageSeconds) ? `${Math.floor(ageSeconds)}s` : "unknown";
+        const error = new Error(`Cached source is stale (age ${ageLabel}; limit ${maxAgeSeconds}s). Waiting for a fresh verified capture.`);
+        error.status = 502;
+        error.sourceAgeSeconds = ageSeconds;
+        throw error;
+      }
       const target = assertAllowedUrl(source.url, env);
       return { url: target.href, referer: source.referer || channel.referer };
     }
@@ -238,7 +247,13 @@ export default {
       const rewritten = await rewritePlaylist(body, upstream.url || target.href, resolved.referer, env);
       return response(rewritten, 200, { "Content-Type": "application/vnd.apple.mpegurl" });
     } catch (error) {
-      return response(String(error.message || error).slice(0, 300), 503, { "Content-Type": "text/plain; charset=utf-8" });
+      const status = Number(error.status) || 503;
+      const headers = { "Content-Type": "text/plain; charset=utf-8" };
+      if (status === 502 && Number.isFinite(error.sourceAgeSeconds)) {
+        headers["X-Digi-Source-Status"] = "stale";
+        headers["X-Digi-Source-Age-Seconds"] = String(Math.floor(error.sourceAgeSeconds));
+      }
+      return response(String(error.message || error).slice(0, 300), status, headers);
     }
   },
 };
