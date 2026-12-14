@@ -64,21 +64,28 @@ export function extractCandidates(text, baseUrl, env = {}) {
 
 async function resolveChannel(channelId, channel, env) {
   if (env.STREAMS) {
-    const cached = await env.STREAMS.get(`source:${channelId}`);
+    let cached = null;
+    try {
+      cached = await env.STREAMS.get(`source:${channelId}`);
+    } catch (error) {
+      // Free-tier KV throttling must not take down channels that can still
+      // resolve directly from their provider page.
+      console.warn("KV source lookup failed; attempting provider-page fallback:", String(error?.message || error));
+    }
     if (cached) {
-      const source = JSON.parse(cached);
-      const publishedAt = Date.parse(source.publishedAt || source.capturedAt || "");
-      const maxAgeSeconds = Math.max(60, Number(env.SOURCE_MAX_AGE_SECONDS) || DEFAULT_SOURCE_MAX_AGE_SECONDS);
-      const ageSeconds = Number.isFinite(publishedAt) ? (Date.now() - publishedAt) / 1000 : Infinity;
-      if (ageSeconds < 0 || ageSeconds > maxAgeSeconds) {
-        const ageLabel = Number.isFinite(ageSeconds) ? `${Math.floor(ageSeconds)}s` : "unknown";
-        const error = new Error(`Cached source is stale (age ${ageLabel}; limit ${maxAgeSeconds}s). Waiting for a fresh verified capture.`);
-        error.status = 502;
-        error.sourceAgeSeconds = ageSeconds;
-        throw error;
+      try {
+        const source = JSON.parse(cached);
+        const publishedAt = Date.parse(source.publishedAt || source.capturedAt || "");
+        const maxAgeSeconds = Math.max(60, Number(env.SOURCE_MAX_AGE_SECONDS) || DEFAULT_SOURCE_MAX_AGE_SECONDS);
+        const ageSeconds = Number.isFinite(publishedAt) ? (Date.now() - publishedAt) / 1000 : Infinity;
+        if (ageSeconds >= 0 && ageSeconds <= maxAgeSeconds) {
+          const target = assertAllowedUrl(source.url, env);
+          return { url: target.href, referer: source.referer || channel.referer };
+        }
+        console.warn("KV source is stale; attempting provider-page fallback.");
+      } catch (error) {
+        console.warn("KV source is invalid; attempting provider-page fallback:", String(error?.message || error));
       }
-      const target = assertAllowedUrl(source.url, env);
-      return { url: target.href, referer: source.referer || channel.referer };
     }
   }
   const page = assertAllowedUrl(channel.page, env);
