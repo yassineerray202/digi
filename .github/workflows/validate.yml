@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Test stable stream resolver
+        run: node --test worker/test/worker.test.js
       - name: Extract browser script
         run: node -e "const fs=require('fs'); const m=fs.readFileSync('index.html','utf8').match(/<script>([\\s\\S]*?)<\\/script>/i); if(!m) throw new Error('Inline browser script not found'); fs.writeFileSync('/tmp/digi-inline.js',m[1]);"
       - name: Check browser JavaScript syntax
