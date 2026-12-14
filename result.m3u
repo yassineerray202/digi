@@ -4,9 +4,94 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=AwOxLl1V52uB82zqsiGonQ&expires=1797263229
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=O7_WYhm6ENfY8LD-3FzXDw&expires=1797263738
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjY4NDIwNzg6Y2RubGl2ZXR2LnR2OjQxOTNiOGVlMWQxY2ZjZTguMTY5M2Y1YzQ3YmJkMzE2YTJhY2Y2NGUxYmZkNzJkNDJlODVjOGE4YmM3MTI5NTk0OTg2MmZkY2E3NzViYWJkMA
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNjczMjg3NzU6Y2RubGl2ZXR2LnR2OjMyY2FhZTE3NTY4ZWJmZTAuYzI0MmMyNGEzMjE3MjZkMzVjMGFhZGU0YjIyNGY5NWIzM2FiY2QzMzUzOWY4MTkyYzViYTBhNjZlYTAwYWU5ZA
+#EXTINF:-1 tvg-id="ic_918452484505464832" tvg-name="Obolon-Brovar Kiev vs Epitsentr Dunaivtsi" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Obolon-Brovar Kiev vs Epitsentr Dunaivtsi | Ukrainian Premier League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/202_5765893_1.m3u8?txSecret=13880ec48d1ac9a7c9b453aeafbfdcc3&txTime=6B2519A1
+#EXTINF:-1 tvg-id="ic_918839114118590464" tvg-name="Al Tai vs Al Najma(KSA)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Tai vs Al Najma(KSA) | Saudi Arabia Division 1
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/202_5761905_1.m3u8?txSecret=520044a03e9b41a55dcf78797b5f0394&txTime=6B252685
+#EXTINF:-1 tvg-id="ic_919254325883432960" tvg-name="Al-Saqer vs Al-Zlfe" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al-Saqer vs Al-Zlfe | Saudi Arabia Division 1
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/202_5762029_1.m3u8?txSecret=f564c310e60b535e3ac7fded50ad5d0a&txTime=6B252559
+#EXTINF:-1 tvg-id="ic_918523143386394624" tvg-name="FC Ararat-Armenia vs Ararat" tvg-logo="https://livelive24.com/fav.png" group-title="Football",FC Ararat-Armenia vs Ararat | Armenia Premier League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/sd-6MweLB8GGxvPAAos4r.m3u8?txSecret=63056b7526bff88193bce5c0c3119baa&txTime=6B2511A9
+#EXTINF:-1 tvg-id="ic_918425091908636672" tvg-name="Persib Bandung vs PSS Sleman" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persib Bandung vs PSS Sleman | Indonesia Liga 1
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/sd-6MxiKavokQ3iTsN6HC.m3u8?txSecret=0d77b195358fa9db20eaf9e92b850fcc&txTime=6B252559
+#EXTINF:-1 tvg-id="ic_918839669612150784" tvg-name="Persik Kediri vs Persijap Jepara" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persik Kediri vs Persijap Jepara | Indonesia Liga 1
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/sd-6MxiKavokMrEbPYB8J.m3u8?txSecret=d8e95f4fd2a87140c05d5234ed2c3874&txTime=6B252211
+#EXTINF:-1 tvg-id="ic_919884583263301632" tvg-name="Tripoli AC vs Al Nejmeh" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Tripoli AC vs Al Nejmeh | Lebanon Division 1
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/202_5869299_1.m3u8?txSecret=5cb31113b49162db9cd09074925a3d2d&txTime=6B25242D
+#EXTINF:-1 tvg-id="ic_919914477712125952" tvg-name="Jilin vs Zhejiang Dongyang Lions" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Jilin vs Zhejiang Dongyang Lions | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820393_1.m3u8?txSecret=55ac6bc068bdad1b27d0a6347f0af6c7&txTime=6B251B09
+#EXTINF:-1 tvg-id="ic_919914477959577600" tvg-name="Guandong Southern Tigers vs Sichuan" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Guandong Southern Tigers vs Sichuan | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820392_1.m3u8?txSecret=d7dbff014c5ac2205a5f0366cc35ce16&txTime=6B251875
+#EXTINF:-1 tvg-id="ic_919914478362193920" tvg-name="Guangzhou L.L. vs Beijing Fly Dragon" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Guangzhou L.L. vs Beijing Fly Dragon | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820391_1.m3u8?txSecret=3514fd8c6ae162718be1167985bb270a&txTime=6B251929
+#EXTINF:-1 tvg-id="ic_919914478773235712" tvg-name="liaoning vs Tianjin Rong Gang" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",liaoning vs Tianjin Rong Gang | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820394_1.m3u8?txSecret=1ff711046f078d13ceb55c95c603075d&txTime=6B2519DD
+#EXTINF:-1 tvg-id="ic_919914479033319424" tvg-name="Jiangsu Dragons vs Zhejiang Golden Bulls" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Jiangsu Dragons vs Zhejiang Golden Bulls | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820396_1.m3u8?txSecret=b739b5b4ff4c3021ccd5053fa7a9c6a8&txTime=6B251A19
+#EXTINF:-1 tvg-id="ic_919932967881867264" tvg-name="Beijing Shougang vs Fujian, Hongkong" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Beijing Shougang vs Fujian, Hongkong | China CBA
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5820395_1.m3u8?txSecret=4e240a42302559abf197de19f18e7071&txTime=6B251A19
+#EXTINF:-1 tvg-id="ic_919966831236902912" tvg-name="Guizhou Menglong vs Shandong Honey Badger" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Guizhou Menglong vs Shandong Honey Badger | China National Basketball League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_6059975_1.m3u8?txSecret=bd29e4ef2b31c32a79e5cff22d89f06c&txTime=6B2517C1
+#EXTINF:-1 tvg-id="ic_920204470699454464" tvg-name="Sibirtelekom-Lokomotiv vs Rusichi Kursk" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Sibirtelekom-Lokomotiv vs Rusichi Kursk | Russia Basketball Super League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/sd-6wXrYd64YHsfGe9e3p.m3u8?txSecret=10de2957055c3c8c2d315b0589b1abf2&txTime=6B24E4A9
+#EXTINF:-1 tvg-id="ic_920204470590468096" tvg-name="Altay Basket Barnaul vs Desna Bryansk" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Altay Basket Barnaul vs Desna Bryansk | Russia Basketball Super League
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/201_5783900_1.m3u8?txSecret=48312f729dd697de8269f6ae634905cb&txTime=6B252031
+#EXTINF:-1 tvg-id="ic_919754778744320000" tvg-name="Jenny Lim vs Lucrezia Stefanini" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Jenny Lim vs Lucrezia Stefanini | WTA Limoges
+#Digi-Source:live-events-feed
+#EXTVLCOPT:http-referrer=https://kzd1101pc.8l6iel.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://pulltx.klmysrmyy.com/live/sd-6SmqcEuWqLCef6N7ZQ.m3u8?txSecret=58dd27fb6eb43920114d9d03c7d6e8b8&txTime=6B25242D
