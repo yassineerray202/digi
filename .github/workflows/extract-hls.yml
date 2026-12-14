@@ -67,7 +67,7 @@ jobs:
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
         run: |
-          npm install --no-save playwright wrangler
+          npm install --no-save playwright
           npx playwright install chromium
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             printf '%s\n' "$PAGE_URL_INPUT" > browser-request.txt
@@ -107,6 +107,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No playlist or report changes to save."
           else
-            git commit -m "Automatic five-minute channel refresh and health check"
-            git push
+            git commit -m "Automatic ten-minute direct HLS link refresh"
+            git pull --rebase origin main\n            git push
           fi
