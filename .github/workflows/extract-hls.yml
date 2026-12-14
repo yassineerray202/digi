@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/extract-hls.yml
       - extraction-request.txt
+      - channels.json
+      - scripts/generate_configured_playlists.py
       - scripts/extract_hls.py
       - scripts/capture_hls.js
       - scripts/browser_extract.js
@@ -115,6 +117,9 @@ jobs:
       - name: Refresh DaddyLive channels using configured player sources
         if: steps.precheck.outputs.refresh == 'true'
         run: python scripts/resolve_daddylive.py
+
+      - name: Generate Smarters and VLC playlists from every configured channel
+        run: python scripts/generate_configured_playlists.py
 
       - name: Replace volatile channel URLs with stable Digi Worker endpoints
         if: vars.DIGI_WORKER_BASE_URL != ''
