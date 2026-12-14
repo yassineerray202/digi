@@ -52,7 +52,7 @@ test("rejects a manifest URI outside the allowlist", async () => {
 test("stable watch endpoint uses latest private KV source without exposing it", async () => {
   const writes = [];
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () => new Response("#EXTM3U\\n#EXTINF:6,\\nsegment.ts\\n", {
+  globalThis.fetch = async () => new Response("#EXTM3U\n#EXTINF:6,\nsegment.ts\n", {
     status: 200,
     headers: { "Content-Type": "application/vnd.apple.mpegurl" },
   });
@@ -71,7 +71,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     assert.equal(result.status, 200);
     assert.match(body, /^#EXTM3U/);
     assert.match(body, /\\/p\\//);
-    assert.doesNotMatch(body, /live\\.alfajertv\\.com|private/);
+    assert.doesNotMatch(body, /live\.alfajertv\.com|private/);
     assert.equal(writes.length, 1);
   } finally {
     globalThis.fetch = originalFetch;
