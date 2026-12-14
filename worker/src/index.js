@@ -101,13 +101,10 @@ async function resolveChannel(channelId, channel, env) {
   return { url: candidates[0], referer: channel.referer };
 }
 
-async function saveProxyTarget(env, url, referer) {
-  if (!env.STREAMS) throw new Error("Missing Cloudflare KV binding STREAMS.");
-  const id = crypto.randomUUID().replace(/-/g, "");
-  await env.STREAMS.put(id, JSON.stringify({ url, referer }), {
-    expirationTtl: TOKEN_TTL_SECONDS,
-  });
-  return `/p/${id}`;
+function saveProxyTarget(_env, url, referer) {
+  // Stateless proxy URLs avoid one KV write for every HLS segment/key/variant.
+  const params = new URLSearchParams({ url, referer: referer || "" });
+  return `/proxy?${params.toString()}`;
 }
 
 async function rewritePlaylist(text, baseUrl, referer, env) {
@@ -120,7 +117,7 @@ async function rewritePlaylist(text, baseUrl, referer, env) {
       output.push(rewritten);
     } else {
       const absolute = new URL(line.trim(), baseUrl).href;
-      output.push(await saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer));
+      output.push(saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer));
     }
   }
   return output.join("\n");
@@ -133,7 +130,7 @@ async function replaceUriAttributes(line, baseUrl, referer, env) {
   for (const match of line.matchAll(pattern)) {
     const raw = match[1];
     const absolute = new URL(raw, baseUrl).href;
-    const proxied = await saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer);
+    const proxied = saveProxyTarget(env, assertAllowedUrl(absolute, env).href, referer);
     result += line.slice(cursor, match.index) + `URI="${proxied}"`;
     cursor = match.index + match[0].length;
   }
@@ -161,12 +158,20 @@ function response(body, status = 200, headers = {}) {
 }
 
 async function proxyResource(request, env, id) {
-  if (!env.STREAMS) return response("KV binding STREAMS is not configured.", 503);
-  const saved = await env.STREAMS.get(id);
-  if (!saved) return response("Stream reference expired. Reopen the channel to resolve a fresh stream.", 410);
   let target;
   try {
-    target = JSON.parse(saved);
+    if (id === "stateless") {
+      const url = new URL(request.url);
+      const upstreamUrl = url.searchParams.get("url");
+      if (!upstreamUrl) return response("Missing upstream URL.", 400);
+      target = { url: upstreamUrl, referer: url.searchParams.get("referer") || "" };
+    } else {
+      // Backward compatibility for old /p/{KV-id} links; new manifests never create them.
+      if (!env.STREAMS) return response("KV binding STREAMS is not configured.", 503);
+      const saved = await env.STREAMS.get(id);
+      if (!saved) return response("Legacy stream reference expired. Reload the channel to resolve a fresh stream.", 410);
+      target = JSON.parse(saved);
+    }
     assertAllowedUrl(target.url, env);
   } catch {
     return response("Invalid or disallowed stream reference.", 400);
