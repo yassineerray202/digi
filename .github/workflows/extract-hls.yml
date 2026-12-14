@@ -103,6 +103,12 @@ jobs:
             echo "No playlist or report changes to save."
           else
             git commit -m "Automatic ten-minute direct HLS link refresh"
-            git pull --rebase origin main
+            # Browser captures and request lists are temporary runtime files.
+            # Remove them before rebasing so they cannot block the push.
+            rm -f browser-hls.json extraction-request.txt browser-request.txt
+            git reset --hard HEAD
+            git clean -fd
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
