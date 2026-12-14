@@ -143,8 +143,8 @@ async function replaceUriAttributes(line, baseUrl, referer, env) {
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-    "Access-Control-Allow-Headers": "Range, Origin, Accept, Content-Type",
+    "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Range, Origin, Accept, Content-Type, Authorization, X-GitHub-Api-Version",
     "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges",
   };
 }
@@ -213,10 +213,40 @@ async function proxyResource(request, env, id) {
   return response(request.method === "HEAD" ? null : upstream.body, upstream.status, Object.fromEntries(headersOut));
 }
 
+const GITHUB_DEVICE_CLIENT_ID = "Ov23lisO609yh9ZSUnK2";
+
+async function githubDeviceFlow(request, endpoint) {
+  if (request.method !== "POST") return response("Method not allowed.", 405);
+  let input;
+  try { input = await request.json(); } catch { return response("Invalid JSON body.", 400); }
+  const fields = new URLSearchParams();
+  fields.set("client_id", GITHUB_DEVICE_CLIENT_ID);
+  if (endpoint === "code") {
+    fields.set("scope", "public_repo workflow");
+  } else {
+    for (const key of ["device_code", "grant_type"]) {
+      if (typeof input[key] !== "string" || !input[key]) return response("Missing " + key + ".", 400);
+      fields.set(key, input[key]);
+    }
+  }
+  const upstream = await fetch(endpoint === "code"
+    ? "https://github.com/login/device/code"
+    : "https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+      body: fields.toString(),
+      signal: AbortSignal.timeout(15000),
+    });
+  const body = await upstream.text();
+  return response(body, upstream.status, { "Content-Type": "application/json; charset=utf-8" });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return response(null, 204);
+    if (url.pathname === "/oauth/device/code") return githubDeviceFlow(request, "code");
+    if (url.pathname === "/oauth/device/token") return githubDeviceFlow(request, "token");
     if (!["GET", "HEAD"].includes(request.method)) return response("Method not allowed.", 405);
     if (url.pathname === "/health") {
       return response(JSON.stringify({ ok: true, service: "digi-stream-resolver", channels: Object.keys(CHANNELS) }), 200, {
