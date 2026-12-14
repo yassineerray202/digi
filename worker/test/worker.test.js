@@ -78,3 +78,30 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     globalThis.fetch = originalFetch;
   }
 });
+test("stale or undated cached source fails closed with an explicit stale header", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("#EXTM3U\\n#EXTINF:6,\\nsegment.ts\\n", {
+    status: 200,
+    headers: { "Content-Type": "application/vnd.apple.mpegurl" },
+  });
+  try {
+    const env = {
+      ...envForWorker,
+      STREAMS: {
+        get: async () => JSON.stringify({
+          url: "https://live.alfajertv.com/hls/master.m3u8?token=private",
+          referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+          publishedAt: "2020-01-01T00:00:00.000Z",
+        }),
+        put: async () => {},
+      },
+    };
+    const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1"), env);
+    assert.equal(result.status, 502);
+    assert.equal(result.headers.get("X-Digi-Source-Status"), "stale");
+    assert.ok(Number(result.headers.get("X-Digi-Source-Age-Seconds")) > 600);
+    assert.match(await result.text(), /Cached source is stale/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
