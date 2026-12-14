@@ -318,7 +318,7 @@ def parse_m3u_blocks(content):
     return blocks
 
 
-def previous_blocks_for_source(source, blocks):
+def previous_blocks_for_source(source, blocks, channel_name=None):
     """Find the last known playlist items belonging to a source page."""
     lower = source.lower()
     if "stream-91.php" in lower:
@@ -335,11 +335,19 @@ def previous_blocks_for_source(source, blocks):
         live_id = parse_qs(urlsplit(source).query).get("live", [""])[0]
         marker = f"alwan sports {live_id}"
     else:
-        return []
-    return [
-        index for index, block in enumerate(blocks)
-        if marker in "\n".join(block).lower()
-    ]
+        marker = None
+    matches = []
+    for index, block in enumerate(blocks):
+        block_text = "\n".join(block).lower()
+        if marker and marker in block_text:
+            matches.append(index)
+            continue
+        if channel_name:
+            extinf = next((line for line in block if line.startswith("#EXTINF:")), "")
+            label = extinf.split(",", 1)[-1].strip().lower()
+            if label == channel_name.strip().lower():
+                matches.append(index)
+    return matches
 
 
 def playlist_block(url, referer, label, group=None):
@@ -511,7 +519,7 @@ def main():
             if ok:
                 valid.append((url, referer))
 
-        matched_indices = previous_blocks_for_source(source, previous_blocks)
+        matched_indices = previous_blocks_for_source(source, previous_blocks, channel_name)
         used_previous.update(matched_indices)
 
         if valid:
