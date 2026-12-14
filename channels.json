@@ -1,5 +1,5 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-14T05:25:23.562Z",
   "channels": [
     {
       "id": "alfajr1",
@@ -7,7 +7,9 @@
       "group": "LIVE TV",
       "source": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
       "referer": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
-      "allowed_hosts": [".alfajertv.com"]
+      "allowed_hosts": [
+        ".alfajertv.com"
+      ]
     },
     {
       "id": "bn1",
@@ -15,7 +17,20 @@
       "group": "Sports",
       "source": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
       "referer": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
-      "allowed_hosts": [".ntv.st", ".cdnlivetv.tv"]
+      "allowed_hosts": [
+        ".ntv.st",
+        ".cdnlivetv.tv"
+      ]
+    },
+    {
+      "id": "bn-sports-2",
+      "name": "BN Sports 2",
+      "group": "Sports",
+      "source": "https://livelive24.com/live24tv.html?id=beINAR2",
+      "referer": "https://livelive24.com/live24tv.html?id=beINAR2",
+      "allowed_hosts": [
+        "livelive24.com"
+      ]
     }
   ]
 }
