@@ -13,6 +13,14 @@ The GitHub Actions workflow refreshes the configured source pages every **5 minu
 
 The refresh also runs after changes to the source list or extractor scripts. A failed scheduled run is retried at the next scheduled interval; a refresh does not intentionally publish a newly captured URL unless its HLS manifest and a media segment pass validation.
 
+## Channel Garden website
+
+The GitHub Pages site at https://yassineerray202.github.io/digi/ provides a browser-based channel library and player. It reads every channel in `smarters.m3u`, groups entries by `group-title`, supports search and category filtering, and lets you import an M3U file or try a remote M3U URL (if its host permits browser CORS access). You can select channels and export a smaller M3U file locally.
+
+The website is static. Imported files and selected-channel exports stay in the browser; they are not uploaded or saved back to this repository. Browser playback also depends on provider CORS and stream compatibility.
+
+**Stable playlist address is not the same as stable channel playback.** The Smarters URL stays fixed, but the channel URLs inside it can still expire. GitHub Pages cannot run a live `/watch/{channel}` resolver or proxy video requests. A permanent per-channel URL requires an always-on server-side resolver/proxy or a provider-supported stable URL. The existing GitHub Actions workflow refreshes direct URLs periodically; it does not turn them into permanent stream URLs.
+
 ## Playlist links
 
 IPTV Smarters:
