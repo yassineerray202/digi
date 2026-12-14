@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { allowedHost, extractCandidates, rewritePlaylist } from "../src/index.js";
 
-const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv,.livelive24.com,.vpplayer.tech" };
+const env = { ALLOWED_UPSTREAM_HOSTS: ".alfajertv.com,.ntv.st,.cdnlivetv.tv" };
 const envForWorker = env;
 
 test("allowlist accepts provider subdomains and rejects lookalikes", () => {
@@ -10,8 +10,6 @@ test("allowlist accepts provider subdomains and rejects lookalikes", () => {
   assert.equal(allowedHost("cdnlivetv.tv", env), true);
   assert.equal(allowedHost("alfajertv.com.evil.test", env), false);
   assert.equal(allowedHost("example.com", env), false);
-  assert.equal(allowedHost("cdn.vpplayer.tech", env), true);
-  assert.equal(allowedHost("livelive24.com", env), true);
 });
 
 test("extracts only allowlisted HLS URLs and decodes escaped separators", () => {
