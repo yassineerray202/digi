@@ -22,7 +22,7 @@ test("extracts only allowlisted HLS URLs and decodes escaped separators", () => 
   assert.match(found[0], /^https:\/\/live\.alfajertv\.com\/hls\/index\.m3u8\?token=abc&x=1$/);
 });
 
-test("rewrites variant, key and segment URLs to opaque proxy references", async () => {
+test("rewrites variant, key and segment URLs without KV writes", async () => {
   const stored = [];
   const fakeEnv = {
     ...env,
@@ -36,7 +36,7 @@ test("rewrites variant, key and segment URLs to opaque proxy references", async 
     "segments/001.ts",
   ].join("\n");
   const output = await rewritePlaylist(playlist, "https://live.alfajertv.com/path/master.m3u8", "https://tv.alfajertv.com/", fakeEnv);
-  assert.equal(stored.length, 3);
+  assert.equal(stored.length, 0);
   assert.match(output, /#EXT-X-KEY:METHOD=AES-128,URI="\/p\//);
   assert.match(output, /#EXT-X-MAP:URI="\/p\//);
   assert.match(output, /^\/p\//m);
@@ -70,7 +70,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1.m3u8"), env);
     const body = await result.text();
     assert.equal(result.status, 200);
-    assert.ok(body.includes("/p/"));
+    assert.ok(body.includes("/proxy?"));
     assert.ok(body.includes("/p/"));
     assert.doesNotMatch(body, /live\.alfajertv\.com|private/);
     assert.equal(writes.length, 0);
@@ -78,7 +78,7 @@ test("stable watch endpoint uses latest private KV source without exposing it", 
     globalThis.fetch = originalFetch;
   }
 });
-test("stale or undated cached source fails closed with an explicit stale header", async () => {
+test("stale KV source falls back to provider page without failing the channel", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response("#EXTM3U\\n#EXTINF:6,\\nsegment.ts\\n", {
     status: 200,
@@ -93,14 +93,12 @@ test("stale or undated cached source fails closed with an explicit stale header"
           referer: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
           publishedAt: "2020-01-01T00:00:00.000Z",
         }),
-        put: async () => {},
+        put: async () => { throw new Error("KV writes must not be used for HLS segments"); },
       },
     };
     const result = await worker.fetch(new Request("https://digi.example/watch/alfajr1"), env);
-    assert.equal(result.status, 502);
-    assert.equal(result.headers.get("X-Digi-Source-Status"), "stale");
-    assert.ok(Number(result.headers.get("X-Digi-Source-Age-Seconds")) > 600);
-    assert.match(await result.text(), /Cached source is stale/);
+    assert.equal(result.status, 200);
+    assert.match(await result.text(), /\\/proxy\\?/);
   } finally {
     globalThis.fetch = originalFetch;
   }
