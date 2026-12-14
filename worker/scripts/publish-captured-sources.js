@@ -12,7 +12,6 @@ const pages = {
   alfajr1: {
     source: "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
     suffixes: [".alfajertv.com"],
-    refererNeedle: "channel=fajer1-hd2",
   },
   bn1: {
     source: "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
@@ -100,8 +99,23 @@ let published = 0;
 const failures = [];
 for (const [id, config] of Object.entries(pages)) {
   const channelCaptures = captures.filter(item => item.source === config.source && typeof item.url === "string");
-  const matches = channelCaptures.filter(item => allowed(item.url, config.suffixes) &&
-    (!config.refererNeedle || String(item.referer || "").toLowerCase().includes(config.refererNeedle)));
+  // A player iframe or redirect can change the Referer from the original
+  // channel URL. Captures are already associated with this exact source page;
+  // enforce the provider host and .m3u8 path instead of matching query text.
+  const matches = channelCaptures.filter(item => allowed(item.url, config.suffixes));
+  for (const item of channelCaptures) {
+    if (!allowed(item.url, config.suffixes)) {
+      let reason = "invalid URL";
+      try {
+        const parsed = new URL(item.url);
+        if (!["http:", "https:"].includes(parsed.protocol)) reason = `unsupported protocol ${parsed.protocol}`;
+        else if (parsed.username || parsed.password) reason = "URL contains embedded credentials";
+        else if (!parsed.pathname.toLowerCase().endsWith(".m3u8")) reason = `path is not .m3u8 (${parsed.pathname.slice(-60)})`;
+        else reason = `host ${parsed.hostname} is not in ${config.suffixes.join(",")}`;
+      } catch {}
+      console.error(`IGNORED ${id}: ${reason}; candidate=${safeUrl(item.url)}`);
+    }
+  }
   if (!matches.length) {
     const reason = channelCaptures.length
       ? "captured URLs failed host/path/referer eligibility checks"
