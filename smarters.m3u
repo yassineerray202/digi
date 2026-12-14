@@ -1,7 +1,7 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
-https://digi-stream-resolver.mayaedawrd.workers.dev/watch/alfajr1.m3u8
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=jsb3TNS6FEvmNJZsoRCs9A&expires=1797236213
 #EXTINF:-1 tvg-name="BN Sports 1 (NTV source)" group-title="Sports",BN Sports 1 (NTV source)
-https://digi-stream-resolver.mayaedawrd.workers.dev/watch/bn1.m3u8
-#EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
-https://digi-stream-resolver.mayaedawrd.workers.dev/watch/bn-sports-2.m3u8
+#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyMzk3NzUxNzc6Y2RubGl2ZXR2LnR2OmNjOTBjZWQwZjcwZmIzMDQuNDZkYjQ3MWI4N2ZhNTIxYWExMmY3Mzk3Mjg5ZGYzMzNhMGU3MTUwZDMyNzI1NzM5M2MzOTg0M2NiNzcxNjYyOQ
