@@ -29,7 +29,8 @@
       "source": "https://livelive24.com/live24tv.html?id=beINAR2",
       "referer": "https://livelive24.com/live24tv.html?id=beINAR2",
       "allowed_hosts": [
-        "livelive24.com"
+        ".livelive24.com",
+        ".vpplayer.tech"
       ]
     }
   ]
