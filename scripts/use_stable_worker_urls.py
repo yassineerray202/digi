@@ -13,8 +13,8 @@ if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragm
     raise SystemExit("DIGI_WORKER_BASE_URL must be an HTTPS origin/base URL without query or fragment.")
 
 CHANNELS = {
-    "alfajr1": ("al fajr 1 hd", "/watch/alfajr1"),
-    "bn1": ("bn sports 1 (ntv source)", "/watch/bn1"),
+    "alfajr1": ("al fajr 1 hd", "/watch/alfajr1.m3u8"),
+    "bn1": ("bn sports 1 (ntv source)", "/watch/bn1.m3u8"),
 }
 
 def rewrite(path):
