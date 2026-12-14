@@ -5,3 +5,21 @@ https://digi-stream-resolver.mayaedawrd.workers.dev/watch/alfajr1.m3u8
 #EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
 #EXTVLCOPT:network-caching=5000
 https://digi-stream-resolver.mayaedawrd.workers.dev/watch/bn1.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 1 (Live 24 source)" group-title="Sports",beIN Sports 1 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein1.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 2 (Live 24 source)" group-title="Sports",beIN Sports 2 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein2.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 3 (Live 24 source)" group-title="Sports",beIN Sports 3 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein3.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 4 (Live 24 source)" group-title="Sports",beIN Sports 4 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein4.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 5 (Live 24 source)" group-title="Sports",beIN Sports 5 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein5.m3u8
+#EXTINF:-1 tvg-name="beIN Sports 6 (Live 24 source)" group-title="Sports",beIN Sports 6 (Live 24 source)
+#EXTVLCOPT:network-caching=5000
+https://digi-stream-resolver.mayaedawrd.workers.dev/watch/live24_bein6.m3u8
