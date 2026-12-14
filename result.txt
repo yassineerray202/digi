@@ -1,13 +1,21 @@
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 Found 1 HLS candidate(s) using page HTML/iframe scan.
 Published 1 validated link(s).
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=jsb3TNS6FEvmNJZsoRCs9A&expires=1797236213
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=tr0yny4GV2hUghzRUCWHJg&expires=1797239766
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
 https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 Found 1 HLS candidate(s) using browser network capture.
 Published 1 validated link(s).
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyMzk3NzUxNzc6Y2RubGl2ZXR2LnR2OmNjOTBjZWQwZjcwZmIzMDQuNDZkYjQ3MWI4N2ZhNTIxYWExMmY3Mzk3Mjg5ZGYzMzNhMGU3MTUwZDMyNzI1NzM5M2MzOTg0M2NiNzcxNjYyOQ
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDMyOTUyMTU6Y2RubGl2ZXR2LnR2OmE0ZTFjZDQ4ZjVjOGU4MzAuYzFlZWQyZTY1ODI1OTM0NTA4NjgyY2ViYjc1NWU4MzA5MmI2NTgzZDVkOWUzZmIzNzhkN2I4MmIxYjc0N2Y5MA
   Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
 
-Checked 2 source page(s); validated 2 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).
+https://livelive24.com/live24tv.html?id=beINAR2
+Found 2 HLS candidate(s) using browser network capture.
+Published 1 validated link(s).
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5MjMw.466e57428a547e9e009ffe03cd14ffca55e23ad9151d817beaecedf0e74ea540
+  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+https://cdn.hdm1.net/beINAR2/tracks-v1a1/mono.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5MjMw.466e57428a547e9e009ffe03cd14ffca55e23ad9151d817beaecedf0e74ea540
+  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+
+Checked 3 source page(s); validated 3 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).

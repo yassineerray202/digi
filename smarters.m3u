@@ -1,7 +1,7 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=jsb3TNS6FEvmNJZsoRCs9A&expires=1797236213
-#EXTINF:-1 tvg-name="BN Sports 1 (NTV source)" group-title="Sports",BN Sports 1 (NTV source)
-#EXTVLCOPT:http-referrer=https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyMzk3NzUxNzc6Y2RubGl2ZXR2LnR2OmNjOTBjZWQwZjcwZmIzMDQuNDZkYjQ3MWI4N2ZhNTIxYWExMmY3Mzk3Mjg5ZGYzMzNhMGU3MTUwZDMyNzI1NzM5M2MzOTg0M2NiNzcxNjYyOQ
+#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=tr0yny4GV2hUghzRUCWHJg&expires=1797239766
+#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTcyNDMyOTUyMTU6Y2RubGl2ZXR2LnR2OmE0ZTFjZDQ4ZjVjOGU4MzAuYzFlZWQyZTY1ODI1OTM0NTA4NjgyY2ViYjc1NWU4MzA5MmI2NTgzZDVkOWUzZmIzNzhkN2I4MmIxYjc0N2Y5MA
+#EXTINF:-1 tvg-name="BN Sports 2" group-title="Sports",BN Sports 2
+https://cdn.hdm1.net/beINAR2/index.m3u8?token=YmVJTkFSMnxub19jaGVja19pcHwxNzk3MjI5MjMw.466e57428a547e9e009ffe03cd14ffca55e23ad9151d817beaecedf0e74ea540
