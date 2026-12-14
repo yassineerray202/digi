@@ -5,7 +5,7 @@ This service is intended to keep the IPTV playlist entries stable:
 - `/watch/alfajr1`
 - `/watch/bn1`
 
-The Worker fetches the configured provider page when a player opens a channel, looks for a direct HLS manifest in the returned HTML/JavaScript, then proxies the manifest and every referenced resource. It rewrites variant playlists, media segments, `EXT-X-KEY`, and `EXT-X-MAP` URI references. Temporary upstream URLs are stored in Cloudflare KV and replaced in playlists with opaque `/p/{id}` references; they are not written into the public M3U.
+The scheduled GitHub workflow opens configured provider pages in Chromium and captures their current HLS requests. When Cloudflare secrets are configured, it publishes the latest captured URL and Referer privately into KV under `source:alfajr1` and `source:bn1`. The Worker reads that private source record whenever a player opens a stable channel endpoint, then proxies the manifest and every referenced resource. This lets the scheduled job refresh the private source mapping without changing the M3U channel URLs. It rewrites variant playlists, media segments, `EXT-X-KEY`, and `EXT-X-MAP` URI references. Temporary upstream URLs are stored in Cloudflare KV and replaced in playlists with opaque `/p/{id}` references; they are not written into the public M3U.
 
 ## Important source limitation
 
@@ -14,12 +14,16 @@ This first resolver uses ordinary server-side HTTP fetch and HTML/JavaScript tex
 ## Deploy once
 
 1. In Cloudflare, create a KV namespace named `STREAMS`.
-2. Replace the placeholder `id` in `wrangler.toml` with that namespace ID.
-3. In GitHub repository Settings → Secrets and variables → Actions, add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The API token needs permission to edit Workers Scripts and Workers KV for this account.
-4. Open GitHub Actions → **Deploy Digi stream resolver** → **Run workflow**. The workflow runs the unit tests, installs Wrangler, and deploys the Worker.
+2. In GitHub repository Settings → Secrets and variables → Actions, add secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_KV_NAMESPACE_ID` (the ID of the namespace you created). The API token needs permission to edit Workers Scripts and Workers KV for this account.
+3. Open GitHub Actions → **Deploy Digi stream resolver** → **Run workflow**. The workflow runs the unit tests, configures the namespace ID from the secret, installs Wrangler, and deploys the Worker.
+4. Set the Actions variable `DIGI_WORKER_BASE_URL` to the deployed Worker origin, for example `https://digi-stream-resolver.YOUR-SUBDOMAIN.workers.dev`.
 5. Test `https://YOUR-WORKER.workers.dev/health`, then test each `/watch/{channel}` URL in a player.
 
 You can also deploy manually from this directory with `npm install` and `npx wrangler deploy` after authenticating. No Render service is used. A custom domain is optional; the default `workers.dev` hostname can be used.
+
+## Automatic source updates and stable playlists
+
+The five-minute extraction workflow continues to inspect the provider pages, but it no longer needs to change the public playlist URLs after `DIGI_WORKER_BASE_URL` is set. It publishes fresh captured source URLs to KV, then rewrites the Al Fajr and BN Sports 1 playlist entries to the stable Worker routes. If a provider capture fails, the last-known-good KV value is retained. Playback can still fail if the provider invalidates that URL before a later capture succeeds.
 
 ## Configure the playlist only after deployment
 
