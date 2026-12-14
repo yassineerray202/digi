@@ -14,8 +14,6 @@ on:
       - scripts/resolve_daddylive.py
       - index.html
       - scripts/test_site.py
-      - scripts/use_stable_worker_urls.py
-      - worker/**
   schedule:
     # Every 5 minutes, offset from the top of the hour to reduce queue delays.
     - cron: "*/10 * * * *"
