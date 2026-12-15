@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const input = process.argv[2] || 'extraction-request.txt';
-const captureWaitMs = Math.min(30000, Math.max(3000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 20000)));
+const captureWaitMs = Math.min(30000, Math.max(3000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 12000)));
 const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
 (async () => {
   const found = [];
@@ -35,27 +35,35 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
         } catch (_) {}
       });
       try {
-        await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 30000 });
         await page.waitForTimeout(2500);
         // Try normal visible play controls and muted HTML5 playback. No login,
         // DRM, subscription, geo, or other access-control bypass is attempted.
-        for (const frame of page.frames()) {
+        // Inspect only the top page and a small number of player frames.
+        // One play attempt per frame avoids spending minutes clicking ad/control overlays.
+        for (const frame of page.frames().slice(0, 4)) {
           try {
-            const selectors = ['video', 'button[aria-label*="play" i]', '[role="button"][aria-label*="play" i]', '.vjs-big-play-button', '.plyr__control--overlaid'];
-            for (const selector of selectors) {
-              const nodes = frame.locator(selector);
-              const count = Math.min(await nodes.count(), 4);
-              for (let i = 0; i < count; i++) {
-                try {
-                  if (selector === 'video') await nodes.nth(i).evaluate(v => { v.muted = true; v.play().catch(() => {}); });
-                  else await nodes.nth(i).click({ timeout: 900, force: true });
-                } catch (_) {}
+            const video = frame.locator('video').first();
+            if (await video.count()) {
+              await video.evaluate(v => { v.muted = true; v.play().catch(() => {}); });
+              continue;
+            }
+            for (const selector of [
+              'button[aria-label*="play" i]',
+              '[role="button"][aria-label*="play" i]',
+              '.vjs-big-play-button',
+              '.plyr__control--overlaid'
+            ]) {
+              const control = frame.locator(selector).first();
+              if (await control.count()) {
+                await control.click({ timeout: 600, force: true });
+                break;
               }
             }
           } catch (_) {}
         }
         await page.waitForTimeout(captureWaitMs);
-        for (const frame of page.frames()) {
+        for (const frame of page.frames().slice(0, 6)) {
           try { await frame.locator('video').evaluateAll(videos => videos.forEach(v => { try { v.play().catch(() => {}); } catch (_) {} })); } catch (_) {}
           try {
             const resources = await frame.evaluate(() => performance.getEntriesByType('resource').map(x => x.name));

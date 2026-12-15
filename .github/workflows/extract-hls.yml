@@ -32,7 +32,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 4
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -62,7 +62,7 @@ jobs:
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
         env:
-          BROWSER_EXTRACT_WAIT_MS: 20000
+          BROWSER_EXTRACT_WAIT_MS: 12000
           PAGE_URL_INPUT: ${{ inputs.page_url }}
         run: |
           npm install --no-save playwright
