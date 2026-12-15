@@ -59,7 +59,7 @@ class ExtractorTests(unittest.TestCase):
                 self.assertEqual(extract_hls.save_playlist_blocks([]), 0)
                 for filename in ("result.m3u", "smarters.m3u"):
                     with open(filename, encoding="utf-8") as stream:
-                        self.assertEqual(stream.read(), "#EXTM3U\\n")
+                        self.assertEqual(stream.read(), "#EXTM3U\n")
             finally:
                 os.chdir(previous)
 
