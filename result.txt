@@ -1,7 +1,13 @@
+https://tv.alfajertv.com/webos/?channel=fajer1-hd2
+Found 1 HLS candidate(s) using page HTML/iframe scan.
+Published 1 validated link(s).
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=6mRmRqt5bw3XFte5uy_OZQ&expires=1797356407
+  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
+
 https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
 No new working candidate was found. Kept 1 previous playlist entr(y/ies).
 Found 1 HLS candidate(s) using browser network capture.
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTczNTk5NDA2MjQ6Y2RubGl2ZXR2LnR2OmUxYWI3YzE0NjZmMjQ3MDAuMmE5NWUzZWVkNTg2YmUyODMwMTdiODc3MTVmMDA0NTliYmQ2MDM3MWMzOWY2MGVlMmI1OGJmNTY1MTRjZjkxZg
+https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?token=NmFkZDQwYjAyZDRhOTllMDczNjNkZjE1OjE3OTczNjAwMjAzMTU6Y2RubGl2ZXR2LnR2OmVkOTFjOGEwMDA5ZjIxOTAuZWRiOTAxOTJlZWRmZGM4ZDA0ZGIyYjE0ZGQxY2JlZjE5ZDY0YWRmNTNjN2YwMzI1MDAwN2RkMzgxZjExY2EwZQ
   Candidate did not return an HLS #EXTM3U manifest.
 
-Checked 1 source page(s); validated 0 new link(s); kept 1 previous link(s); playlist now has 2 entr(y/ies).
+Checked 2 source page(s); validated 1 new link(s); kept 1 previous link(s); playlist now has 2 entr(y/ies).
