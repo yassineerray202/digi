@@ -75,10 +75,14 @@ def main():
         print(REPORT.read_text(encoding="utf-8"), file=sys.stderr)
         return 1
 
+    # OTTPlayer/IPTV Smarters-friendly M3U: keep EXTINF metadata and stream URLs,
+    # but remove VLC-only directives such as #EXTVLCOPT.
     output = ["#EXTM3U"]
     for block in kept:
-        output.extend(block)
-    OUTPUT.write_text("\n".join(output) + "\n", encoding="utf-8")
+        output.extend(line for line in block if not line.startswith("#EXTVLCOPT:"))
+    playlist_text = "\n".join(output) + "\n"
+    OUTPUT.write_text(playlist_text, encoding="utf-8")
+    Path("match-event-only-smarters.m3u").write_text(playlist_text, encoding="utf-8")
     REPORT.write_text(
         f"Source: {SOURCE}\n"
         f"Published channels: {len(kept)}\n"
