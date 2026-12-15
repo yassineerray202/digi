@@ -1,0 +1,21 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="ic_918097440920662016" tvg-name="Dunfermline vs Greenock Morton Fc" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Dunfermline vs Greenock Morton Fc | Scotch Championship
+https://pulltx.klmysrmyy.com/live/sd-6Mwdq1voiendfwduti.m3u8?txSecret=f3e06b702a37dc8da7f5fca9bc6bb4af&txTime=6B26DFD9
+#EXTINF:-1 tvg-id="ic_918440480096980992" tvg-name="Doncaster Rovers vs Oxford United" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Doncaster Rovers vs Oxford United | England League 1
+https://pulltx.klmysrmyy.com/live/sd-6MweZzfVyF8NKgkP5Y.m3u8?txSecret=d93f6e9e5a626d30ba6240fb2daa3d5e&txTime=6B26DC91
+#EXTINF:-1 tvg-id="ic_918440481011339264" tvg-name="Peterborough vs Notts County" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Peterborough vs Notts County | England League 1
+https://pullws-ai.yiom1.com/sport/202_5544191_1/playlist.m3u8?wsSecret=aa736b7c39e37a3855113b5b7d67ec29&wsABSTime=6B26E051
+#EXTINF:-1 tvg-id="ic_918475328945778688" tvg-name="Barnsley vs Milton Keynes" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Barnsley vs Milton Keynes | England League 1
+https://pulltx.klmysrmyy.com/live/sd-6MweZzfVoWFsePRrf8.m3u8?txSecret=e5d277d9addeea866092dfd3d09d10cd&txTime=6B26DC91
+#EXTINF:-1 tvg-id="ic_918976183679709184" tvg-name="Colchester vs Port Vale" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Colchester vs Port Vale | England League 2
+https://pullws-ai.yiom1.com/sport/202_5544240_1/playlist.m3u8?wsSecret=f5505123894996cfb21b725866973767&wsABSTime=6B26DC91
+#EXTINF:-1 tvg-id="ic_918217480038813696" tvg-name="Wadi Degla SC vs Ceramica Cleopatra" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Wadi Degla SC vs Ceramica Cleopatra | Egypt Premier League
+https://pullws-ai.yiom1.com/sport/202_5776960_2/playlist.m3u8?wsSecret=9ba17c33327a92784264074862db88ca&wsABSTime=6B26D859
+#EXTINF:-1 tvg-id="ic_918568818757201920" tvg-name="Olympic El Qanal vs Al Ittihad Al Sakandary" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Olympic El Qanal vs Al Ittihad Al Sakandary | Egypt Premier League
+https://pulltx.klmysrmyy.com/live/sd-6MxiKay2CvSvYGMAbY.m3u8?txSecret=1fefc7f3ca635f25ca52cd3e0c6c6a45&txTime=6B26C64D
+#EXTINF:-1 tvg-id="ic_919754583000346624" tvg-name="Anna-Lena Friedsam vs Tamara Korpatsch" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Anna-Lena Friedsam vs Tamara Korpatsch | WTA Limoges
+https://pulltx.klmysrmyy.com/live/sd-6SmqcEuVqTwteVqiLN.m3u8?txSecret=d963207bbf02ba1cadfbea991d099623&txTime=6B26D0D9
+#EXTINF:-1 tvg-id="ic_920704510304022528" tvg-name="Wolfsburg am. vs Hertha am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Wolfsburg am. vs Hertha am. | Short-Soccer League-1 5x5 - 24 mins
+https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
+#EXTINF:-1 tvg-id="ic_920704510450823168" tvg-name="Nürnberg am. vs Munich 1860 am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Nürnberg am. vs Munich 1860 am. | Short-Soccer League-2 5x5 - 24 mins
+https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
