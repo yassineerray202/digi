@@ -16,7 +16,7 @@ on:
       - scripts/test_site.py
   schedule:
     # Every 5 minutes, offset from the top of the hour to reduce queue delays.
-    - cron: "*/5 * * * *"
+    - cron: "2-57/5 * * * *"
   workflow_dispatch:
     inputs:
       page_url:
@@ -61,6 +61,8 @@ jobs:
 
       - name: browser_extract — run player in headless Chromium and capture HLS requests
         if: steps.precheck.outputs.refresh == 'true'
+        env:
+          BROWSER_EXTRACT_WAIT_MS: 20000
         run: |
           npm install --no-save playwright
           npx playwright install chromium

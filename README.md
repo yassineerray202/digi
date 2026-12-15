@@ -23,7 +23,7 @@ If a new source cannot be extracted or validated, its last known playlist entry 
 
 ## Automatic refresh
 
-GitHub Actions runs every 10 minutes and refreshes every configured webpage. The playlist address remains fixed, while provider HLS URLs may expire and be replaced during each successful run. GitHub schedules are best-effort and may start later than the requested time. IPTV Smarters may need to reload its playlist to receive updated URLs.
+GitHub Actions runs every 5 minutes and refreshes every configured webpage. The playlist address remains fixed, while provider HLS URLs may expire and be replaced during each successful run. GitHub schedules are best-effort and may start later than the requested time. IPTV Smarters may need to reload its playlist to receive updated URLs.
 
 ## Playlist addresses
 

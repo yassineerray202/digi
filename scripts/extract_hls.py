@@ -243,6 +243,12 @@ def next_hls_media_uri(manifest_text, manifest_url):
     return None
 
 
+def report_url(url):
+    """Keep signed query strings out of Actions logs and public reports."""
+    parts = urlsplit(url)
+    return parts._replace(query="REDACTED" if parts.query else "").geturl()
+
+
 def validate_hls_candidate(url, referer):
     """Return (True, message) only after an HLS manifest and a media segment respond."""
     opener = build_opener(Redirects())
@@ -470,11 +476,10 @@ def save_playlist_blocks(blocks):
         smarters_rest = [block for block in smarters_output[1:] if not is_demo(block)]
         smarters_output = ["#EXTM3U"] + smarters_demo + smarters_rest
 
-    if seen_urls:
-        with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
-            stream.write("\n".join(output) + "\n")
-        with open("smarters.m3u", "w", encoding="utf-8", newline="\n") as stream:
-            stream.write("\n".join(smarters_output) + "\n")
+    with open("result.m3u", "w", encoding="utf-8", newline="\n") as stream:
+        stream.write("\n".join(output) + "\n")
+    with open("smarters.m3u", "w", encoding="utf-8", newline="\n") as stream:
+        stream.write("\n".join(smarters_output) + "\n")
     return len(seen_urls)
 
 def main():
@@ -517,7 +522,7 @@ def main():
         for url, page_referrer in candidates:
             referer = page_referrer or None
             ok, reason = validate_hls_candidate(url, referer)
-            candidate_notes.append(f"{url}\n  {reason}")
+            candidate_notes.append(f"{report_url(url)}\n  {reason}")
             if ok:
                 valid.append((url, referer))
 
@@ -553,15 +558,37 @@ def main():
             )
         else:
             if matched_indices and "eishha.com/2026/04/mbc-3.html" not in source.lower():
+                kept = []
+                rejected = []
                 for index in matched_indices:
                     block = previous_blocks[index]
-                    output_blocks.append(block)
-                preserved_count += len(matched_indices)
+                    old_url = next(
+                        (line.strip() for line in reversed(block)
+                         if line.strip().startswith(("http://", "https://"))),
+                        None,
+                    )
+                    old_referrer_line = next(
+                        (line for line in block if line.startswith("#EXTVLCOPT:http-referrer=")),
+                        None,
+                    )
+                    old_referrer = old_referrer_line.split("=", 1)[1] if old_referrer_line else None
+                    still_valid, old_reason = (
+                        validate_hls_candidate(old_url, old_referrer) if old_url
+                        else (False, "Previous entry did not contain a direct URL.")
+                    )
+                    if still_valid:
+                        kept.append(block)
+                    else:
+                        rejected.append(f"{report_url(old_url) if old_url else 'Unknown URL'}: {old_reason}")
+                output_blocks.extend(kept)
+                preserved_count += len(kept)
+                status = f"Kept {len(kept)} previous entry/entries after revalidation."
+                if rejected:
+                    status += f" Removed {len(rejected)} expired or unreachable previous entry/entries."
                 reports.append(
-                    f"{source}\nNo new working candidate was found. "
-                    f"Kept {len(matched_indices)} previous playlist entr(y/ies).\n"
+                    f"{source}\nNo new working candidate was found. {status}\n"
                     + (extraction_message + "\n" if extraction_message else "")
-                    + "\n".join(candidate_notes)
+                    + "\n".join(candidate_notes + rejected)
                 )
             elif matched_indices:
                 reports.append(

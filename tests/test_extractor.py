@@ -49,6 +49,26 @@ class ExtractorTests(unittest.TestCase):
 
 
 
+    def test_empty_refresh_writes_valid_empty_playlists(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            previous = os.getcwd()
+            try:
+                os.chdir(directory)
+                self.assertEqual(extract_hls.save_playlist_blocks([]), 0)
+                for filename in ("result.m3u", "smarters.m3u"):
+                    with open(filename, encoding="utf-8") as stream:
+                        self.assertEqual(stream.read(), "#EXTM3U\\n")
+            finally:
+                os.chdir(previous)
+
+    def test_report_url_redacts_signed_query(self):
+        self.assertEqual(
+            extract_hls.report_url("https://cdn.example.test/live.m3u8?token=secret"),
+            "https://cdn.example.test/live.m3u8?REDACTED",
+        )
+
     def test_manifest_selects_newest_media_segment(self):
         manifest = """#EXTM3U
 #EXT-X-TARGETDURATION:6

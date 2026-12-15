@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const input = process.argv[2] || 'extraction-request.txt';
-const captureWaitMs = Math.min(30000, Math.max(3000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 5000)));
+const captureWaitMs = Math.min(30000, Math.max(3000, Number(process.env.BROWSER_EXTRACT_WAIT_MS || 20000)));
 const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
 (async () => {
   const found = [];
@@ -24,7 +24,7 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
         if (isHttp && looksLikeHls && !seen.has(url)) {
           seen.add(url);
           found.push({ source, url, referer: referer || source, contentType });
-          console.log('HLS candidate for ' + source + ': ' + url.slice(0, 220));
+          console.log('HLS candidate for ' + source + ': ' + url.split('?')[0]);
         }
       };
       page.on('request', req => { try { record(req.url(), req.headers()['referer'] || source); } catch (_) {} });
