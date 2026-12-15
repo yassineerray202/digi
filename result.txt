@@ -4,10 +4,10 @@ Published 1 validated link(s).
 https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?REDACTED
   Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 
-https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+https://ntv.cx/channel/titan/beIN-SPORTS-1?code=us
 No valid candidate found and no previous entry was available. Existing unrelated entries were retained.
 Found 1 HLS candidate(s) using browser network capture.
-https://cdnlivetv.tv/secure/api/v1/6add40b02d4a99e07363df15/playlist.m3u8?REDACTED
+https://cdnlivetv.tv/secure/api/v1/6add40ae2d4a99e07363c318/playlist.m3u8?REDACTED
   Playlist request failed: HTTPError: HTTP Error 503: Service Unavailable | provider-cap
 
 Checked 2 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 1 entr(y/ies).

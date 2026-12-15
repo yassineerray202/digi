@@ -1,3 +1,3 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=uxCpkiEI5FDuX23rRUnXSg&expires=1797373087
+#EXTINF:-1 tvg-id="alfajr1hd" tvg-name="Al Fajr 1 HD" group-title="LIVE TV",Al Fajr 1 HD
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=MubrlAMLQZVyotOfSX9QSA&expires=1797374559
