@@ -333,7 +333,8 @@ def previous_blocks_for_source(source, blocks, channel_name=None):
         marker = "stream=dady92"
     elif "alfajertv.com" in lower:
         marker = "tv.alfajertv.com"
-    elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in lower:
+    elif ("ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in lower
+          or "ntv.cx/channel/titan/bein-sports-1" in lower):
         marker = "bn sports 1 (ntv source)"
     elif "eishha.com/2026/04/mbc-3.html" in lower:
         marker = "test"
@@ -359,7 +360,7 @@ def previous_blocks_for_source(source, blocks, channel_name=None):
 def playlist_block(url, referer, label, group=None):
     if group:
         lines = [f'#EXTINF:-1 tvg-name="{label}" group-title="{group}",{label}']
-    elif "ntv source" in label.lower():
+    elif "ntv source" in label.lower() or "bein sports 1" in label.lower():
         lines = [f'#EXTINF:-1 tvg-name="{label}" group-title="Sports",{label}']
     else:
         lines = [f"#EXTINF:-1,{label}"]
@@ -425,17 +426,23 @@ def save_playlist_blocks(blocks):
             continue
         seen_urls.add(url)
         normalized = with_http_headers(block)
-        # Keep NTV in Sports and avoid #EXTHTTP being misread as a channel by Smarters.
-        if "cdnlivetv.tv/secure/api/" in url.lower():
+        # Normalize beIN Sports 1 metadata regardless of the current NTV CDN host.
+        block_text = "\n".join(block).lower()
+        is_bein1 = (
+            "cdnlivetv.tv/secure/api/" in url.lower()
+            or "bn sports 1" in block_text
+            or "bein sports 1" in block_text
+        )
+        if is_bein1:
             normalized = [
-                '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
+                '#EXTINF:-1 tvg-id="beIN.SPORTS.1" tvg-name="beIN SPORTS 1" group-title="Sports",beIN SPORTS 1'
                 if line.startswith("#EXTINF:") else line
                 for line in normalized if not line.startswith("#EXTHTTP:")
             ]
         # Normalize the Alfajer display name and add explicit EPG/app metadata.
         if "live.alfajertv.com" in url.lower():
             normalized = [
-                '#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²'
+                '#EXTINF:-1 tvg-id="alfajr1hd" tvg-name="Al Fajr 1 HD" group-title="LIVE TV",Al Fajr 1 HD'
                 if line.startswith("#EXTINF:") else line
                 for line in normalized
             ]
@@ -459,9 +466,9 @@ def save_playlist_blocks(blocks):
             # Keep its feed to clean EXTINF + URL pairs; VLC headers stay in result.m3u.
             smarters_channel = channel
             if "live.alfajertv.com" in url.lower():
-                smarters_channel = '#EXTINF:-1 tvg-id="alfajr1hd2" tvg-name="Al Fajr 1 HD²" group-title="LIVE TV",Al Fajr 1 HD²'
-            elif "cdnlivetv.tv/secure/api/" in url.lower():
-                smarters_channel = '#EXTINF:-1 tvg-name="bn sports 1 (ntv source)" group-title="Sports",bn sports 1 (ntv source)'
+                smarters_channel = '#EXTINF:-1 tvg-id="alfajr1hd" tvg-name="Al Fajr 1 HD" group-title="LIVE TV",Al Fajr 1 HD'
+            elif is_bein1:
+                smarters_channel = '#EXTINF:-1 tvg-id="beIN.SPORTS.1" tvg-name="beIN SPORTS 1" group-title="Sports",beIN SPORTS 1'
             smarters_output.append(smarters_channel)
             # Smarters must receive clean EXTINF + URL pairs; it displays unknown tags as title text.
             smarters_output.append(url)
@@ -539,9 +546,10 @@ def main():
                 if "eishha.com/2026/04/mbc-3.html" in source.lower():
                     label = "test" if index == 1 else f"test — Backup {index}"
                 elif "alfajertv.com" in source.lower():
-                    label = "Al Fajr 1 HD²" if index == 1 else f"Al Fajr 1 HD² — Backup {index}"
-                elif "ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in source.lower():
-                    label = "bn sports 1 (ntv source)" if index == 1 else f"bn sports 1 (ntv source) — Backup {index}"
+                    label = "Al Fajr 1 HD" if index == 1 else f"Al Fajr 1 HD — Backup {index}"
+                elif ("ntv.st/channel/titan/vip-bein-sports-1-fhd-ksa" in source.lower()
+                      or "ntv.cx/channel/titan/bein-sports-1" in source.lower()):
+                    label = "beIN SPORTS 1" if index == 1 else f"beIN SPORTS 1 — Backup {index}"
                 elif alwan_id in ("1", "2", "3", "4"):
                     label = f"Alwan Sports {alwan_id}" if index == 1 else f"Alwan Sports {alwan_id} — Backup {index}"
                 elif "livelive24.com/live24tv.html" in source.lower():

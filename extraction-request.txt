@@ -1,4 +1,4 @@
-# Al Fajr 1 HD2
+# Al Fajr 1 HD
 https://tv.alfajertv.com/webos/?channel=fajer1-hd2
-# BN Sports 1 — NTV source
-https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us
+# beIN SPORTS 1 — NTV source
+https://ntv.cx/channel/titan/beIN-SPORTS-1?code=us

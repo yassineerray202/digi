@@ -15,10 +15,10 @@
       "id": "bn1",
       "name": "beIN SPORTS 1",
       "group": "Sports",
-      "source": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
-      "referer": "https://ntv.st/channel/titan/VIP-beIN-SPORTS-1-FHD-KSA?code=us",
+      "source": "https://ntv.cx/channel/titan/beIN-SPORTS-1?code=us",
+      "referer": "https://ntv.cx/channel/titan/beIN-SPORTS-1?code=us",
       "allowed_hosts": [
-        ".ntv.st",
+        ".ntv.cx",
         ".cdnlivetv.tv"
       ]
     }

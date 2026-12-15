@@ -69,6 +69,38 @@ class ExtractorTests(unittest.TestCase):
             "https://cdn.example.test/live.m3u8?REDACTED",
         )
 
+    def test_playlist_channel_names_are_normalized(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            previous = os.getcwd()
+            try:
+                os.chdir(directory)
+                blocks = [
+                    extract_hls.playlist_block(
+                        "https://live.alfajertv.com/hls/channel/index.m3u8",
+                        "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+                        "Al Fajr 1 HD",
+                        "LIVE TV",
+                    ),
+                    extract_hls.playlist_block(
+                        "https://cdnlivetv.tv/secure/api/v1/channel/playlist.m3u8?token=sample",
+                        "https://ntv.cx/channel/titan/beIN-SPORTS-1?code=us",
+                        "beIN SPORTS 1",
+                        "Sports",
+                    ),
+                ]
+                extract_hls.save_playlist_blocks(blocks)
+                for filename in ("result.m3u", "smarters.m3u"):
+                    with open(filename, encoding="utf-8") as stream:
+                        content = stream.read()
+                    self.assertIn("Al Fajr 1 HD", content)
+                    self.assertIn("beIN SPORTS 1", content)
+                    self.assertNotIn("Al Fajr 1 HD²", content)
+                    self.assertNotIn("bn sports 1 (ntv source)", content)
+            finally:
+                os.chdir(previous)
+
     def test_manifest_selects_newest_media_segment(self):
         manifest = """#EXTM3U
 #EXT-X-TARGETDURATION:6
