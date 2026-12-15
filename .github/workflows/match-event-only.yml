@@ -1,16 +1,15 @@
 name: Refresh Match Event Only playlist
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/match-event-only.yml
+      - scripts/refresh_match_event.py
   schedule:
     # Independent five-minute refresh; does not run or modify the main Digi playlist.
     - cron: "1-56/5 * * * *"
   workflow_dispatch:
-    inputs:
-      source_url:
-        description: "Optional public M3U/M3U8 source override"
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: write
@@ -32,14 +31,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh isolated match playlist
-        env:
-          MATCH_EVENT_SOURCE: ${{ inputs.source_url }}
-        run: |
-          if [ -n "$MATCH_EVENT_SOURCE" ]; then
-            sed -i "s|^SOURCE = .*|SOURCE = \"$MATCH_EVENT_SOURCE\"|" scripts/refresh_match_event.py
-          fi
-          python scripts/refresh_match_event.py
+      - name: Fetch and validate live match playlist
+        run: python scripts/refresh_match_event.py
 
       - name: Publish only Match Event Only files
         run: |

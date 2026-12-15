@@ -11,8 +11,8 @@ OUTPUT = Path("match-event-only.m3u")
 REPORT = Path("match-event-only.txt")
 MAX_BYTES = 20 * 1024 * 1024
 BLOCKED = re.compile(
-    r"(?:alfajr|fajer1-hd2|ntv\\.cx|ntv\\.st|vip[-_ ]?bein[-_ ]?sports[-_ ]?1|"
-    r"bein[ ._-]*sports[ ._-]*1(?:\\b|$))",
+    r"(?:alfajr|fajer1-hd2|ntv\.cx|ntv\.st|vip[-_ ]?bein[-_ ]?sports[-_ ]?1|"
+    r"bein[ ._-]*sports[ ._-]*1(?:\b|$))",
     re.IGNORECASE,
 )
 
@@ -29,18 +29,17 @@ def main():
                 raise ValueError("Source playlist exceeded 20 MB.")
             text = body.decode("utf-8-sig", errors="replace")
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
-        REPORT.write_text(f"Refresh failed: {type(exc).__name__}: {exc}\\n", encoding="utf-8")
+        REPORT.write_text(f"Refresh failed: {type(exc).__name__}: {exc}\n", encoding="utf-8")
         print(REPORT.read_text(encoding="utf-8"), file=sys.stderr)
-        # Do not replace the last known-good playlist on a source outage.
+        # Preserve the last known-good playlist when the source is unavailable.
         return 1
 
-    lines = [line.rstrip("\\r") for line in text.splitlines()]
+    lines = [line.rstrip("\r") for line in text.splitlines()]
     if not lines or not any(line.strip().upper() == "#EXTM3U" for line in lines[:5]):
-        REPORT.write_text("Refresh failed: source did not return a valid M3U playlist.\\n", encoding="utf-8")
+        REPORT.write_text("Refresh failed: source did not return a valid M3U playlist.\n", encoding="utf-8")
         print(REPORT.read_text(encoding="utf-8"), file=sys.stderr)
         return 1
 
-    header = ["#EXTM3U"]
     blocks = []
     current = []
     for line in lines:
@@ -52,16 +51,13 @@ def main():
             current = [line]
         elif current:
             current.append(line)
-        elif line.strip():
-            header.append(line)
-
     if current:
         blocks.append(current)
 
     kept = []
     removed = 0
     for block in blocks:
-        joined = "\\n".join(block)
+        joined = "\n".join(block)
         if BLOCKED.search(joined):
             removed += 1
             continue
@@ -73,7 +69,7 @@ def main():
     if not kept:
         REPORT.write_text(
             "Refresh rejected: source contained no eligible channel entries. "
-            "The last known-good playlist was preserved.\\n",
+            "The last known-good playlist was preserved.\n",
             encoding="utf-8",
         )
         print(REPORT.read_text(encoding="utf-8"), file=sys.stderr)
@@ -82,11 +78,11 @@ def main():
     output = ["#EXTM3U"]
     for block in kept:
         output.extend(block)
-    OUTPUT.write_text("\\n".join(output) + "\\n", encoding="utf-8")
+    OUTPUT.write_text("\n".join(output) + "\n", encoding="utf-8")
     REPORT.write_text(
-        f"Source: {SOURCE}\\n"
-        f"Published channels: {len(kept)}\\n"
-        f"Excluded Alfajr/NTV beIN SPORTS 1 entries: {removed}\\n",
+        f"Source: {SOURCE}\n"
+        f"Published channels: {len(kept)}\n"
+        f"Excluded Alfajr/NTV beIN SPORTS 1 entries: {removed}\n",
         encoding="utf-8",
     )
     print(REPORT.read_text(encoding="utf-8"))
