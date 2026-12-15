@@ -1,0 +1,54 @@
+name: Refresh Match Event Only playlist
+
+on:
+  schedule:
+    # Independent five-minute refresh; does not run or modify the main Digi playlist.
+    - cron: "1-56/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Optional public M3U/M3U8 source override"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-event-only-playlist
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh isolated match playlist
+        env:
+          MATCH_EVENT_SOURCE: ${{ inputs.source_url }}
+        run: |
+          if [ -n "$MATCH_EVENT_SOURCE" ]; then
+            sed -i "s|^SOURCE = .*|SOURCE = \"$MATCH_EVENT_SOURCE\"|" scripts/refresh_match_event.py
+          fi
+          python scripts/refresh_match_event.py
+
+      - name: Publish only Match Event Only files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add match-event-only.m3u match-event-only.txt
+          if git diff --cached --quiet; then
+            echo "Match Event Only playlist is unchanged."
+          else
+            git commit -m "Refresh Match Event Only playlist"
+            git push
+          fi
