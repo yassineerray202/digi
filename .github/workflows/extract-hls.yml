@@ -63,6 +63,7 @@ jobs:
         if: steps.precheck.outputs.refresh == 'true'
         env:
           BROWSER_EXTRACT_WAIT_MS: 20000
+          PAGE_URL_INPUT: ${{ inputs.page_url }}
         run: |
           npm install --no-save playwright
           npx playwright install chromium
@@ -73,8 +74,6 @@ jobs:
             node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("channels.json","utf8"));fs.writeFileSync("extraction-request.txt",(c.channels||[]).map(x=>x.source).filter(Boolean).join("\n")+"\n")'
             node scripts/browser_extract.js extraction-request.txt
           fi
-        env:
-          PAGE_URL_INPUT: ${{ inputs.page_url }}
 
       - name: Scan configured public source pages
         if: steps.precheck.outputs.refresh == 'true'
