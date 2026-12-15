@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-SOURCE = "https://livelive24.com/api/sports_data/all_sports.m3u8"
+SOURCE = "https://livelive24.com/api/sports_data/all_sports.m3u8"  # manual refresh trigger
 OUTPUT = Path("match-event-only.m3u")
 REPORT = Path("match-event-only.txt")
 MAX_BYTES = 20 * 1024 * 1024
