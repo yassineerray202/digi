@@ -12,7 +12,7 @@ REPORT = Path("match-event-only.txt")
 MAX_BYTES = 20 * 1024 * 1024
 BLOCKED = re.compile(
     r"(?:alfajr|fajer1-hd2|ntv\.cx|ntv\.st|vip[-_ ]?bein[-_ ]?sports[-_ ]?1|"
-    r"bein[ ._-]*sports[ ._-]*1(?:\b|$))",
+    r"(?:bein|bn)[ ._-]*sports[ ._-]*1(?:\b|$))",
     re.IGNORECASE,
 )
 
