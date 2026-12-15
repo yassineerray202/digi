@@ -1,0 +1,3 @@
+Source: https://livelive24.com/api/sports_data/all_sports.m3u8
+Published channels: 33
+Excluded Alfajr/NTV beIN SPORTS 1 entries: 0
