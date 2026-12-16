@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: match-event-only-playlist
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:

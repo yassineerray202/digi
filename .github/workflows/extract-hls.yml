@@ -28,7 +28,7 @@ permissions:
   contents: write
 concurrency:
   group: update-vlc-playlist
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   extract:
     runs-on: ubuntu-latest
