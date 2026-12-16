@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:17:00Z",
+  "updated_at": "2026-12-16T13:23:00Z",
   "channels": [
     {
       "id": "alfajr1",
@@ -20,6 +20,16 @@
       "allowed_hosts": [
         ".ntv.cx",
         ".cdnlivetv.tv"
+      ]
+    },
+    {
+      "id": "daddysports1",
+      "name": "BN Daddy Sports 1",
+      "group": "Sports",
+      "source": "https://daddylivetv.top/watch.php?id=91",
+      "referer": "https://daddylivetv.top/watch.php?id=91",
+      "allowed_hosts": [
+        ".daddylivetv.top"
       ]
     }
   ]

@@ -37,6 +37,15 @@ const sources = fs.readFileSync(input, 'utf8').split(/\r?\n/).map(x => x.trim())
       try {
         await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 30000 });
         await page.waitForTimeout(2500);
+        // DaddyLive asks the viewer to click once to load its player. Do that
+        // only when the visible prompt is present; no login or access-control bypass.
+        try {
+          const loadPrompt = page.getByText(/click to load the player/i).first();
+          if (await loadPrompt.count()) {
+            await loadPrompt.click({ timeout: 1500 });
+            await page.waitForTimeout(1800);
+          }
+        } catch (_) {}
         // Try normal visible play controls and muted HTML5 playback. No login,
         // DRM, subscription, geo, or other access-control bypass is attempted.
         // Inspect only the top page and a small number of player frames.
