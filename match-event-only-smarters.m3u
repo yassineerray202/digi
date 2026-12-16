@@ -1,15 +1,75 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_919556343663456256" tvg-name="Persija Jakarta vs Madura United" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persija Jakarta vs Madura United | Indonesia Liga 1
-https://pulltx.klmysrmyy.com/live/sd-6MxiKavokUSgCq1vaz.m3u8?txSecret=058d50288e6b60e94c42322d0b0dfd4f&txTime=6B27939D
-#EXTINF:-1 tvg-id="ic_920598103319769088" tvg-name="Garudayaksa [W] vs Persikad Depok [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Garudayaksa [W] vs Persikad Depok [W] | Indonesia - Liga 1 Women
-https://pullws-ai.yiom1.com/sport/202_6169650_1/playlist.m3u8?wsSecret=59d4c04dd7a98258294b417d3634a3d8&wsABSTime=6B279235
-#EXTINF:-1 tvg-id="ic_920646736375214080" tvg-name="Persikotas Nusantara FC vs Batavia FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persikotas Nusantara FC vs Batavia FC | Indonesia - Liga Nusantara
-https://pulltx.klmysrmyy.com/live/sd-6Mxjp3t2dwcUMGh6Rt.m3u8?txSecret=428a7d92bb1876bfe9d602affa3fa15f&txTime=6B2793D9
-#EXTINF:-1 tvg-id="ic_920598103185551360" tvg-name="Persinga Ngawi vs Persiba Bantul" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persinga Ngawi vs Persiba Bantul | Indonesia - Liga Nusantara
-https://pullws-ai.yiom1.com/sport/202_6169785_1/playlist.m3u8?wsSecret=bf8c6716ec2db642abcf43f05d46984a&wsABSTime=6B2795B9
-#EXTINF:-1 tvg-id="ic_920598103189712896" tvg-name="Persibangga Purbalingga vs Gresik United" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persibangga Purbalingga vs Gresik United | Indonesia - Liga Nusantara
-https://pullws-ai.yiom1.com/sport/202_6169786_1/playlist.m3u8?wsSecret=1b48e3ea0b4858bfaf9915276da613b6&wsABSTime=6B2795B9
-#EXTINF:-1 tvg-id="ic_920908349674188800" tvg-name="Schalke am. vs Stuttgart am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Schalke am. vs Stuttgart am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_918582934431399936" tvg-name="Jagiellonia Bialystok vs Pogon Szczecin" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Jagiellonia Bialystok vs Pogon Szczecin | Polish Ekstraklasa
+https://pullws-ai.yiom1.com/sport/202_5539122_1/playlist.m3u8?wsSecret=b90dcb557b4c613d43220d7920fdd258&wsABSTime=6B282529
+#EXTINF:-1 tvg-id="ic_920280242348912640" tvg-name="Girona vs Alaves" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Girona vs Alaves | Spanish Copa Del Rey
+https://pullws-ai.yiom1.com/sport/202_6138670_1/playlist.m3u8?wsSecret=9df749db5d7321d8648b5822dc07e2ce&wsABSTime=6B281575
+#EXTINF:-1 tvg-id="ic_920280243640823808" tvg-name="Reus FC Reddis vs Real Sociedad" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Reus FC Reddis vs Real Sociedad | Spanish Copa Del Rey
+https://pullws-ai.yiom1.com/sport/202_6138681_1/playlist.m3u8?wsSecret=ca4f5d9efb7ac97bf580fb2ac1ba4afc&wsABSTime=6B281575
+#EXTINF:-1 tvg-id="ic_920280243863056384" tvg-name="Castellon vs Albacete Balompie" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Castellon vs Albacete Balompie | Spanish Copa Del Rey
+https://pullws-ai.yiom1.com/sport/202_6138676_1/playlist.m3u8?wsSecret=7a85978886ab075c4c38d42e5f2a7494&wsABSTime=6B281575
+#EXTINF:-1 tvg-id="ic_920690518974099456" tvg-name="CS Maritimo Madeira vs Lusitania Lourosa" tvg-logo="https://livelive24.com/fav.png" group-title="Football",CS Maritimo Madeira vs Lusitania Lourosa | Portugese Taca De Cup
+https://pulltx.klmysrmyy.com/live/sd-6Mxjobpo9iBApYtT5p.m3u8?txSecret=9bc45e2046928afca7ce043f61873020&txTime=6B281755
+#EXTINF:-1 tvg-id="ic_920293742857252864" tvg-name="Hoek vs AZ Alkmaar" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Hoek vs AZ Alkmaar | Dutch KNVB Beker
+https://pullws-ai.yiom1.com/sport/202_5999542_1/playlist.m3u8?wsSecret=2da9fa1e52e4b05b90200b1f984b230b&wsABSTime=6B282691
+#EXTINF:-1 tvg-id="ic_920293741443756032" tvg-name="Gvvv vs Feyenoord Rotterdam" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Gvvv vs Feyenoord Rotterdam | Dutch KNVB Beker
+https://pulltx.klmysrmyy.com/live/sd-6Mxk4CyyToZdn8Dz94.m3u8?txSecret=e584990dcd1dd8cac724edb697a2dd45&txTime=6B2814FD
+#EXTINF:-1 tvg-id="ic_918568818811666432" tvg-name="Enppi Club vs Talaea El Gaish" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Enppi Club vs Talaea El Gaish | Egypt Premier League
+https://pulltx.klmysrmyy.com/live/sd-6MxiKay2D5Er2BeqD8.m3u8?txSecret=f5a43bfc65df4d931aa4d38380abe6c7&txTime=6B281809
+#EXTINF:-1 tvg-id="ic_918932917810696192" tvg-name="Al Masry Salloum vs El Mahallah" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Masry Salloum vs El Mahallah | Egypt Premier League
+https://pullws-ai.yiom1.com/sport/202_5781115_1/playlist.m3u8?wsSecret=89d8930650e6b4575858f0f6610228ad&wsABSTime=6B281F89
+#EXTINF:-1 tvg-id="ic_920659286370414592" tvg-name="Sunderland (W) vs Everton (W)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Sunderland (W) vs Everton (W) | England Football Association SL Continental Cup Women
+https://pulltx.klmysrmyy.com/live/sd-6MxiKFKtVKGZ2yWhGS.m3u8?txSecret=d2ccce8d3fdd9d9282bf54087d727122&txTime=6B282565
+#EXTINF:-1 tvg-id="ic_920028825726054400" tvg-name="Kfco Beerschot Wilrijk vs Club NXT" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Kfco Beerschot Wilrijk vs Club NXT | Belgium - Challenger Pro League
+https://pullws-ai.yiom1.com/sport/202_5733162_1/playlist.m3u8?wsSecret=64cefc25fa9a101da42430dda939d673&wsABSTime=6B2825A1
+#EXTINF:-1 tvg-id="ic_918270549162225664" tvg-name="Panathinaikos vs Kk Crvena Zvezda" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Panathinaikos vs Kk Crvena Zvezda | Euroleague
+https://pulltx.klmysrmyy.com/live/sd-6wXrniyE5xA8kzvTxr.m3u8?txSecret=66b9aefc83b133de9f9d3a528b203254&txTime=6B282925
+#EXTINF:-1 tvg-id="ic_918666549681057792" tvg-name="Hapoel Jerusalem vs Hereda San Pablo Burgos" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Hapoel Jerusalem vs Hereda San Pablo Burgos | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_6088102_1/playlist.m3u8?wsSecret=6671ae9b7f628803cc4d4370b02c08f8&wsABSTime=6B2823C1
+#EXTINF:-1 tvg-id="ic_918666548791865344" tvg-name="Jeunesse Laique de Bourg-en-Bresse vs Klaipedos Neptunas" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Jeunesse Laique de Bourg-en-Bresse vs Klaipedos Neptunas | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_6088103_1/playlist.m3u8?wsSecret=c36f569ad5cda23899c8a9d344498685&wsABSTime=6B281ED5
+#EXTINF:-1 tvg-id="ic_919477702267056128" tvg-name="Zadar vs Ratiopharm ulm" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Zadar vs Ratiopharm ulm | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_5851780_1/playlist.m3u8?wsSecret=6e2c46bfb020fc2c3ff48d38321a1f9c&wsABSTime=6B281D6D
+#EXTINF:-1 tvg-id="ic_918666549085405184" tvg-name="Niners Chemnitz vs Aquila Basket Trento" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Niners Chemnitz vs Aquila Basket Trento | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_6088099_1/playlist.m3u8?wsSecret=af2ca8b4455719d1f04358126c266c11&wsABSTime=6B281665
+#EXTINF:-1 tvg-id="ic_918666549110632448" tvg-name="Buducnost vs Tofas Bursa" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Buducnost vs Tofas Bursa | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_6088101_1/playlist.m3u8?wsSecret=1a5c2c92ea693ccbcb309070c7d0d7e8&wsABSTime=6B281665
+#EXTINF:-1 tvg-id="ic_918666550117265408" tvg-name="PAOK vs BC Lietkabelis" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",PAOK vs BC Lietkabelis | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_5851781_1/playlist.m3u8?wsSecret=906b4538cc2dcf31df689920f33f8f39&wsABSTime=6B2816A1
+#EXTINF:-1 tvg-id="ic_918666548741472256" tvg-name="KK Cedevita Olimpija vs Rigas Zelli" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",KK Cedevita Olimpija vs Rigas Zelli | United League European Basketball
+https://pullws-ai.yiom1.com/sport/201_6088100_1/playlist.m3u8?wsSecret=c2eb1ac4501b177c960fa5c9b03fb188&wsABSTime=6B28122D
+#EXTINF:-1 tvg-id="ic_920636787540688896" tvg-name="Bonn vs Joventut Badalo" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Bonn vs Joventut Badalo | Champions League
+https://pullws-ai.yiom1.com/sport/201_5787378_2/playlist.m3u8?wsSecret=91a29d61cb76203ba47f01bb10c5e276&wsABSTime=6B282709
+#EXTINF:-1 tvg-id="ic_920662995393441792" tvg-name="CDB Zaragoza (Wom) vs Crvena Zvezda Red Star Women's" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",CDB Zaragoza (Wom) vs Crvena Zvezda Red Star Women's | Euroleague Women
+https://pulltx.klmysrmyy.com/live/sd-6wXsmyRnDHksGjJiuL.m3u8?txSecret=90f50ed5a29b7c419deff66a386ea830&txTime=6B2825A1
+#EXTINF:-1 tvg-id="ic_920660365233385472" tvg-name="Basket Landes Woman's vs PF Schio (W)" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Basket Landes Woman's vs PF Schio (W) | Euroleague Women
+https://pulltx.klmysrmyy.com/live/sd-6wXsmyRnDDMuXmetbY.m3u8?txSecret=f33665604551c8a4eded978a32a05138&txTime=6B281E21
+#EXTINF:-1 tvg-id="ic_920662995305328640" tvg-name="Valencia BC vs Emlak Konut SK (W)" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Valencia BC vs Emlak Konut SK (W) | Euroleague Women
+https://pulltx.klmysrmyy.com/live/sd-6wXsmyRnDUkGd8SJfp.m3u8?txSecret=2c7469b183061e6847fce1396cd66e8c&txTime=6B281E21
+#EXTINF:-1 tvg-id="ic_920662995368275968" tvg-name="Flammes Carolo [W] vs USK Praha (W)" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Flammes Carolo [W] vs USK Praha (W) | Euroleague Women
+https://pulltx.klmysrmyy.com/live/sd-6wXsmyRn3n5FpJwhQJ.m3u8?txSecret=ddc49e4461c7743f761b5d5a2f1dc875&txTime=6B281E5D
+#EXTINF:-1 tvg-id="ic_920674829559230464" tvg-name="Fribourg Olympic vs Lokomotiv Plovdiv" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Fribourg Olympic vs Lokomotiv Plovdiv | FIBA Europe Cup
+https://pulltx.klmysrmyy.com/live/sd-6wXsHbuCNmuMAw2c6J.m3u8?txSecret=5ffa3f29188f1e1c454834d2ddc6d01e&txTime=6B282529
+#EXTINF:-1 tvg-id="ic_920674829970272256" tvg-name="Trier vs BK Opava" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Trier vs BK Opava | FIBA Europe Cup
+https://pullws-ai.yiom1.com/sport/201_5858819_1/playlist.m3u8?wsSecret=f34ae00f54b49df2f6d5535f430514aa&wsABSTime=6B282781
+#EXTINF:-1 tvg-id="ic_920674830599417856" tvg-name="Saski Baskonia vs Szolnoki Olaj" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Saski Baskonia vs Szolnoki Olaj | FIBA Europe Cup
+https://pulltx.klmysrmyy.com/live/sd-6wXsHbuCPGUbVAmX5x.m3u8?txSecret=8c756e4f6634986dc2685253b89b7491&txTime=6B2825A1
+#EXTINF:-1 tvg-id="ic_920674829727035392" tvg-name="Sporting Lisbon vs Gence BC" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Sporting Lisbon vs Gence BC | FIBA Europe Cup
+https://pulltx.klmysrmyy.com/live/sd-6wXrY4RgW632jQ51Mp.m3u8?txSecret=af0a543c1a065feb68d5f17e3942d027&txTime=6B281E5D
+#EXTINF:-1 tvg-id="ic_920672952939511808" tvg-name="Dziki Warszawa vs Wurzburg" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Dziki Warszawa vs Wurzburg | FIBA Europe Cup
+https://pulltx.klmysrmyy.com/live/sd-6wXsHbuCPJg5MebSEr.m3u8?txSecret=e0f4d4d3bbd1c243dcaec2301bbe3cdb&txTime=6B281881
+#EXTINF:-1 tvg-id="ic_920641843744862208" tvg-name="Braunschweig vs Alba Berlin" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Braunschweig vs Alba Berlin | Germany BBL
+https://pullws-ai.yiom1.com/sport/201_5781189_1/playlist.m3u8?wsSecret=9f7e93ba605463a874eb9d606cc0a34b&wsABSTime=6B2826CD
+#EXTINF:-1 tvg-id="ic_920598164875374592" tvg-name="HKK Zrinjski Mostar vs Tallinn University of Technology" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",HKK Zrinjski Mostar vs Tallinn University of Technology | North European Basketball League
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNE1xR9U5m74bx.m3u8?txSecret=d98bf2caa2b9d808b728c9f37ed00e7b&txTime=6B2828AD
+#EXTINF:-1 tvg-id="ic_920378487930683392" tvg-name="Fyllingen vs Alkar" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Fyllingen vs Alkar | North European Basketball League
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNE1SkADc7EVVx.m3u8?txSecret=1aab4b8ace1bb823be5824dcc8325b93&txTime=6B27EA19
+#EXTINF:-1 tvg-id="ic_920384990733467648" tvg-name="Kapfenberg Bulls vs Dubrava Furnir" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Kapfenberg Bulls vs Dubrava Furnir | North European Basketball League
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNE1xBxart9Zga.m3u8?txSecret=8c5ee5228d602571992ae4f6320a16bc&txTime=6B282619
+#EXTINF:-1 tvg-id="ic_920378488438255616" tvg-name="Telge Woman's vs Norrkoping Dolphins [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Telge Woman's vs Norrkoping Dolphins [W] | Sweden Women’s Swedish Basketball League
+https://pullws-ai.yiom1.com/sport/201_5781188_1/playlist.m3u8?wsSecret=78b2852363d9c8db421c2582aeec5661&wsABSTime=6B281809
+#EXTINF:-1 tvg-id="ic_920400631305629696" tvg-name="Lisa Pigato vs Liv Boulard" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Lisa Pigato vs Liv Boulard | WTA Limoges
+https://pulltx.klmysrmyy.com/live/sd-6Smqc1paQLPV6wRPXc.m3u8?txSecret=cf8394e2209393fe65d9e3951d22d80d&txTime=6B281935
+#EXTINF:-1 tvg-id="ic_921058345203560448" tvg-name="Bayer am. vs Dynamo Dresden am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Bayer am. vs Dynamo Dresden am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_920908349720358912" tvg-name="Borussia M am. vs Alemannia am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Borussia M am. vs Alemannia am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921058345639841792" tvg-name="St Pauli am. vs Braunschweig am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",St Pauli am. vs Braunschweig am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
