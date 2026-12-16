@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh the isolated Match Event Only playlist from its live M3U source."""
+# Manual all-playlists refresh trigger: keep this workflow independently runnable.
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from pathlib import Path
