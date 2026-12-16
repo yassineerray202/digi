@@ -1,17 +1,15 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_920493329224118272" tvg-name="Cleveland Cavaliers vs San Antonio" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Cleveland Cavaliers vs San Antonio | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5777051_1/playlist.m3u8?wsSecret=deb9caa18bfe3db11ea9c17d9d95a2fb&wsABSTime=6B272719
-#EXTINF:-1 tvg-id="ic_920378487918161920" tvg-name="SC Gamecocks vs Clemson" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",SC Gamecocks vs Clemson | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t7PhpFVcr5UqC.m3u8?txSecret=c9ce73696626167c360911bc98b96f0c&txTime=6B2728BD
-#EXTINF:-1 tvg-id="ic_920405380486725632" tvg-name="Wake Forest vs Gardner Webb" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Wake Forest vs Gardner Webb | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wNNnJbYTfEwB4.m3u8?txSecret=a7520ba48f0347323088bed88be0a872&txTime=6B2739D9
-#EXTINF:-1 tvg-id="ic_920405380822233088" tvg-name="Maryland vs Morgan State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Maryland vs Morgan State | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t4RvhqALrAqNn.m3u8?txSecret=2173ceb81fc578c7a6e349fa1877c17c&txTime=6B273475
-#EXTINF:-1 tvg-id="ic_920674830582640640" tvg-name="Minnesota [W] vs Mercyhurst [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Minnesota [W] vs Mercyhurst [W] | WNCAAB
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNDFHen2NQqt2J.m3u8?txSecret=37fabbad7916210b4d811bacdffb4710&txTime=6B273C31
-#EXTINF:-1 tvg-id="ic_920748419302387712" tvg-name="Texas A&M Corpus Christi Islanders (W) vs Lamar Women" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Texas A&M Corpus Christi Islanders (W) vs Lamar Women | WNCAAB
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNDFJ9MGgeao1x.m3u8?txSecret=4802985092adb9e81b971488b6979716&txTime=6B27399D
-#EXTINF:-1 tvg-id="ic_920802663216775168" tvg-name="Augsburg am. vs Union am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Augsburg am. vs Union am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_919556343663456256" tvg-name="Persija Jakarta vs Madura United" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persija Jakarta vs Madura United | Indonesia Liga 1
+https://pulltx.klmysrmyy.com/live/sd-6MxiKavokUSgCq1vaz.m3u8?txSecret=058d50288e6b60e94c42322d0b0dfd4f&txTime=6B27939D
+#EXTINF:-1 tvg-id="ic_920598103319769088" tvg-name="Garudayaksa [W] vs Persikad Depok [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Garudayaksa [W] vs Persikad Depok [W] | Indonesia - Liga 1 Women
+https://pullws-ai.yiom1.com/sport/202_6169650_1/playlist.m3u8?wsSecret=59d4c04dd7a98258294b417d3634a3d8&wsABSTime=6B279235
+#EXTINF:-1 tvg-id="ic_920646736375214080" tvg-name="Persikotas Nusantara FC vs Batavia FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persikotas Nusantara FC vs Batavia FC | Indonesia - Liga Nusantara
+https://pulltx.klmysrmyy.com/live/sd-6Mxjp3t2dwcUMGh6Rt.m3u8?txSecret=428a7d92bb1876bfe9d602affa3fa15f&txTime=6B2793D9
+#EXTINF:-1 tvg-id="ic_920598103185551360" tvg-name="Persinga Ngawi vs Persiba Bantul" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persinga Ngawi vs Persiba Bantul | Indonesia - Liga Nusantara
+https://pullws-ai.yiom1.com/sport/202_6169785_1/playlist.m3u8?wsSecret=bf8c6716ec2db642abcf43f05d46984a&wsABSTime=6B2795B9
+#EXTINF:-1 tvg-id="ic_920598103189712896" tvg-name="Persibangga Purbalingga vs Gresik United" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persibangga Purbalingga vs Gresik United | Indonesia - Liga Nusantara
+https://pullws-ai.yiom1.com/sport/202_6169786_1/playlist.m3u8?wsSecret=1b48e3ea0b4858bfaf9915276da613b6&wsABSTime=6B2795B9
+#EXTINF:-1 tvg-id="ic_920908349674188800" tvg-name="Schalke am. vs Stuttgart am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Schalke am. vs Stuttgart am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_920802663170637824" tvg-name="Arminia am. vs Freiburg am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Arminia am. vs Freiburg am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_920908349720358912" tvg-name="Borussia M am. vs Alemannia am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Borussia M am. vs Alemannia am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
