@@ -1,23 +1,17 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_918976183570595840" tvg-name="America Cali vs Caldas SC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",America Cali vs Caldas SC | Colombia Copa
-https://pullws-ai.yiom1.com/sport/202_6161043_1/playlist.m3u8?wsSecret=8e0882035102fbaf3f04a4a384d12411&wsABSTime=6B2722A5
 #EXTINF:-1 tvg-id="ic_920493329224118272" tvg-name="Cleveland Cavaliers vs San Antonio" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Cleveland Cavaliers vs San Antonio | USA NBA
 https://pullws-ai.yiom1.com/sport/201_5777051_1/playlist.m3u8?wsSecret=deb9caa18bfe3db11ea9c17d9d95a2fb&wsABSTime=6B272719
-#EXTINF:-1 tvg-id="ic_919758913199697920" tvg-name="Penarol vs Urunday Universitario" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Penarol vs Urunday Universitario | Uruguay League
-https://pullws-ai.yiom1.com/sport/201_6161073_1/playlist.m3u8?wsSecret=18e5bb963253da3f9e138679579ad25b&wsABSTime=6B27293F
+#EXTINF:-1 tvg-id="ic_920378487918161920" tvg-name="SC Gamecocks vs Clemson" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",SC Gamecocks vs Clemson | USA NCAA Men
+https://pulltx.klmysrmyy.com/live/sd-6wXs2t7PhpFVcr5UqC.m3u8?txSecret=c9ce73696626167c360911bc98b96f0c&txTime=6B2728BD
+#EXTINF:-1 tvg-id="ic_920405380486725632" tvg-name="Wake Forest vs Gardner Webb" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Wake Forest vs Gardner Webb | USA NCAA Men
+https://pulltx.klmysrmyy.com/live/sd-6wXs2wNNnJbYTfEwB4.m3u8?txSecret=a7520ba48f0347323088bed88be0a872&txTime=6B2739D9
 #EXTINF:-1 tvg-id="ic_920405380822233088" tvg-name="Maryland vs Morgan State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Maryland vs Morgan State | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t4RvhqALrAqNn.m3u8?txSecret=61f1e355cc064c8ee4ca28a89440d2cc&txTime=6B265951
-#EXTINF:-1 tvg-id="ic_920407937082814464" tvg-name="Vanderbilt Commodores vs Mississippi Valley" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Vanderbilt Commodores vs Mississippi Valley | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wMdHwWSiHAvTg.m3u8?txSecret=bbd3db5cb7b914e40a6ca963c958e31e&txTime=6B265951
-#EXTINF:-1 tvg-id="ic_920400407254335488" tvg-name="Ole Miss Rebels vs Youngstown State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Ole Miss Rebels vs Youngstown State | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t87rXm13CNiFY.m3u8?txSecret=8db3d252128fb0ad9dc244f7588ffc85&txTime=6B265951
-#EXTINF:-1 tvg-id="ic_920400407522734080" tvg-name="Duke vs Campbell" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Duke vs Campbell | USA NCAA Men
-https://pullws-ai.yiom1.com/sport/201_5963403_1/playlist.m3u8?wsSecret=a174fd2eda42d6f6284ee4a28d0f0c88&wsABSTime=6B271BD9
-#EXTINF:-1 tvg-id="ic_920402622660554752" tvg-name="Connecticut vs Delaware State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Connecticut vs Delaware State | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wRKZKaEWBfgV4.m3u8?txSecret=fbb548e464bf3e4b8545d4d62151c682&txTime=6B271BA7
-#EXTINF:-1 tvg-id="ic_920402623361003520" tvg-name="Pittsburgh Panthers vs Drexel" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Pittsburgh Panthers vs Drexel | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t4Rm3MdQWW9GA.m3u8?txSecret=0d0092767171297ec451f0f1afd5b902&txTime=6B271EA9
-#EXTINF:-1 tvg-id="ic_920787556348850176" tvg-name="Hoffenheim am. vs Cologne am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Hoffenheim am. vs Cologne am. | Short-Soccer League-1 5x5 - 24 mins
+https://pulltx.klmysrmyy.com/live/sd-6wXs2t4RvhqALrAqNn.m3u8?txSecret=2173ceb81fc578c7a6e349fa1877c17c&txTime=6B273475
+#EXTINF:-1 tvg-id="ic_920674830582640640" tvg-name="Minnesota [W] vs Mercyhurst [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Minnesota [W] vs Mercyhurst [W] | WNCAAB
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNDFHen2NQqt2J.m3u8?txSecret=37fabbad7916210b4d811bacdffb4710&txTime=6B273C31
+#EXTINF:-1 tvg-id="ic_920748419302387712" tvg-name="Texas A&M Corpus Christi Islanders (W) vs Lamar Women" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Texas A&M Corpus Christi Islanders (W) vs Lamar Women | WNCAAB
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNDFJ9MGgeao1x.m3u8?txSecret=4802985092adb9e81b971488b6979716&txTime=6B27399D
+#EXTINF:-1 tvg-id="ic_920802663216775168" tvg-name="Augsburg am. vs Union am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Augsburg am. vs Union am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_920787555639988224" tvg-name="Greuther Fürth am. vs Paderborn am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Greuther Fürth am. vs Paderborn am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_920802663170637824" tvg-name="Arminia am. vs Freiburg am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Arminia am. vs Freiburg am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
