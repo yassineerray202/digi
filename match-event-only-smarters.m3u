@@ -1,7 +1,13 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_920885618211680256" tvg-name="Addis Ketema FC vs Sululta Ketema" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Addis Ketema FC vs Sululta Ketema | Ethiopia Higher League
-https://pulltx.klmysrmyy.com/live/sd-6MxgagYRW5z7JPHVg2.m3u8?txSecret=8030b8f9c938009eaa834917e17fe91e&txTime=6B28CBCD
-#EXTINF:-1 tvg-id="ic_921239283694858240" tvg-name="Werder am. vs Stuttgart am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Werder am. vs Stuttgart am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921103392477347840" tvg-name="Sepahan SC vs Aluminium Arak" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Sepahan SC vs Aluminium Arak | Iran Pro League
+https://pullws-ai.yiom1.com/sport/202_6036439_1/playlist.m3u8?wsSecret=f15fe568c08aae5c14e25c5324bbbbe3&wsABSTime=6B292B6D
+#EXTINF:-1 tvg-id="ic_920911376627896320" tvg-name="Al Nahda Al Buraimi vs Sohar" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Nahda Al Buraimi vs Sohar | Oman Sultan Cup
+https://pullws-ai.yiom1.com/sport/202_6164169_1/playlist.m3u8?wsSecret=511ee640378db57749fee6421a4406ed&wsABSTime=6B2936AD
+#EXTINF:-1 tvg-id="ic_919596541906612224" tvg-name="SC Bengaluru vs Quess East Bengal FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",SC Bengaluru vs Quess East Bengal FC | India Super League
+https://pulltx.klmysrmyy.com/live/sd-6MxjK4UHe9xSXMg96n.m3u8?txSecret=2643306097b332f582af3933e8370610&txTime=6B292EF1
+#EXTINF:-1 tvg-id="ic_920880144137416704" tvg-name="Persib Bandung vs Johor Darul Takzim FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persib Bandung vs Johor Darul Takzim FC | ASEAN Club Championship
+https://pullws-ai.yiom1.com/sport/202_5781145_1/playlist.m3u8?wsSecret=71ab92c8340d8d90dd7098124c1e3cea&wsABSTime=6B292AB9
+#EXTINF:-1 tvg-id="ic_921166083816488960" tvg-name="Jessika Ponchet vs Anna-Lena Friedsam" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Jessika Ponchet vs Anna-Lena Friedsam | WTA Limoges
+https://pulltx.klmysrmyy.com/live/sd-6Smqc1paEfuxAbkhQz.m3u8?txSecret=e59e33fc5b47ded439e811075b09ce73&txTime=6B292D89
+#EXTINF:-1 tvg-id="ic_921344976728985600" tvg-name="Hertha am. vs Dynamo Dresden am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Hertha am. vs Dynamo Dresden am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_921239284093317120" tvg-name="Ingolstadt am. vs Alemannia am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Ingolstadt am. vs Alemannia am. | Short-Soccer League-2 5x5 - 24 mins
-https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
