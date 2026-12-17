@@ -1,13 +1,25 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_921103392477347840" tvg-name="Sepahan SC vs Aluminium Arak" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Sepahan SC vs Aluminium Arak | Iran Pro League
-https://pullws-ai.yiom1.com/sport/202_6036439_1/playlist.m3u8?wsSecret=f15fe568c08aae5c14e25c5324bbbbe3&wsABSTime=6B292B6D
-#EXTINF:-1 tvg-id="ic_920911376627896320" tvg-name="Al Nahda Al Buraimi vs Sohar" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Nahda Al Buraimi vs Sohar | Oman Sultan Cup
-https://pullws-ai.yiom1.com/sport/202_6164169_1/playlist.m3u8?wsSecret=511ee640378db57749fee6421a4406ed&wsABSTime=6B2936AD
-#EXTINF:-1 tvg-id="ic_919596541906612224" tvg-name="SC Bengaluru vs Quess East Bengal FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",SC Bengaluru vs Quess East Bengal FC | India Super League
-https://pulltx.klmysrmyy.com/live/sd-6MxjK4UHe9xSXMg96n.m3u8?txSecret=2643306097b332f582af3933e8370610&txTime=6B292EF1
-#EXTINF:-1 tvg-id="ic_920880144137416704" tvg-name="Persib Bandung vs Johor Darul Takzim FC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Persib Bandung vs Johor Darul Takzim FC | ASEAN Club Championship
-https://pullws-ai.yiom1.com/sport/202_5781145_1/playlist.m3u8?wsSecret=71ab92c8340d8d90dd7098124c1e3cea&wsABSTime=6B292AB9
-#EXTINF:-1 tvg-id="ic_921166083816488960" tvg-name="Jessika Ponchet vs Anna-Lena Friedsam" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Jessika Ponchet vs Anna-Lena Friedsam | WTA Limoges
-https://pulltx.klmysrmyy.com/live/sd-6Smqc1paEfuxAbkhQz.m3u8?txSecret=e59e33fc5b47ded439e811075b09ce73&txTime=6B292D89
-#EXTINF:-1 tvg-id="ic_921344976728985600" tvg-name="Hertha am. vs Dynamo Dresden am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Hertha am. vs Dynamo Dresden am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_919161308635803648" tvg-name="Wisla Plock SA vs Lech Poznan" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Wisla Plock SA vs Lech Poznan | Polish Ekstraklasa
+https://pullws-ai.yiom1.com/sport/202_5539118_1/playlist.m3u8?wsSecret=886befec93eb43a19ca97d3672b90321&wsABSTime=6B297979
+#EXTINF:-1 tvg-id="ic_920280243879899136" tvg-name="Cadiz vs Gijon" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Cadiz vs Gijon | Spanish Copa Del Rey
+https://pulltx.klmysrmyy.com/live/hd-en-6Mxjopr4K9ypiv2uAN.m3u8?txSecret=9844b011dffdf7d585a23a5d6224aa55&txTime=6B2966F5
+#EXTINF:-1 tvg-id="ic_920280244399927296" tvg-name="Andorra vs Tenerife" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Andorra vs Tenerife | Spanish Copa Del Rey
+https://pulltx.klmysrmyy.com/live/hd-en-6Mxjopr4K7nLrSCz1U.m3u8?txSecret=986614ec68462d74c242c55534e30778&txTime=6B2966F5
+#EXTINF:-1 tvg-id="ic_920509865674534912" tvg-name="Uniao de Leiria vs FC Porto" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Uniao de Leiria vs FC Porto | Portugese Taca De Cup
+https://pulltx.klmysrmyy.com/live/sd-6Mxjobpo9FoQNnyTF4.m3u8?txSecret=5965e0d9d1de03f3bfb9b7956d95abaf&txTime=6B2976E5
+#EXTINF:-1 tvg-id="ic_920293742123282432" tvg-name="Excelsior vs NEC Nijmegen" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Excelsior vs NEC Nijmegen | Dutch KNVB Beker
+https://pullws-ai.yiom1.com/sport/202_5999540_2/playlist.m3u8?wsSecret=e376d7c125441d50ad1be0bb9ec810a5&wsABSTime=6B296A3D
+#EXTINF:-1 tvg-id="ic_918890458376335360" tvg-name="Asvel Basket vs BC Dubai" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Asvel Basket vs BC Dubai | Euroleague
+https://pullws-ai.yiom1.com/sport/201_5786354_1/playlist.m3u8?wsSecret=fd9ae711a589fb3f94340bdfb0288e65&wsABSTime=6B29775D
+#EXTINF:-1 tvg-id="ic_918896211866808320" tvg-name="Fenerbahce Istanbul vs Maccabi Tel-Aviv" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Fenerbahce Istanbul vs Maccabi Tel-Aviv | Euroleague
+https://pulltx.klmysrmyy.com/live/sd-6wXrniyEFYEhxNwKmg.m3u8?txSecret=b8fcc8cf59617417249a8356d12824a6&txTime=6B297721
+#EXTINF:-1 tvg-id="ic_918890458120519680" tvg-name="Hapoel Tel Aviv vs Zalgiris" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Hapoel Tel Aviv vs Zalgiris | Euroleague
+https://pullws-ai.yiom1.com/sport/201_5786353_2/playlist.m3u8?wsSecret=eab0abb354a27f62dbec465141e47b5b&wsABSTime=6B296C95
+#EXTINF:-1 tvg-id="ic_920742324689268736" tvg-name="KK Samobor vs KK Zadar" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",KK Samobor vs KK Zadar | Croatia Croatian A-1 League
+https://pullws-ai.yiom1.com/sport/201_5793508_1/playlist.m3u8?wsSecret=e6c325959365464418ee8e155a34655f&wsABSTime=6B2968D5
+#EXTINF:-1 tvg-id="ic_920748418727776256" tvg-name="Nanterre vs Le Mans Sarthe Basket" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Nanterre vs Le Mans Sarthe Basket | France - LNB Elite
+https://pullws-ai.yiom1.com/sport/201_5824407_1/playlist.m3u8?wsSecret=02502da2a365a672dfad612d55e5c77f&wsABSTime=6B297799
+#EXTINF:-1 tvg-id="ic_921420477455728640" tvg-name="Bayer am. vs Dynamo Dresden am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Bayer am. vs Dynamo Dresden am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
+#EXTINF:-1 tvg-id="ic_921420478655361024" tvg-name="St Pauli am. vs Braunschweig am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",St Pauli am. vs Braunschweig am. | Short-Soccer League-2 5x5 - 24 mins
+https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
