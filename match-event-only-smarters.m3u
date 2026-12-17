@@ -1,55 +1,7 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_918768695172726784" tvg-name="Bucaramanga vs Santa Fe" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Bucaramanga vs Santa Fe | Colombia Primera A, Apertura
-https://pullws-ai.yiom1.com/sport/202_6159523_1/playlist.m3u8?wsSecret=6563039138fa943c36801d8368a83f2e&wsABSTime=6B287425
-#EXTINF:-1 tvg-id="ic_920672411731652608" tvg-name="Palmeiras SP （W） vs Ferroviaria SP (W)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Palmeiras SP （W） vs Ferroviaria SP (W) | Brazil - Paulista Women
-https://pullws-ai.yiom1.com/sport/202_6171022_1/playlist.m3u8?wsSecret=53bf65e6c1d1643a98338c81f11c822f&wsABSTime=6B286A11
-#EXTINF:-1 tvg-id="ic_920566343773057024" tvg-name="Brooklyn vs Mavericks" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Brooklyn vs Mavericks | USA NBA
-https://pulltx.klmysrmyy.com/live/hd-en-6wXrYB2qjKWBQxERca.m3u8?txSecret=c9629a66c8b08c228384f7bc340b7e00&txTime=6B2870DD
-#EXTINF:-1 tvg-id="ic_920921952762589184" tvg-name="Toronto vs San Antonio" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Toronto vs San Antonio | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5781209_1/playlist.m3u8?wsSecret=4369f524d985da92b3e63a8bf65e6ed1&wsABSTime=6B2872F9
-#EXTINF:-1 tvg-id="ic_920773342393634816" tvg-name="Boston vs Washington" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Boston vs Washington | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5781210_1/playlist.m3u8?wsSecret=fb4432922a5504673a02f6810770a3bb&wsABSTime=6B286BF1
-#EXTINF:-1 tvg-id="ic_920788598671118336" tvg-name="Charlotte Hornets vs LA Clippers" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Charlotte Hornets vs LA Clippers | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5781218_2/playlist.m3u8?wsSecret=b6d5c254ad5b968d3849652c55bb0fc1&wsABSTime=6B286CA5
-#EXTINF:-1 tvg-id="ic_920792984445120512" tvg-name="Detroit vs Phoenix Suns" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Detroit vs Phoenix Suns | USA NBA
-https://pulltx.klmysrmyy.com/live/hd-en-6wXrYB2qjHJhYUQWTg.m3u8?txSecret=3e197bc22cfa300be79a2e90fc6b88d5&txTime=6B2869D5
-#EXTINF:-1 tvg-id="ic_920815198024331264" tvg-name="Indiana vs Golden State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Indiana vs Golden State | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5781212_1/playlist.m3u8?wsSecret=bb7e182b81fff7f1741e10b6c3b2768a&wsABSTime=6B286B3D
-#EXTINF:-1 tvg-id="ic_920921952519319553" tvg-name="Orlando vs Cleveland Cavaliers" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Orlando vs Cleveland Cavaliers | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5781217_2/playlist.m3u8?wsSecret=04d8a4449f18b93dd8d5aaca0b90296b&wsABSTime=6B286D1D
-#EXTINF:-1 tvg-id="ic_920458195280134144" tvg-name="Uniceub Brb Brasilia vs Aerco Osasco" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Uniceub Brb Brasilia vs Aerco Osasco | Brazil NBB
-https://pullws-ai.yiom1.com/sport/201_5783911_1/playlist.m3u8?wsSecret=3ac49a40e664c25f297d280ffe956cd7&wsABSTime=6B286921
-#EXTINF:-1 tvg-id="ic_920788598574575616" tvg-name="W. Kentucky vs Lipscomb" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",W. Kentucky vs Lipscomb | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2pngh1WUeu926a.m3u8?txSecret=889b348edef9a277e02030be992633d1&txTime=6B287605
-#EXTINF:-1 tvg-id="ic_920788598654267392" tvg-name="Chattanooga vs SC Upstate Spartans" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Chattanooga vs SC Upstate Spartans | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t6etJ3vyDopLn.m3u8?txSecret=ffb1dcd6faa1e6d846e17ee13e380b3c&txTime=6B2875C9
-#EXTINF:-1 tvg-id="ic_920752365748195328" tvg-name="South Florida Bulls vs Alabama Crimson Tide" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",South Florida Bulls vs Alabama Crimson Tide | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wRKPjVfJoepgE.m3u8?txSecret=87575186f80b0640fa663e5f3318137d&txTime=6B286FB1
-#EXTINF:-1 tvg-id="ic_920755462289518592" tvg-name="Ball State vs Ohio" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Ball State vs Ohio | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t5BaonkmXZNWa.m3u8?txSecret=351a1c61ad1b5648ae30a8a0d3c8bdcd&txTime=6B287065
-#EXTINF:-1 tvg-id="ic_920755462419542016" tvg-name="UCF vs FIU Panthers" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",UCF vs FIU Panthers | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t3gGgGXf8S8Yn.m3u8?txSecret=6b131e8bcaed0810fd69d8394ac98802&txTime=6B286FB1
-#EXTINF:-1 tvg-id="ic_920755462495076352" tvg-name="Toledo vs Oakland" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Toledo vs Oakland | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wPsRbEEUJZput.m3u8?txSecret=acc153aa56616e46de45978bf04c8ff2&txTime=6B286FB1
-#EXTINF:-1 tvg-id="ic_920755462495105024" tvg-name="Bowling Green vs MIAMI (OH)" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Bowling Green vs MIAMI (OH) | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wP7mZfbnaq85t.m3u8?txSecret=b7d898b0ffeced8f21ce3e3702fa16be&txTime=6B287119
-#EXTINF:-1 tvg-id="ic_920755462734180352" tvg-name="West Virginia Mountaineers vs Northern Arizona" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",West Virginia Mountaineers vs Northern Arizona | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2t5B5hmiM55Yi2.m3u8?txSecret=5452f9dfe997ea964c4e8827aaf4f39c&txTime=6B287065
-#EXTINF:-1 tvg-id="ic_920758381550333952" tvg-name="Marshall vs Old Dominion" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Marshall vs Old Dominion | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2poRLwdU79PpnA.m3u8?txSecret=01d0b49b7da5f8395d0aea15f3620977&txTime=6B287119
-#EXTINF:-1 tvg-id="ic_920785277071683584" tvg-name="St Bonaventure vs Albany" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",St Bonaventure vs Albany | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2pssRnYYJELUpn.m3u8?txSecret=808c653af3a6c42c0381ae7c6bdf6da4&txTime=6B286FB1
-#EXTINF:-1 tvg-id="ic_920752363520946176" tvg-name="Georgetown vs S. H. Pioneers" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Georgetown vs S. H. Pioneers | USA NCAA Men
-https://pullws-ai.yiom1.com/sport/201_5963451_1/playlist.m3u8?wsSecret=1589872d05966574c65a86acfc99e6ce&wsABSTime=6B2868E5
-#EXTINF:-1 tvg-id="ic_920752365664301056" tvg-name="Buffalo vs Akron" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Buffalo vs Akron | USA NCAA Men
-https://pullws-ai.yiom1.com/sport/201_5963460_1/playlist.m3u8?wsSecret=17f463d6b5a0e57dad67612e87393c9d&wsABSTime=6B2868E5
-#EXTINF:-1 tvg-id="ic_920752365823684608" tvg-name="Temple vs Dartmouth" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Temple vs Dartmouth | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2wPsasixhqyMVY.m3u8?txSecret=a6a3657ae9af5f861807315081ff315c&txTime=6B286741
-#EXTINF:-1 tvg-id="ic_920755462616674304" tvg-name="Rutgers Scarlet Knights vs Saint Peters" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Rutgers Scarlet Knights vs Saint Peters | USA NCAA Men
-https://pullws-ai.yiom1.com/sport/201_5963464_1/playlist.m3u8?wsSecret=a7abb4a8be7d527833cec1f188f6a6e2&wsABSTime=6B2868A9
-#EXTINF:-1 tvg-id="ic_921072428757839872" tvg-name="South Carolina (Wom) vs Albany Women" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",South Carolina (Wom) vs Albany Women | WNCAAB
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNEk74G1m9kTiW.m3u8?txSecret=942a73f259dd55f325ba8ef935029952&txTime=6B287119
-#EXTINF:-1 tvg-id="ic_921141133487439872" tvg-name="Union am. vs Hannover am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Union am. vs Hannover am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_920885618211680256" tvg-name="Addis Ketema FC vs Sululta Ketema" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Addis Ketema FC vs Sululta Ketema | Ethiopia Higher League
+https://pulltx.klmysrmyy.com/live/sd-6MxgagYRW5z7JPHVg2.m3u8?txSecret=8030b8f9c938009eaa834917e17fe91e&txTime=6B28CBCD
+#EXTINF:-1 tvg-id="ic_921239283694858240" tvg-name="Werder am. vs Stuttgart am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Werder am. vs Stuttgart am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_921141134359891968" tvg-name="Freiburg am. vs Darmstadt am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Freiburg am. vs Darmstadt am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921239284093317120" tvg-name="Ingolstadt am. vs Alemannia am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Ingolstadt am. vs Alemannia am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
