@@ -1,25 +1,9 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_919161308635803648" tvg-name="Wisla Plock SA vs Lech Poznan" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Wisla Plock SA vs Lech Poznan | Polish Ekstraklasa
-https://pullws-ai.yiom1.com/sport/202_5539118_1/playlist.m3u8?wsSecret=886befec93eb43a19ca97d3672b90321&wsABSTime=6B297979
-#EXTINF:-1 tvg-id="ic_920280243879899136" tvg-name="Cadiz vs Gijon" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Cadiz vs Gijon | Spanish Copa Del Rey
-https://pulltx.klmysrmyy.com/live/hd-en-6Mxjopr4K9ypiv2uAN.m3u8?txSecret=9844b011dffdf7d585a23a5d6224aa55&txTime=6B2966F5
-#EXTINF:-1 tvg-id="ic_920280244399927296" tvg-name="Andorra vs Tenerife" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Andorra vs Tenerife | Spanish Copa Del Rey
-https://pulltx.klmysrmyy.com/live/hd-en-6Mxjopr4K7nLrSCz1U.m3u8?txSecret=986614ec68462d74c242c55534e30778&txTime=6B2966F5
-#EXTINF:-1 tvg-id="ic_920509865674534912" tvg-name="Uniao de Leiria vs FC Porto" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Uniao de Leiria vs FC Porto | Portugese Taca De Cup
-https://pulltx.klmysrmyy.com/live/sd-6Mxjobpo9FoQNnyTF4.m3u8?txSecret=5965e0d9d1de03f3bfb9b7956d95abaf&txTime=6B2976E5
-#EXTINF:-1 tvg-id="ic_920293742123282432" tvg-name="Excelsior vs NEC Nijmegen" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Excelsior vs NEC Nijmegen | Dutch KNVB Beker
-https://pullws-ai.yiom1.com/sport/202_5999540_2/playlist.m3u8?wsSecret=e376d7c125441d50ad1be0bb9ec810a5&wsABSTime=6B296A3D
-#EXTINF:-1 tvg-id="ic_918890458376335360" tvg-name="Asvel Basket vs BC Dubai" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Asvel Basket vs BC Dubai | Euroleague
-https://pullws-ai.yiom1.com/sport/201_5786354_1/playlist.m3u8?wsSecret=fd9ae711a589fb3f94340bdfb0288e65&wsABSTime=6B29775D
-#EXTINF:-1 tvg-id="ic_918896211866808320" tvg-name="Fenerbahce Istanbul vs Maccabi Tel-Aviv" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Fenerbahce Istanbul vs Maccabi Tel-Aviv | Euroleague
-https://pulltx.klmysrmyy.com/live/sd-6wXrniyEFYEhxNwKmg.m3u8?txSecret=b8fcc8cf59617417249a8356d12824a6&txTime=6B297721
-#EXTINF:-1 tvg-id="ic_918890458120519680" tvg-name="Hapoel Tel Aviv vs Zalgiris" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Hapoel Tel Aviv vs Zalgiris | Euroleague
-https://pullws-ai.yiom1.com/sport/201_5786353_2/playlist.m3u8?wsSecret=eab0abb354a27f62dbec465141e47b5b&wsABSTime=6B296C95
-#EXTINF:-1 tvg-id="ic_920742324689268736" tvg-name="KK Samobor vs KK Zadar" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",KK Samobor vs KK Zadar | Croatia Croatian A-1 League
-https://pullws-ai.yiom1.com/sport/201_5793508_1/playlist.m3u8?wsSecret=e6c325959365464418ee8e155a34655f&wsABSTime=6B2968D5
-#EXTINF:-1 tvg-id="ic_920748418727776256" tvg-name="Nanterre vs Le Mans Sarthe Basket" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Nanterre vs Le Mans Sarthe Basket | France - LNB Elite
-https://pullws-ai.yiom1.com/sport/201_5824407_1/playlist.m3u8?wsSecret=02502da2a365a672dfad612d55e5c77f&wsABSTime=6B297799
-#EXTINF:-1 tvg-id="ic_921420477455728640" tvg-name="Bayer am. vs Dynamo Dresden am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Bayer am. vs Dynamo Dresden am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_920608676220596224" tvg-name="Xelaju MC vs Municipal" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Xelaju MC vs Municipal | Guatemala Liga Nacional Apertura
+https://pullws-ai.yiom1.com/sport/202_6168803_1/playlist.m3u8?wsSecret=e5700dc3f9dce85c5f925ba30563b390&wsABSTime=6B2994A9
+#EXTINF:-1 tvg-id="ic_921432675968155648" tvg-name="Auburn Women vs Jackson State Women" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Auburn Women vs Jackson State Women | WNCAAB
+https://pulltx.klmysrmyy.com/live/sd-6wXsnNFTvDda5wkozE.m3u8?txSecret=a4a395fd573711fe8794d9209cb00f2e&txTime=6B29A679
+#EXTINF:-1 tvg-id="ic_921473333001056256" tvg-name="Union am. vs Mainz am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Union am. vs Mainz am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_921420478655361024" tvg-name="St Pauli am. vs Braunschweig am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",St Pauli am. vs Braunschweig am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921473573779173376" tvg-name="Freiburg am. vs Hansa am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Freiburg am. vs Hansa am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
