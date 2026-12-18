@@ -74,7 +74,7 @@ const PLAY_SELECTORS = [
           // the red Arabic "جارية الآن" (Live now) control on a match card.
           // Discover those controls, inspect their card links, then click them
           // like a normal visitor and capture any popup/navigation/player iframe.
-          const liveControls = page.getByText(/جارية\\s*الآن|مباشر(?:\\s*الآن)?|live\\s*now/i);
+          const liveControls = page.getByText(/جارية\s*الآن|مباشر(?:\s*الآن)?|live\s*now/i);
           const liveCount = Math.min(await liveControls.count().catch(() => 0), 8);
           console.log('Live-now controls found: ' + liveCount + ' on ' + task.url.split('?')[0]);
           for (let i = 0; i < liveCount; i++) {
