@@ -20,10 +20,10 @@ for i,(event,url,ref) in enumerate(accepted,1):
  if ref: lines.append("#EXTVLCOPT:http-referrer="+ref)
  lines.append("#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36")
  lines.append(url)
-Path("live.m3u").write_text("\\n".join(lines)+"\\n",encoding="utf-8")
-Path("live-smarters.m3u").write_text("\\n".join(x for x in lines if not x.startswith("#EXTVLCOPT:"))+"\\n",encoding="utf-8")
+Path("live.m3u").write_text("\n".join(lines)+"\n",encoding="utf-8")
+Path("live-smarters.m3u").write_text("\n".join(x for x in lines if not x.startswith("#EXTVLCOPT:"))+"\n",encoding="utf-8")
 report=["LIVE playlist refresh",f"Candidates: {len(items)}",f"Validated direct HLS: {len(accepted)}",f"Rejected: {len(rejected)}","Schedule: every 5 minutes (best-effort)."]
 for i,(event,url,ref) in enumerate(accepted,1): report.append(f"LIVE {i}: {event} — {extract_hls.report_url(url)}")
 for url,msg in rejected[:10]: report.append(f"Rejected {extract_hls.report_url(url)}: {msg}")
 if not accepted: report.append("No validated direct HLS stream captured on this run.")
-Path("live.txt").write_text("\\n".join(report)+"\\n",encoding="utf-8");print("\\n".join(report))
+Path("live.txt").write_text("\n".join(report)+"\n",encoding="utf-8");print("\n".join(report))
