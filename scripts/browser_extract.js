@@ -70,6 +70,72 @@ const PLAY_SELECTORS = [
           await page.goto(task.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
           await page.waitForTimeout(1800);
 
+          // Sports-event pages often expose the player only after the user taps
+          // the red Arabic "جارية الآن" (Live now) control on a match card.
+          // Discover those controls, inspect their card links, then click them
+          // like a normal visitor and capture any popup/navigation/player iframe.
+          const liveControls = page.getByText(/جارية\\s*الآن|مباشر(?:\\s*الآن)?|live\\s*now/i);
+          const liveCount = Math.min(await liveControls.count().catch(() => 0), 8);
+          console.log('Live-now controls found: ' + liveCount + ' on ' + task.url.split('?')[0]);
+          for (let i = 0; i < liveCount; i++) {
+            try {
+              const control = liveControls.nth(i);
+              if (!(await control.isVisible().catch(() => false))) continue;
+              const cardLinks = await control.evaluate(el => {
+                let node = el;
+                for (let n = 0; n < 6 && node; n++, node = node.parentElement) {
+                  const text = (node.innerText || '').trim();
+                  if (text.length > 25 && text.length < 1800) {
+                    const links = Array.from(node.querySelectorAll('a[href]')).map(a => a.href);
+                    if (links.length || node.querySelector('button,[role="button"]')) return links;
+                  }
+                }
+                return [];
+              }).catch(() => []);
+              for (const href of cardLinks) {
+                if (/^https?:/i.test(href) && href !== task.url &&
+                    !visitedPages.has(href) && !queue.some(x => x.url === href) &&
+                    pageCount + queue.length < maxPlayerPages) {
+                  queue.push({ url: href, referer: task.url, depth: task.depth + 1 });
+                }
+              }
+
+              const popupPromise = page.waitForEvent('popup', { timeout: 1800 }).catch(() => null);
+              await control.click({ timeout: 1800 }).catch(() => {});
+              const popup = await popupPromise;
+              if (popup) {
+                popup.setDefaultTimeout(1800);
+                popup.on('request', req => {
+                  try { record(req.url(), req.headers()['referer'] || task.url, '', req.resourceType()); } catch (_) {}
+                });
+                popup.on('response', res => {
+                  try {
+                    const h = res.headers();
+                    record(res.url(), res.request().headers()['referer'] || task.url,
+                      h['content-type'] || '', res.request().resourceType(), res.status());
+                  } catch (_) {}
+                });
+                await popup.waitForLoadState('domcontentloaded', { timeout: 8000 }).catch(() => {});
+                await popup.waitForTimeout(2500);
+                const popupUrl = popup.url();
+                if (/^https?:/i.test(popupUrl) && popupUrl !== 'about:blank' &&
+                    !visitedPages.has(popupUrl) && pageCount + queue.length < maxPlayerPages) {
+                  queue.push({ url: popupUrl, referer: task.url, depth: task.depth + 1 });
+                }
+                await popup.close().catch(() => {});
+              } else {
+                await page.waitForTimeout(1200);
+                if (page.url() !== task.url && /^https?:/i.test(page.url()) &&
+                    !visitedPages.has(page.url()) && pageCount + queue.length < maxPlayerPages) {
+                  queue.push({ url: page.url(), referer: task.url, depth: task.depth + 1 });
+                  await page.goto(task.url, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => {});
+                }
+              }
+            } catch (err) {
+              console.log('Live control click note: ' + String(err).slice(0, 140));
+            }
+          }
+
           // Collect player/embed destinations from visible links and iframe sources.
           // Only follow same-origin or clearly player-related HTTP(S) links.
           if (task.depth < 2 && queue.length + pageCount < maxPlayerPages) {
