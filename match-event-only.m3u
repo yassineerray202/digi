@@ -1,5 +1,23 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_921616769859547136" tvg-name="Stuttgart am. vs Hamburger am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Stuttgart am. vs Hamburger am. | Short-Soccer League-1 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_919294696269148160" tvg-name="Al Taawoun Buraidah vs AL Faisaly" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Taawoun Buraidah vs AL Faisaly | Saudi Arabia Professional League
+https://pullws-ai.yiom1.com/sport/202_5725355_2/playlist.m3u8?wsSecret=0ebc59c52eefbbb2b143b419e05d1021&wsABSTime=6B2A8E09
+#EXTINF:-1 tvg-id="ic_921184082229264384" tvg-name="Star City vs Brunei" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Star City vs Brunei | Malaysia Super League
+https://pullws-ai.yiom1.com/sport/202_5786282_1/playlist.m3u8?wsSecret=b595cc30700624b15da9d0705df82cf4&wsABSTime=6B2A747D
+#EXTINF:-1 tvg-id="ic_921325739272634368" tvg-name="Al Quwa Al Jawiya vs Naft Al Wasat" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Quwa Al Jawiya vs Naft Al Wasat | Iraq Cup
+https://pullws-ai.yiom1.com/sport/202_6171137_1/playlist.m3u8?wsSecret=f60cb511a6a01e39838f39591f998b41&wsABSTime=6B2A8C65
+#EXTINF:-1 tvg-id="ic_920880145802588160" tvg-name="Al Qadsia SC vs Al-Sahel(SYR)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Qadsia SC vs Al-Sahel(SYR) | Kuwait - Premier League
+https://pullws-ai.yiom1.com/sport/202_5830949_1/playlist.m3u8?wsSecret=e5f2e944edb6ee8461f98c1fbbdb16cc&wsABSTime=6B2A882D
+#EXTINF:-1 tvg-id="ic_921072427952607232" tvg-name="BC Akhaltsikhe vs Vera Tbilisi" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",BC Akhaltsikhe vs Vera Tbilisi | Georgia Primera Division
+https://pullws-ai.yiom1.com/sport/201_6176209_1/playlist.m3u8?wsSecret=24a070c9404a62552cf068fd0661db77&wsABSTime=6B2A8B39
+#EXTINF:-1 tvg-id="ic_921511701353136128" tvg-name="Ekaterina Alexandrova vs Alice Tubello" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Ekaterina Alexandrova vs Alice Tubello | WTA Limoges
+http://pullal-ai.njyg56.com/live/sd-6Smqc1pa4w3TVJSAza.m3u8?auth_key=1797951285-0-0-a9cc94923e838e29414d3486d0f28738
+#EXTINF:-1 tvg-id="ic_921410897074032640" tvg-name="Shuai Zhang vs Jenny Lim" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Shuai Zhang vs Jenny Lim | WTA Limoges
+http://pullal-ai.njyg56.com/live/sd-6Smqc1pa5K2GC6hLXY.m3u8?auth_key=1797946785-0-0-352071fb6624851cf479a4a27b45953c
+#EXTINF:-1 tvg-id="ic_921526945324560384" tvg-name="Santiago De La Fuente vs Francisco Fontes Damorim" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Santiago De La Fuente vs Francisco Fontes Damorim | Challenger Blumenau
+http://pullal-ai.njyg56.com/live/sd-6Smqc1opvK5iBsndCJ.m3u8?auth_key=1797951225-0-0-cd4cf9736f04f21236967b046b33ab5e
+#EXTINF:-1 tvg-id="ic_921619275666780160" tvg-name="Tosetto / Zanellato vs Cardozo / Cardozo" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Tosetto / Zanellato vs Cardozo / Cardozo | Challenger Blumenau, Doubles
+http://pullal-ai.njyg56.com/live/sd-6Smqc1oov9F7DSetk6.m3u8?auth_key=1797948945-0-0-7d72d9e8ad8705a54803663d2a27aeb8
+#EXTINF:-1 tvg-id="ic_921714921866358784" tvg-name="Bayer am. vs Eintracht am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Bayer am. vs Eintracht am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_921616769901424640" tvg-name="Alemannia am. vs Bochum am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Alemannia am. vs Bochum am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921714921400791040" tvg-name="St Pauli am. vs Kaiserslautern am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",St Pauli am. vs Kaiserslautern am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
