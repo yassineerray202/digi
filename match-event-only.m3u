@@ -1,13 +1,5 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="ic_921214071704252416" tvg-name="Denver vs Atlanta" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Denver vs Atlanta | USA NBA
-https://pulltx.klmysrmyy.com/live/hd-en-6wXrYB2rERXDqQiFR8.m3u8?txSecret=63a0c927a8a808452839c7fa8e438a56&txTime=6B29D7B1
-#EXTINF:-1 tvg-id="ic_921214071746170880" tvg-name="Philadelphia vs Mavericks" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Philadelphia vs Mavericks | USA NBA
-https://pullws-ai.yiom1.com/sport/201_5786373_2/playlist.m3u8?wsSecret=f74dc2360f58041b7349f5e0235adb73&wsABSTime=6B29D955
-#EXTINF:-1 tvg-id="ic_921257305717469184" tvg-name="Indiana vs Blazers" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Indiana vs Blazers | USA NBA
-https://pulltx.klmysrmyy.com/live/hd-en-6wXrYB2rEM8G6T4R7L.m3u8?txSecret=f85f4cbd6368e411772a150982e40949&txTime=6B29BB55
-#EXTINF:-1 tvg-id="ic_920631278167158784" tvg-name="Malvin vs Goes" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Malvin vs Goes | Uruguay League
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNAJ24Z269W94J.m3u8?txSecret=c9925eff62559c39a195dbf484589913&txTime=6B29C43D
-#EXTINF:-1 tvg-id="ic_921103470059388928" tvg-name="Duke vs Grambling State" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Duke vs Grambling State | USA NCAA Men
-https://pulltx.klmysrmyy.com/live/sd-6wXs2ppvVJ5ifmNdAe.m3u8?txSecret=8d285be0d1ac62b3016dbd0eb7ab5810&txTime=6B29CF7D
-#EXTINF:-1 tvg-id="ic_921445664968511488" tvg-name="Utah Valley [W] vs UC Davis (Wom)" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Utah Valley [W] vs UC Davis (Wom) | WNCAAB
-https://pulltx.klmysrmyy.com/live/sd-6wXsnNFTuv3j879Um4.m3u8?txSecret=124f871ac120375883811d698ce44a03&txTime=6B29CF41
+#EXTINF:-1 tvg-id="ic_921616769859547136" tvg-name="Stuttgart am. vs Hamburger am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Stuttgart am. vs Hamburger am. | Short-Soccer League-1 5x5 - 24 mins
+https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
+#EXTINF:-1 tvg-id="ic_921616769901424640" tvg-name="Alemannia am. vs Bochum am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Alemannia am. vs Bochum am. | Short-Soccer League-2 5x5 - 24 mins
+https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
