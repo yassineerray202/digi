@@ -11,8 +11,8 @@ https://cdnlivetv.tv/secure/api/v1/6add40ae2d4a99e07363c318/playlist.m3u8?REDACT
   Playlist request failed: HTTPError: HTTP Error 503: Service Unavailable | provider-cap
 
 https://daddylivetv.top/watch.php?id=91
-No new working candidate was found. Kept 1 previous entry/entries after revalidation.
+No new working candidate was found. Kept 0 previous entry/entries after revalidation. Removed 1 expired or unreachable previous entry/entries.
 No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration.
+https://chunk.tvnow247.today/api/proxy/playlist?REDACTED: Playlist request failed: HTTPError: HTTP Error 502: Bad Gateway | upstream error
 
-
-Checked 3 source page(s); validated 1 new link(s); kept 1 previous link(s); playlist now has 3 entr(y/ies).
+Checked 3 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 2 entr(y/ies).
