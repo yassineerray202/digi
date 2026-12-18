@@ -1,23 +1,41 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="ic_919294696269148160" tvg-name="Al Taawoun Buraidah vs AL Faisaly" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Taawoun Buraidah vs AL Faisaly | Saudi Arabia Professional League
-https://pullws-ai.yiom1.com/sport/202_5725355_2/playlist.m3u8?wsSecret=0ebc59c52eefbbb2b143b419e05d1021&wsABSTime=6B2A8E09
-#EXTINF:-1 tvg-id="ic_921184082229264384" tvg-name="Star City vs Brunei" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Star City vs Brunei | Malaysia Super League
-https://pullws-ai.yiom1.com/sport/202_5786282_1/playlist.m3u8?wsSecret=b595cc30700624b15da9d0705df82cf4&wsABSTime=6B2A747D
+http://pullal-ai.njyg56.com/live/hd-en-6MwarmChymGxrJbFca.m3u8?auth_key=1797952185-0-0-8117cdf9ae2a9e84b0e75a29f1b10682
+#EXTINF:-1 tvg-id="ic_918075119791009792" tvg-name="Farul Constanta vs FC Arges Pitesti" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Farul Constanta vs FC Arges Pitesti | Romanian Liga 1
+http://pullal-ai.njyg56.com/live/hd-en-6MweaAWBy9wkJZDdJW.m3u8?auth_key=1797954705-0-0-8419ad081803c0fe968add9352f54be2
+#EXTINF:-1 tvg-id="ic_921378063219228672" tvg-name="Pyramids vs AL Hilal Omdurman" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Pyramids vs AL Hilal Omdurman | CAF Champions League
+https://pullws-ai.yiom1.com/sport/202_6047002_1/playlist.m3u8?wsSecret=166bcc2cb0acd8b2298f35b7379914fd&wsABSTime=6B2A9E71
+#EXTINF:-1 tvg-id="ic_921235140192342016" tvg-name="Aali vs Budaiya" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Aali vs Budaiya | Bahrain Kings Cup
+https://pullws-ai.yiom1.com/sport/202_6100561_1/playlist.m3u8?wsSecret=1f5e25b0b843ba5b9a05c40452b30fc5&wsABSTime=6B2A927D
+#EXTINF:-1 tvg-id="ic_921236701144518656" tvg-name="Sitra vs Al Bahrain SC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Sitra vs Al Bahrain SC | Bahrain Kings Cup
+https://pullws-ai.yiom1.com/sport/202_6100560_1/playlist.m3u8?wsSecret=afcac3736dd8d5ee1fe64553a7b08266&wsABSTime=6B2A91C9
+#EXTINF:-1 tvg-id="ic_921323928570662912" tvg-name="AL Salt vs AL Faisaly (Jor)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",AL Salt vs AL Faisaly (Jor) | Jordan Cup
+http://pullal-ai.njyg56.com/live/sd-6Mxjp3n7kVGPA52KSE.m3u8?auth_key=1797955185-0-0-71f143b176e1034e287073717fb2cbae
+#EXTINF:-1 tvg-id="ic_921321466388377600" tvg-name="AL Ain FC vs Al Sadd SC" tvg-logo="https://livelive24.com/fav.png" group-title="Football",AL Ain FC vs Al Sadd SC | Qatar-UAE Super Cup
+https://pullws-ai.yiom1.com/sport/202_6166537_1/playlist.m3u8?wsSecret=06c2234f6df2ec9200e1f4fcc5521bd3&wsABSTime=6B2A9E71
 #EXTINF:-1 tvg-id="ic_921325739272634368" tvg-name="Al Quwa Al Jawiya vs Naft Al Wasat" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Quwa Al Jawiya vs Naft Al Wasat | Iraq Cup
-https://pullws-ai.yiom1.com/sport/202_6171137_1/playlist.m3u8?wsSecret=f60cb511a6a01e39838f39591f998b41&wsABSTime=6B2A8C65
+http://pullal-ai.njyg56.com/live/sd-6MxgagYT1rR11WdxvS.m3u8?auth_key=1797951645-0-0-160f6e340ad6f56b40ae90894e3e4363
+#EXTINF:-1 tvg-id="ic_921205108786921472" tvg-name="FC Binga vs african elite" tvg-logo="https://livelive24.com/fav.png" group-title="Football",FC Binga vs african elite | Mali - Premier Division
+http://pullal-ai.njyg56.com/live/sd-6Mxjp3tnHvydAWbt6z.m3u8?auth_key=1797955065-0-0-afed45b539a5eee2f1ae63ad81daeb64
 #EXTINF:-1 tvg-id="ic_920880145802588160" tvg-name="Al Qadsia SC vs Al-Sahel(SYR)" tvg-logo="https://livelive24.com/fav.png" group-title="Football",Al Qadsia SC vs Al-Sahel(SYR) | Kuwait - Premier League
-https://pullws-ai.yiom1.com/sport/202_5830949_1/playlist.m3u8?wsSecret=e5f2e944edb6ee8461f98c1fbbdb16cc&wsABSTime=6B2A882D
+https://pullws-ai.yiom1.com/sport/202_5830949_1/playlist.m3u8?wsSecret=e541fb390a1a6bf8d3c949d66dc1c78f&wsABSTime=6B2A9DF9
+#EXTINF:-1 tvg-id="ic_921076976243208192" tvg-name="Trabzonspor vs Galatasaray" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Trabzonspor vs Galatasaray | Turkey TBSL
+http://pullal-ai.njyg56.com/live/sd-6wXro1JR7Afte4SXmY.m3u8?auth_key=1797955065-0-0-87b808473e4581cda36bceb228d83bce
+#EXTINF:-1 tvg-id="ic_921072428363575296" tvg-name="BC Brno vs Plzen" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",BC Brno vs Plzen | Czech National Basketball League
+https://pullws-ai.yiom1.com/sport/201_5886910_1/playlist.m3u8?wsSecret=e8077ccbe2d97256ff8acfe544d821d9&wsABSTime=6B2A9949
 #EXTINF:-1 tvg-id="ic_921072427952607232" tvg-name="BC Akhaltsikhe vs Vera Tbilisi" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",BC Akhaltsikhe vs Vera Tbilisi | Georgia Primera Division
 https://pullws-ai.yiom1.com/sport/201_6176209_1/playlist.m3u8?wsSecret=24a070c9404a62552cf068fd0661db77&wsABSTime=6B2A8B39
+#EXTINF:-1 tvg-id="ic_921072428648787968" tvg-name="Gallardo Ankara Women vs TED Ankara Kolejliler [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Gallardo Ankara Women vs TED Ankara Kolejliler [W] | Turkey TKBL Women
+http://pullal-ai.njyg56.com/live/sd-6wXsnNFURUSXzKYJQN.m3u8?auth_key=1797955185-0-0-c3aa4f4e6707c6b4d7585b397f291d3b
+#EXTINF:-1 tvg-id="ic_921072428011290624" tvg-name="Hoops Beirut vs Al Riyadi Beirut" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Hoops Beirut vs Al Riyadi Beirut | Lebanon - Division 1
+http://pullal-ai.njyg56.com/live/sd-6wXsnNFURQ3aFMtU6a.m3u8?auth_key=1797951645-0-0-7a65b49e191f64bf5b18d7cfd05c5dfe
+#EXTINF:-1 tvg-id="ic_921078365853970432" tvg-name="Ras Beograd [W] vs Crvena Zvezda Red Star Women's" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",Ras Beograd [W] vs Crvena Zvezda Red Star Women's | Serbia - 1. ZLS Women
+http://pullal-ai.njyg56.com/live/sd-6wXsnNGDuiwC8G8Zf4.m3u8?auth_key=1797953805-0-0-80639d32139741bff5525bcc82092dca
+#EXTINF:-1 tvg-id="ic_921363677960273920" tvg-name="FBA [W] vs Ferroviario Maputo [W]" tvg-logo="https://livelive24.com/fav.png" group-title="Basketball",FBA [W] vs Ferroviario Maputo [W] | Basketball Africa League Women
+https://pullws-ai.yiom1.com/sport/201_6178995_1/playlist.m3u8?wsSecret=127d95606a2126784aa4d753ecce7285&wsABSTime=6B2A972D
 #EXTINF:-1 tvg-id="ic_921511701353136128" tvg-name="Ekaterina Alexandrova vs Alice Tubello" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Ekaterina Alexandrova vs Alice Tubello | WTA Limoges
-http://pullal-ai.njyg56.com/live/sd-6Smqc1pa4w3TVJSAza.m3u8?auth_key=1797951285-0-0-a9cc94923e838e29414d3486d0f28738
-#EXTINF:-1 tvg-id="ic_921410897074032640" tvg-name="Shuai Zhang vs Jenny Lim" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Shuai Zhang vs Jenny Lim | WTA Limoges
-http://pullal-ai.njyg56.com/live/sd-6Smqc1pa5K2GC6hLXY.m3u8?auth_key=1797946785-0-0-352071fb6624851cf479a4a27b45953c
-#EXTINF:-1 tvg-id="ic_921526945324560384" tvg-name="Santiago De La Fuente vs Francisco Fontes Damorim" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Santiago De La Fuente vs Francisco Fontes Damorim | Challenger Blumenau
-http://pullal-ai.njyg56.com/live/sd-6Smqc1opvK5iBsndCJ.m3u8?auth_key=1797951225-0-0-cd4cf9736f04f21236967b046b33ab5e
-#EXTINF:-1 tvg-id="ic_921619275666780160" tvg-name="Tosetto / Zanellato vs Cardozo / Cardozo" tvg-logo="https://livelive24.com/fav.png" group-title="Tennis",Tosetto / Zanellato vs Cardozo / Cardozo | Challenger Blumenau, Doubles
-http://pullal-ai.njyg56.com/live/sd-6Smqc1oov9F7DSetk6.m3u8?auth_key=1797948945-0-0-7d72d9e8ad8705a54803663d2a27aeb8
-#EXTINF:-1 tvg-id="ic_921714921866358784" tvg-name="Bayer am. vs Eintracht am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Bayer am. vs Eintracht am. | Short-Soccer League-1 5x5 - 24 mins
+http://pullal-ai.njyg56.com/live/sd-6Smqc1pa4w3TVJSAza.m3u8?auth_key=1797953265-0-0-7e726a7e450f7719cbd6d2163878c455
+#EXTINF:-1 tvg-id="ic_921737568088059904" tvg-name="Leipzig am. vs Hertha am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Leipzig am. vs Hertha am. | Short-Soccer League-1 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-1
-#EXTINF:-1 tvg-id="ic_921714921400791040" tvg-name="St Pauli am. vs Kaiserslautern am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",St Pauli am. vs Kaiserslautern am. | Short-Soccer League-2 5x5 - 24 mins
+#EXTINF:-1 tvg-id="ic_921737568146780160" tvg-name="Osnabrück am. vs Munich 1860 am." tvg-logo="https://livelive24.com/fav.png" group-title="futsal",Osnabrück am. vs Munich 1860 am. | Short-Soccer League-2 5x5 - 24 mins
 https://play.alpha-beta-314.xyz/embed/?s=5x5-League-2
