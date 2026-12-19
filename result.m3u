@@ -2,7 +2,7 @@
 #EXTINF:-1 tvg-id="alfajr1hd" tvg-name="Al Fajr 1 HD" group-title="LIVE TV",Al Fajr 1 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://anywave-channel-garden.lovable.app/api/live/1HD2.m3u8?redirect=1
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=Do-YgEeqwllPf5DkoKPH7g&expires=1797674688
 #EXTINF:-1 tvg-name="BN Daddy Sports 1" group-title="Sports",BN Daddy Sports 1
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://matchora.pro/","Origin":"https://matchora.pro"}
 #EXTVLCOPT:http-referrer=https://matchora.pro/
