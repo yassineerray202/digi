@@ -5,9 +5,10 @@
       "id": "alfajr1",
       "name": "Al Fajr 1 HD",
       "group": "LIVE TV",
-      "source": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
-      "referer": "https://tv.alfajertv.com/webos/?channel=fajer1-hd2",
+      "source": "https://anywave-channel-garden.lovable.app/api/live/1HD2.m3u8?redirect=1",
+      "referer": "",
       "allowed_hosts": [
+        ".anywave-channel-garden.lovable.app",
         ".alfajertv.com"
       ]
     },
