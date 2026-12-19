@@ -1,16 +1,16 @@
 LIVE playlist refresh
-Candidates: 18
+Candidates: 13
 Validated direct HLS: 0
-Rejected: 18
+Rejected: 13
 Schedule: every 5 minutes (best-effort).
-Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/6da7bed72909_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/6da7bed72909_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/22e87861eefb_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/22e87861eefb_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/22e87861eefb_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/1eb90c9636ca_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/1eb90c9636ca_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/1eb90c9636ca_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://65ddcb63cafd3.livekooravip.com/kooora/7c9d6108358f_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://65ddcb63cafd3.livekooravip.com/kooora/7c9d6108358f_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://65ddcb63cafd3.livekooravip.com/kooora/1eb90c9636ca_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://65ddcb63cafd3.livekooravip.com/kooora/1eb90c9636ca_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/22e87861eefb_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/22e87861eefb_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/255645956f21_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/255645956f21_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/7c9d6108358f_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://swu88gishgc7vpjd4.livekooravip.com/kooora/7c9d6108358f_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/3690b934d346_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/3690b934d346_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
 No validated direct HLS stream captured on this run.
