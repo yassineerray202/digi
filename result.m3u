@@ -4,13 +4,19 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=OD3BLT6QJfzDTOWUmgW_CA&expires=1797879930
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=gbzudRPIax0Inz1yopL2PQ&expires=1797904977
 #EXTINF:-1 tvg-name="BN Daddy Sports 1" group-title="Sports",BN Daddy Sports 1
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://matchora.pro/","Origin":"https://matchora.pro"}
 #EXTVLCOPT:http-referrer=https://matchora.pro/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://matchora.st/replay/ls5835658/2046679.m3u8
+https://matchora.st/replay/2494153/1547292.m3u8
+#EXTINF:-1 tvg-name="chunk.tvnow247.today — Stream 2" group-title="Sports",chunk.tvnow247.today — Stream 2
+#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tvnow247.top/","Origin":"https://tvnow247.top"}
+#EXTVLCOPT:http-referrer=https://tvnow247.top/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:network-caching=5000
+https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk4XzIzXzIxM18xNjNfODg4OCIsInRzIjoxNzk3ODk0MTUxNjMxfQ
 #EXTINF:-1 tvg-name="chunk.tvnow247.today — Stream 2" group-title="Sports",chunk.tvnow247.today — Stream 2
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tvnow247.top/","Origin":"https://tvnow247.top"}
 #EXTVLCOPT:http-referrer=https://tvnow247.top/
