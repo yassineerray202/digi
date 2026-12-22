@@ -4,7 +4,7 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=7Z-A9R2qyvO513ydRuT9xw&expires=1797972697
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=k3NOmT1uzh2_AjzNqtteeA&expires=1797989712
 #EXTINF:-1 tvg-name="BN Daddy Sports 1" group-title="Sports",BN Daddy Sports 1
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://matchora.pro/","Origin":"https://matchora.pro"}
 #EXTVLCOPT:http-referrer=https://matchora.pro/
