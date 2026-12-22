@@ -11,11 +11,8 @@ https://cdnlivetv.tv/secure/api/v1/6add40ae2d4a99e07363c318/playlist.m3u8?REDACT
   Playlist request failed: HTTPError: HTTP Error 502: Bad Gateway | Request failed with status code 453
 
 https://daddylivetv.top/watch.php?id=91
-Found 2 HLS candidate(s) using browser network capture.
-Published 2 validated link(s).
-https://matchora.st/replay/2494153/1547292.m3u8
-  Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-https://chunk.tvnow247.today/api/proxy/playlist?REDACTED
-  Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
+No new working candidate was found. Kept 1 previous entry/entries after revalidation.
+No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration.
 
-Checked 3 source page(s); validated 3 new link(s); kept 0 previous link(s); playlist now has 4 entr(y/ies).
+
+Checked 3 source page(s); validated 1 new link(s); kept 1 previous link(s); playlist now has 4 entr(y/ies).
