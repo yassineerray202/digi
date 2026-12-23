@@ -1,6 +1,6 @@
-Live playlist check: 4 direct HLS passed; 0 direct HLS failed; 0 Player 1 webpage-only; 4 total.
+Live playlist check: 2 direct HLS passed; 2 direct HLS failed; 0 Player 1 webpage-only; 4 total.
 PASS | Al Fajr 1 HD | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
 PASS | BN Daddy Sports 1 | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-PASS | chunk.tvnow247.today — Stream 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
-PASS | chunk.tvnow247.today — Stream 2 | Validated HLS manifest (HTTP 200) and media segment (HTTP 200).
+FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: TimeoutError: The read operation timed out
+FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: HTTPError: HTTP Error 403: Forbidden | upstream error
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.
