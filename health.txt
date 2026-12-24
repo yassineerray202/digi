@@ -1,5 +1,5 @@
 Live playlist check: 1 direct HLS passed; 2 direct HLS failed; 0 Player 1 webpage-only; 3 total.
 PASS | Al Fajr 1 HD | Validated HLS manifest (HTTP 200) and media segment (HTTP 206).
-FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: HTTPError: HTTP Error 403: Forbidden | upstream error
-FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: HTTPError: HTTP Error 403: Forbidden | upstream error
+FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: HTTPError: HTTP Error 502: Bad Gateway | upstream error
+FAIL | chunk.tvnow247.today — Stream 2 | Playlist request failed: HTTPError: HTTP Error 502: Bad Gateway | upstream error
 NOTE: PASS confirms HTTP manifest/segment reachability only. It does not prove playback in VLC, OTTPlayer, Smarters, or a TV app.
