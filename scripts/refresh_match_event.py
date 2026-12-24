@@ -6,11 +6,14 @@ from urllib.error import HTTPError, URLError
 from pathlib import Path
 import re
 import sys
+import time
 
 SOURCE = "https://livelive24.com/api/sports_data/all_sports.m3u8"  # manual refresh trigger
 OUTPUT = Path("match-event-only.m3u")
 REPORT = Path("match-event-only.txt")
 MAX_BYTES = 20 * 1024 * 1024
+FETCH_ATTEMPTS = 4
+FETCH_TIMEOUT = 60
 BLOCKED = re.compile(
     r"(?:alfajr|fajer1-hd2|ntv\.cx|ntv\.st|vip[-_ ]?bein[-_ ]?sports[-_ ]?1|"
     r"(?:bein|bn)[ ._-]*sports[ ._-]*1(?:\b|$))",
@@ -23,14 +26,26 @@ def main():
         "Accept": "application/vnd.apple.mpegurl,application/x-mpegURL,*/*",
         "Cache-Control": "no-cache",
     })
-    try:
-        with urlopen(request, timeout=30) as response:
-            body = response.read(MAX_BYTES + 1)
-            if len(body) > MAX_BYTES:
-                raise ValueError("Source playlist exceeded 20 MB.")
-            text = body.decode("utf-8-sig", errors="replace")
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
-        REPORT.write_text(f"Refresh failed: {type(exc).__name__}: {exc}\n", encoding="utf-8")
+    text = None
+    last_error = None
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            with urlopen(request, timeout=FETCH_TIMEOUT) as response:
+                body = response.read(MAX_BYTES + 1)
+                if len(body) > MAX_BYTES:
+                    raise ValueError("Source playlist exceeded 20 MB.")
+                text = body.decode("utf-8-sig", errors="replace")
+            break
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+            last_error = exc
+            print(f"Source fetch attempt {attempt}/{FETCH_ATTEMPTS} failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+            if attempt < FETCH_ATTEMPTS:
+                time.sleep(min(8, 2 ** (attempt - 1)))
+    if text is None:
+        REPORT.write_text(
+            f"Refresh failed after {FETCH_ATTEMPTS} attempts: {type(last_error).__name__}: {last_error}\\n",
+            encoding="utf-8",
+        )
         print(REPORT.read_text(encoding="utf-8"), file=sys.stderr)
         # Preserve the last known-good playlist when the source is unavailable.
         return 1
