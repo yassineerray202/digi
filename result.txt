@@ -12,7 +12,7 @@ https://cdnlivetv.tv/secure/api/v1/6add40ae2d4a99e07363c318/playlist.m3u8?REDACT
 
 https://daddylivetv.top/watch.php?id=91
 No valid candidate found and no previous entry was available. Existing unrelated entries were retained.
-No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration.
+No direct HLS URL was exposed in the page HTML or linked iframe HTML. The page may create its stream dynamically with JavaScript or require a provider-specific integration. Fetch notes: daddylivetv.top: HTTP Error 403: Forbidden
 
 
 Checked 3 source page(s); validated 1 new link(s); kept 0 previous link(s); playlist now has 3 entr(y/ies).
