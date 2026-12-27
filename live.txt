@@ -3,7 +3,7 @@ Candidates: 3
 Validated direct HLS: 0
 Rejected: 3
 Schedule: every 5 minutes (best-effort).
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://65ddcb63cafd3.livekooravip.com/kooora/255645956f21_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://65ddcb63cafd3.livekooravip.com/kooora/255645956f21_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
+Rejected https://65ddcb63cafd3.livekooravip.com/kooora/255645956f21_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
 No validated direct HLS stream captured on this run.
