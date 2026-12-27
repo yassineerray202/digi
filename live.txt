@@ -1,24 +1,6 @@
 LIVE playlist refresh
-Candidates: 8
+Candidates: 0
 Validated direct HLS: 0
-Rejected: 8
+Rejected: 0
 Schedule: every 5 minutes (best-effort).
-Rejected https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | #EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-STREAM-INF:BANDWIDTH=1638455,RESOLUTION=854x480,FRAME-RATE=50,CODECS="avc1.4d401f,mp4a.40.2"
-corp/73_arryadia_k2tgcj0_480p/chunks_dvr.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=781783,RESOLUTION=640x360,FRAME-RATE=50,CODECS="avc1.4d401f,mp4a.40.2"
-co
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/3690b934d346_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/3690b934d346_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/3690b934d346_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | #EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-STREAM-INF:BANDWIDTH=1638455,RESOLUTION=854x480,FRAME-RATE=50,CODECS="avc1.4d401f,mp4a.40.2"
-corp/73_arryadia_k2tgcj0_480p/chunks_dvr.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=781783,RESOLUTION=640x360,FRAME-RATE=50,CODECS="avc1.4d401f,mp4a.40.2"
-co
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv_sd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
 No validated direct HLS stream captured on this run.
