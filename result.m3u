@@ -4,7 +4,7 @@
 #EXTVLCOPT:http-referrer=https://tv.alfajertv.com/webos/?channel=fajer1-hd2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:network-caching=5000
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=L1kEM4Itb9PSRo6z1e3CeA&expires=1798368535
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=wG4gMGeCQiwS_c5sTbs5tQ&expires=1798394104
 #EXTINF:-1 tvg-name="chunk.tvnow247.today — Stream 2" group-title="Sports",chunk.tvnow247.today — Stream 2
 #EXTHTTP:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":"https://tvnow247.top/","Origin":"https://tvnow247.top"}
 #EXTVLCOPT:http-referrer=https://tvnow247.top/

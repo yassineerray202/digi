@@ -1,6 +1,6 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="alfajr1hd" tvg-name="Al Fajr 1 HD" group-title="LIVE TV",Al Fajr 1 HD
-https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=L1kEM4Itb9PSRo6z1e3CeA&expires=1798368535
+https://live.alfajertv.com/hls/ftv1_720p/index.m3u8?md5=wG4gMGeCQiwS_c5sTbs5tQ&expires=1798394104
 #EXTINF:-1 tvg-name="chunk.tvnow247.today — Stream 2" group-title="Sports",chunk.tvnow247.today — Stream 2
 https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI5MSIsImNoYWluIjoiY2FzdCIsImVncmVzc0lkIjoiMTk4XzIzXzIxM18xNjNfODg4OCIsInRzIjoxNzk3ODk0MTUxNjMxfQ
 #EXTINF:-1 tvg-name="chunk.tvnow247.today — Stream 2" group-title="Sports",chunk.tvnow247.today — Stream 2
