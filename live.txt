@@ -1,8 +1,6 @@
 LIVE playlist refresh
-Candidates: 2
+Candidates: 0
 Validated direct HLS: 0
-Rejected: 2
+Rejected: 0
 Schedule: every 5 minutes (best-effort).
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
-Rejected https://igvx9jruqu7rsmmd5.livekooravip.com/kooora/255645956f21_hlv_hd?REDACTED: Playlist request failed: HTTPError: HTTP Error 403: Forbidden | Invalid referer
 No validated direct HLS stream captured on this run.
